@@ -4777,7 +4777,7 @@
       "confidence": "inferred",
       "evidence": [
         {
-          "source": "game-data",
+          "source": "game-data-1018",
           "section": "gml_Object_databank_Alarm_1",
           "key": "itemDB[159].weight/price/stackLimit/durabilityMax/apCost/chopMod/cutMod/damageClass"
         },
@@ -4789,7 +4789,7 @@
       ],
       "values": {
         "initial-weight": 0.55,
-        "initial-price": 20,
+        "initial-price": 12.5,
         "stack-limit": 1,
         "durability-max": 125,
         "item-ap-cost": 5,
@@ -16680,6 +16680,105 @@
         }
       ],
       "context": "Literal initializer values. Crafting postprocessing can recalculate weight and value; condition and skills can change effective values."
+    },
+    {
+      "id": "item-297-initializer",
+      "entity": "item-297",
+      "context": "Literal initializer values. Recipe postprocessing may recalculate item weight and value; skills, condition and runtime actions can further change effective values.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[297].weight/price/stackLimit/durabilityMax/apCost/chopMod/cutMod/damageClass/craftCost/craftReturn"
+        },
+        {
+          "source": "items-en-1018",
+          "section": "ItemTitles",
+          "key": "297"
+        }
+      ],
+      "values": {
+        "initial-weight": 1,
+        "initial-price": 0.4,
+        "stack-limit": 1,
+        "durability-max": 35,
+        "item-ap-cost": 6,
+        "chopping-capability": 2.2,
+        "cutting-capability": 1,
+        "damage-class-id": 16,
+        "craft-ap-cost": 8,
+        "craft-yield": 1
+      }
+    },
+    {
+      "id": "item-297-attack-pattern-totals",
+      "entity": "item-297",
+      "context": "Computed using the initializer's own damage-pattern summation: integer part is the minimum and the first fractional digit is the maximum for each positive cell.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[297].attackPattern/rangedAttackPattern;postprocessing.damage"
+        },
+        {
+          "source": "items-en-1018",
+          "section": "ItemTitles",
+          "key": "297"
+        }
+      ],
+      "values": {
+        "melee-pattern-min": 1,
+        "melee-pattern-max": 3
+      }
+    },
+    {
+      "id": "item-297-equip-cost",
+      "entity": "item-297",
+      "context": "Base equip action cost after item initialization. The inventory footprint, not the current attack cost, determines this value.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[297].sprite/type;postprocessing.width/height/equipCost"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "item_is_equippable"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "spr_ui_items16x48",
+          "key": "width/height"
+        }
+      ],
+      "values": {
+        "equip-ap-cost": 1.2
+      }
+    },
+    {
+      "id": "item-297-range",
+      "entity": "item-297",
+      "context": "Literal tileRange from the item definition. Since 0.9.0.0 the item tooltip shows its whole-tile part as melee or ranged range.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[297].tileRange"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "item_draw_info.tileRange.floor"
+        }
+      ],
+      "values": {
+        "tile-range": 1.5
+      }
     }
   ],
   "grids": [
@@ -26510,6 +26609,49 @@
           "source": "game-data-1000",
           "section": "gml_Object_databank_Alarm_1",
           "key": "itemDB[296].attackPattern/postprocessing.damage"
+        }
+      ]
+    },
+    {
+      "id": "item-297-melee",
+      "entity": "item-297",
+      "kind": "melee",
+      "rows": [
+        [
+          {
+            "min": 0,
+            "max": 1
+          },
+          null
+        ],
+        [
+          {
+            "min": 1,
+            "max": 1
+          },
+          {
+            "min": 0,
+            "max": 1
+          }
+        ]
+      ],
+      "confidence": "inferred",
+      "context": "Unrotated base attack pattern, rows top to bottom and columns left to right. Empty positions do not attack; occupied cells give a damage roll range. Overlap, armor, ammunition and skills can change the result. On items, the melee key names the existing attackPattern profile, not a claim that bows are melee-only.",
+      "evidence": [
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[297].attackPattern"
+        },
+        {
+          "source": "game-data",
+          "section": "gml_GlobalScript_scr_ai_related",
+          "key": "being_attacks_target.AttPatt[iy][ix]/minD/maxD"
+        },
+        {
+          "source": "game-data",
+          "section": "gml_GlobalScript_scr_gui_general",
+          "key": "attack_draw.minD/maxD"
         }
       ]
     }

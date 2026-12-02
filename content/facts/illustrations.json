@@ -13507,6 +13507,46 @@
     {"id": "item-293-tester-illustration", "entity": "item-293", "file_title": "File:Well Tailored Shirt icon (cropped).png", "caption": "Well Tailored Shirt inventory icon (0.9.9.7 tester).", "creator": "Edym Pixels", "sha256": "d3ba8f1f01ca260a59a8e5b716d7960955af64c66f7228459645e1f39ca6fafc", "rights_status": "approved", "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots", "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.", "confidence": "inferred", "evidence": [{"source": "game-data-0997", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[293].sprite/pic"}, {"source": "items-en-0997", "section": "ItemTitles", "key": "293"}], "pixel_art": {"width": 140, "height": 185, "source_scale": 5}, "cropped_from": {"file_title": "File:Well Tailored Shirt icon.png", "sha256": "6eb7ad39387da14db24fe056c2619e1f0ba716b7a25c4e134908e26c68fd34b7", "pixel_art": {"width": 160, "height": 240, "source_scale": 5}, "left": 10, "top": 30}},
     {"id": "item-294-tester-illustration", "entity": "item-294", "file_title": "File:Well Tailored Pants icon (cropped).png", "caption": "Well Tailored Pants inventory icon (0.9.9.7 tester).", "creator": "Edym Pixels", "sha256": "36ba83a1a7e9fca7bff453a132a56d2bc7d5b7df85e636aa530188a1508af642", "rights_status": "approved", "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots", "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.", "confidence": "inferred", "evidence": [{"source": "game-data-0997", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[294].sprite/pic"}, {"source": "items-en-0997", "section": "ItemTitles", "key": "294"}], "pixel_art": {"width": 95, "height": 215, "source_scale": 5}, "cropped_from": {"file_title": "File:Well Tailored Pants icon.png", "sha256": "1d819b65cfdf8f06e752c364c654607f7f0de4801d23364bfd4a6c24d1580055", "pixel_art": {"width": 160, "height": 240, "source_scale": 5}, "left": 35, "top": 15}},
     {"id": "item-295-tester-illustration", "entity": "item-295", "file_title": "File:Hand Sickle icon (cropped).png", "caption": "Hand Sickle inventory icon (0.9.9.7 tester).", "creator": "Edym Pixels", "sha256": "396590c1caf913b2e87c4749753a43f4c05d6c00144d8208566fff2ea21922c1", "rights_status": "approved", "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots", "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.", "confidence": "inferred", "evidence": [{"source": "game-data-0997", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[295].sprite/pic"}, {"source": "items-en-0997", "section": "ItemTitles", "key": "295"}], "pixel_art": {"width": 200, "height": 240, "source_scale": 8}, "cropped_from": {"file_title": "File:Hand Sickle icon.png", "sha256": "649060848b3be2e49981321990333cc28b73b4c9a48d9bf35b70a9aa3b40d50a", "pixel_art": {"width": 256, "height": 256, "source_scale": 8}, "left": 24, "top": 8}},
-    {"id": "item-296-tester-illustration", "entity": "item-296", "file_title": "File:Sturdy Shortbow icon (cropped).png", "caption": "Sturdy Shortbow inventory icon (0.9.9.7 tester).", "creator": "Edym Pixels", "sha256": "77a6e6d3fd41897672e9314c585f35da4e596e8aa6f0adec56cf8138d5225090", "rights_status": "approved", "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots", "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.", "confidence": "inferred", "evidence": [{"source": "game-data-0997", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[296].sprite/pic"}, {"source": "items-en-0997", "section": "ItemTitles", "key": "296"}], "pixel_art": {"width": 135, "height": 225, "source_scale": 5}, "cropped_from": {"file_title": "File:Sturdy Shortbow icon.png", "sha256": "a8fea28a21eacc080982bc3140c4ce180a9d575e89fe02938146bc16dd4d1c81", "pixel_art": {"width": 160, "height": 240, "source_scale": 5}, "left": 20, "top": 5}}
+    {"id": "item-296-tester-illustration", "entity": "item-296", "file_title": "File:Sturdy Shortbow icon (cropped).png", "caption": "Sturdy Shortbow inventory icon (0.9.9.7 tester).", "creator": "Edym Pixels", "sha256": "77a6e6d3fd41897672e9314c585f35da4e596e8aa6f0adec56cf8138d5225090", "rights_status": "approved", "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots", "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.", "confidence": "inferred", "evidence": [{"source": "game-data-0997", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[296].sprite/pic"}, {"source": "items-en-0997", "section": "ItemTitles", "key": "296"}], "pixel_art": {"width": 135, "height": 225, "source_scale": 5}, "cropped_from": {"file_title": "File:Sturdy Shortbow icon.png", "sha256": "a8fea28a21eacc080982bc3140c4ce180a9d575e89fe02938146bc16dd4d1c81", "pixel_art": {"width": 160, "height": 240, "source_scale": 5}, "left": 20, "top": 5}},
+    {
+      "id": "item-297-illustration",
+      "entity": "item-297",
+      "file_title": "File:Flint Axe icon (cropped).png",
+      "caption": "Flint Axe inventory icon.",
+      "creator": "Edym Pixels",
+      "sha256": "46d9a39e081cfa0309d8b5e3329deff6c81db87e59754e90e0c1d7b1942e185c",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[297].sprite/pic"
+        },
+        {
+          "source": "items-en-1018",
+          "section": "ItemTitles",
+          "key": "297"
+        }
+      ],
+      "pixel_art": {
+        "width": 75,
+        "height": 220,
+        "source_scale": 5
+      },
+      "cropped_from": {
+        "file_title": "File:Flint Axe icon.png",
+        "sha256": "3d74da517d3e3c3c226520cacc50d1a481c2a2e0bcaf019467109cf2d788e920",
+        "pixel_art": {
+          "width": 80,
+          "height": 240,
+          "source_scale": 5
+        },
+        "left": 0,
+        "top": 10
+      }
+    }
   ]
 }

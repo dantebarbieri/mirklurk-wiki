@@ -196,7 +196,8 @@
           "Halfmoon Axe",
           "War Mace",
           "Hand Sickle",
-          "Sturdy Shortbow"
+          "Sturdy Shortbow",
+          "Flint Axe"
         ]
       },
       {
@@ -521,7 +522,8 @@
         ,
           "Halfmoon Axe",
           "War Mace",
-          "Hand Sickle"
+          "Hand Sickle",
+          "Flint Axe"
         ]
       },
       {
@@ -602,7 +604,8 @@
                                                                                                                                                                                                                                                                                                               ], "confidence": "observed", "evidence": [{"source": "game-data", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[31,90,157,158,169,186,187,271,272].damageClass"}]},
       {"title": "Force weapons", "index": "Items", "parents": ["Weapons"], "summary": "Weapons that deal Force damage.", "members": ["Iron Hand Axe", "Steel Hand Axe", "Iron Felling Axe", "Steel Felling Axe", "Iron Battleaxe", "Steel Battleaxe", "Iron Mace", "Steel Mace", "Orb of Storm",
                                                                                                                                                                                                                                                                                                  "Halfmoon Axe",
-                                                                                                                                                                                                                                                                                                 "War Mace"
+                                                                                                                                                                                                                                                                                                 "War Mace",
+        "Flint Axe"
                                                                                                                                                                                                                                                                                                ], "confidence": "observed", "evidence": [{"source": "game-data", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[27,28,29,30,188,189,190,191,274].damageClass"}]},
       {"title": "Piercing weapons", "index": "Items", "parents": ["Weapons"], "summary": "Weapons that deal Piercing damage, mostly bows.", "members": ["Shortbow (Willow)", "Improvised Bow", "Longbow (Cypress)", "Longbow (Yew)", "Iron Morning Star", "Steel Morning Star", "Gurb's Expertimental Bow",
                                                                                                                                                                                                                                                                                                             "Sturdy Shortbow"
@@ -710,7 +713,8 @@
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   "Halfmoon Axe",
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   "War Mace",
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   "Hand Sickle",
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  "Sturdy Shortbow"
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  "Sturdy Shortbow",
+          "Flint Axe"
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ],
         "confidence": "inferred",
         "evidence": [
@@ -911,7 +915,8 @@
         "parents": ["Weapons", "Cutting and chopping tools"],
         "summary": "Hand axes, felling axes and battleaxes, used for combat and chopping.",
         "members": ["Iron Hand Axe", "Steel Hand Axe", "Iron Felling Axe", "Steel Felling Axe", "Iron Battleaxe", "Steel Battleaxe",
-                                                                                                                                     "Halfmoon Axe"
+                                                                                                                                     "Halfmoon Axe",
+          "Flint Axe"
                                                                                                                                    ]
       },
       {
@@ -3150,7 +3155,12 @@
     {"entity": "item-293", "title": "Well Tailored Shirt", "aliases": []},
     {"entity": "item-294", "title": "Well Tailored Pants", "aliases": []},
     {"entity": "item-295", "title": "Hand Sickle", "aliases": []},
-    {"entity": "item-296", "title": "Sturdy Shortbow", "aliases": []}
+    {"entity": "item-296", "title": "Sturdy Shortbow", "aliases": []},
+    {
+      "entity": "item-297",
+      "title": "Flint Axe",
+      "aliases": []
+    }
   ],
   "classifications": [
     {
@@ -5731,7 +5741,7 @@
         "Clear weather tests a cloud threshold of the larger of 2% and 12% times one minus the balance.",
         "Cloudy weather first tests clearing: the larger of 2% and 10% times one plus the balance. Only after failure does it test rain: the larger of 2% and 30% times one minus the balance.",
         "The early-game protection described above can block this transition from clouds to new rain; it does not promise clear skies throughout the protected period.",
-        "Rainy weather first tests return to clouds using the larger of 1% and 25% times one plus the balance. Only after failure does it test direct clearing using the larger of 1% and 5% times one plus the balance.",
+        "Rainy weather first tests return to clouds using the larger of 2% and 27.5% times one plus the balance. Only after failure does it test direct clearing using the larger of 1% and 5% times one plus the balance.",
         "If rain continues, intensity changes by a random amount between minus 10 and plus 10 percentage points and is clamped to its limits. Ending rain can fade over subsequent turns."
       ],
       "summary": "Weather checks run on hourly turn boundaries. Later checks run only if earlier ones fail.",
@@ -6151,9 +6161,15 @@
           "source": "game-data",
           "section": "gml_Object_UI_Draw_64",
           "key": "fire-menu.startAPcost"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "nearby_containers_get_amount/lose_amount/lose_item/has_item.status!=-209/-210"
         }
       ],
-      "notes": []
+      "notes": [
+        "Plant materials must be harvested or picked up before use in crafting. The nearby-container helpers exclude both corpses and temporary searched-plant containers; inventory and eligible ordinary nearby containers still supply ingredients."]
     },
     {
       "id": "campfire",
@@ -7916,16 +7932,16 @@
   "currency": {
     "schema_version": 1,
     "documented_build": {
-      "version": "1.0.1.5",
-      "confirmation": "The official Steam patch announcement of 27 November 2026 and the installed public menu, version check and save writer identify 1.0.1.5.",
+      "version": "1.0.1.8",
+      "confirmation": "The official Steam patch announcement of 2 December 2026 and the installed public menu, version check and save writer identify 1.0.1.8.",
       "evidence": [
         {
-          "source": "game-data-1015",
+          "source": "game-data-1018",
           "section": "gml_Object_obj_menu_Create_0",
           "key": "versionString"
         },
         {
-          "source": "game-data-1015",
+          "source": "game-data-1018",
           "section": "gml_Object_obj_menu_Step_0",
           "key": "manager_area.versionCheck"
         }
@@ -8899,12 +8915,14 @@
         "Weather and temperature keep changing while you rest. Check your shelter, clothing and wellbeing trend before sleeping.",
         "Rain applies clothing-filtered wetness to each body part and wets carried inventory, capped at full wetness. Container contents are wetted according to their container's waterproofing. Rain reduces container drying by rain strength times 0.15, never below zero; waterproof equipment stats themselves are unchanged. While using a bed, bedroll or tent, incoming rain is multiplied by one minus half the sleeping item's waterproof value before the usual clothing filters and inventory propagation. For example, 80% waterproofing gives a 0.6 multiplier, not rain immunity. Sleep and bed rest still process ordinary drying and other wetness changes."
       ,
-        "The spider cave is dungeon-like as well as cave-like. Its HUD uses the underground indicator without weather overlays. Player warmth and drying use a normalized 0.35 ambient baseline. Container drying also uses 0.35 before existing fire, rain and waterproofing modifiers; this does not mean every wetness calculation ignores weather."
+        "The spider cave is dungeon-like as well as cave-like. Its HUD uses the underground indicator without weather overlays. Player warmth and drying use a normalized 0.35 ambient baseline. Container drying also uses 0.35 before existing fire, rain and waterproofing modifiers; this does not mean every wetness calculation ignores weather.",
+        "In 1.0.1.8, the rainy-to-cloudy hourly check is the larger of 2% and 27.5% times one plus the rain-history balance. At zero balance that is 27.5%, previously 25%. The separate direct-clearing check is unchanged and runs only if the cloudy check fails. This is not a fixed rain duration or a change to every rain-onset chance."
       ],
       "section_titles": ["Changing weather", "Rain history", "Early-game rain protection", "Wetness and exposure", "Shelter and local conditions", "Resting through weather",
                                                                                                                                                                               null
                                                                                                                                                                             ,
-                                                                                                                                                                              "Spider cave in 1.0"
+                                                                                                                                                                              "Spider cave in 1.0",
+        "Rain ending"
                                                                                                                                                                             ],
       "related_entities": ["Campfire", "Traveller's Cloak", "Great Bedroll", "Furhide Bedroll"],
       "related_pages": ["Temperature", "Wellbeing", "Resting", "Action points"],
@@ -8923,7 +8941,12 @@
         {"source": "game-data-1000", "section": "gml_GlobalScript_scr_map_and_weather", "key": "area_is_dungeonlike.area_is_cavelike.includes13"},
         {"source": "game-data-1000", "section": "gml_Object_UI_Draw_64", "key": "daycycle/temperature.area_is_dungeonlike"},
         {"source": "game-data-1000", "section": "gml_GlobalScript_scr_basic_useful", "key": "player_gets_all_wet.whatTemp"},
-        {"source": "game-data-1000", "section": "gml_Object_obj_container_Alarm_1", "key": "whatTemp/clothDryValue"}
+        {"source": "game-data-1000", "section": "gml_Object_obj_container_Alarm_1", "key": "whatTemp/clothDryValue"},
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_endturn.hour/backToCloudy/straightToSun"
+        }
       ]
     },
     {
@@ -8938,7 +8961,8 @@
         "Completed turns also update satiation, focus, temperature and wellbeing. Rest and sleep change recovery rates but do not pause these meters."
       ,
         "Movement now uses 1 plus the selected terrain penalty divided by 16, adds 0.4 for a diagonal predecessor, then applies encumbrance, rounds to 0.2 AP and caps the step at 8 AP. Water or goo footing selects the water grid; otherwise it selects the land grid. Pathfinding still sums both penalties, so the suggested route is not guaranteed to be the least-AP route.",
-        "Repeated overspending accumulates AP debt rather than replacing earlier debt. Craft costs round to 0.2 AP, and crafting with depleted AP correctly ends the turn."
+        "Repeated overspending accumulates AP debt rather than replacing earlier debt. Craft costs round to 0.2 AP, and crafting with depleted AP correctly ends the turn.",
+        "Raft paddling costs 1.4 AP cardinally and 2.0 AP diagonally in 1.0.1.8, with the same calculation used for the path preview, combat affordability and AP loss. Ordinary unobstructed dry sand has a 1.2 AP cardinal base step; vegetation, skills, encumbrance and water can change the actual cost."
       ],
       "related_entities": [
         "Fast Draw",
@@ -8967,7 +8991,22 @@
         {"source": "game-data-0950", "section": "gml_GlobalScript_scr_basic_useful", "key": "apcost_step/player_ap_lose"}
       ,
         {"source": "game-data-0950", "section": "gml_GlobalScript_scr_items", "key": "item_get_real_craftcost"},
-        {"source": "game-data-0950", "section": "gml_GlobalScript_scr_pathfinding", "key": "pathfind.land-plus-water-penalty"}
+        {"source": "game-data-0950", "section": "gml_GlobalScript_scr_pathfinding", "key": "pathfind.land-plus-water-penalty"},
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "apcost_raft/apcost_step"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_tiles_movement",
+          "key": "tile_get_penalty.sand=2"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_obj_player_Step_0",
+          "key": "state24.apcost_raft"
+        }
       ]
     },
     {
@@ -9285,7 +9324,8 @@
         "Placement range",
         "Mirrored canopies"
       ,
-        "Release 1.0"
+        "Release 1.0",
+        "Bag weight"
       ],
       "paragraphs": [
         "While placing an object, press the Weapon Swap key (Z by default) to flip it horizontally before you confirm.",
@@ -9297,7 +9337,8 @@
         "General object placement measures range to the preview sprite's midpoint: 56 world pixels instead of 40, an increase of one 16-pixel tile. Seed placement keeps its separate range.",
         "Mirrored Canopy (2x2 tiles) and Canopy (3x3 tiles) placement now aligns the anchor and shadow with the flipped object. Their deep-shade footprint follows the mirrored direction; other proximity and obstruction checks still apply."
       ,
-        "The container-collision check is applied only when the tile being checked is within 8 pixels of the proposed placement point. This is not a general container scan over the whole footprint."
+        "The container-collision check is applied only when the tile being checked is within 8 pixels of the proposed placement point. This is not a general container scan over the whole footprint.",
+        "Equipping or dropping a bag now recalculates its contents' weight, counting each item's inventory anchor once and including nested contents. Clay's Magus Hood retains its special zero-content-weight pocket; this fix does not remove that exception."
       ],
       "related_entities": [
         "Storage Chest",
@@ -9375,7 +9416,12 @@
           "key": "canopy[249/250].signed-shade-loop"
         }
       ,
-        {"source": "game-data-1000", "section": "gml_Object_cursor_Draw_73", "key": "placement.point_distance(xx,yy,PHX,PHY)<=8/collision_point.obj_container"}
+        {"source": "game-data-1000", "section": "gml_Object_cursor_Draw_73", "key": "placement.point_distance(xx,yy,PHX,PHY)<=8/collision_point.obj_container"},
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "item_equip/item_drop/container_recalc_weight/index264"
+        }
       ]
     },
     {
@@ -9503,7 +9549,7 @@
       "Steps use either the water penalty or the land penalty, not their sum. Add 1 to the selected penalty divided by 16, add 0.4 for a diagonal, apply encumbrance, round to 0.2 AP and cap at 8 AP. Pathfinding still sums land and water penalties; animation speed uses a separate calculation.",
       "Water levels never change. Heights are set when an area is generated and are not touched by rain, time or weather afterwards, so a dry tile stays dry and a pool never spreads or drains. Rain only adds splash ripples to water and wets your clothes. The dark stains some tiles show are blood or acid, not wet ground.",
       "Each kind of ground has its own page covering where it appears, which creatures spawn and walk there, which seeds take, and whether you can build on it. The table summarizes them. The creature table column says which spawn table picks creatures that appear on that ground; see Areas.",
-      "Obstacle costs depend on the complete land penalty, including vegetation. A dry slope costs 7.2 AP at rank zero. Clear ground, paths, stone and ordinary indoor flooring have a -2.5 base penalty; mud and sand add 6 instead. Hindrance classes use penalties of 50 or 37.5, and plants can add more.",
+      "Obstacle costs depend on the complete land penalty, including vegetation. A dry slope costs 7.2 AP at rank zero. Clear ground, paths, stone and ordinary indoor flooring have a -2.5 base penalty; mud adds 6 and sand adds 2 instead. Hindrance classes use penalties of 50 or 37.5, and plants can add more.",
       "A lit Campfire slowly scorches the ground beneath it into black ash. Ash walks like bare soil at 0.8 AP a step.",
       "Strider reduces positive outdoor nonslope penalties by 8% per rank. Amphibian reduces water penalties by 8% per rank. Firm Grip reduces the slope penalty by 8% per rank. Balance and Jumper help with jumping rather than ordinary walking.",
       "Every land creature can wade into the shallows, but only some go deeper, as the table shows. The Mudfin and the Razorfin cannot enter the shore shallows. Any creature can stand on a water rock, a log or the dock. Spawning ignores these limits, so a Mudfin can appear stuck in the shore shallows until it is attacked."
@@ -9523,7 +9569,12 @@
       {"source": "ui-en", "section": "AEs", "key": "6.7.8.9.10.11.12.13.14.27"}
     ,
       {"source": "game-data-0950", "section": "gml_GlobalScript_scr_basic_useful", "key": "apcost_step"},
-      {"source": "game-data-0950", "section": "gml_GlobalScript_scr_tiles_movement", "key": "tile_get_penalty/tile_get_penalty_water"}
+      {"source": "game-data-0950", "section": "gml_GlobalScript_scr_tiles_movement", "key": "tile_get_penalty/tile_get_penalty_water"},
+      {
+        "source": "game-data-1018",
+        "section": "gml_GlobalScript_scr_tiles_movement",
+        "key": "tile_get_penalty.sand=2/mud=6"
+      }
     ],
     "tables": [
       {
@@ -9699,7 +9750,7 @@
     "paragraphs": [
       "Pale sand covers beaches and scattered sandy patches. It slopes gently from dry ground into the water.",
       "Any side of a land area that faces the edge of the world, a Vast Waters area or a Broken Fen becomes a sandy beach about thirty tiles deep, dropping into deep water. A Broken Fen has beaches on all four sides. Every land area also gets a few inland sandy patches: two to six per area, or 24 in the Withered Mire.",
-      "Bare dry sand costs 1.4 AP for an unencumbered straight step. When wading, the water penalty is selected instead of the sandy bottom's land penalty. You can build and place objects on dry sand if nothing else occupies the tile.",
+      "Bare dry sand costs 1.2 AP for an ordinary unobstructed, unencumbered cardinal step in 1.0.1.8; skills and other penalties can modify it. When wading, the water penalty is selected instead of the sandy bottom's land penalty. You can build and place objects on dry sand if nothing else occupies the tile.",
       "Elderberry Seeds are the only land seed that takes on dry sand, from the upper half of the waterline up. Under water, Watercress Seeds ignore the bottom and grow on sand at their usual depth.",
       "Dry sand has its own spawn table in every area except the Rift-Thorn Mire, day and night alike. The Boulder Crab is by far the most common creature on it, and bird nests are often built on sand. Every walking creature can cross it. Only the water creatures stay off it: the Mudfin, the Razorfin and the Mire Serpent. Flying creatures go anywhere."
     ],
@@ -9717,7 +9768,17 @@
       {"source": "game-data-0900", "section": "gml_GlobalScript_scr_tiles_finders", "key": "tile_meets_classneeds.size0-water2.size1-water3.swimmer-0.25"}
     ,
       {"source": "game-data-0950", "section": "gml_GlobalScript_scr_tiles_movement", "key": "tile_get_penalty/tile_get_penalty_water"},
-      {"source": "game-data-0950", "section": "gml_GlobalScript_scr_basic_useful", "key": "apcost_step"}
+      {"source": "game-data-0950", "section": "gml_GlobalScript_scr_basic_useful", "key": "apcost_step"},
+      {
+        "source": "game-data-1018",
+        "section": "gml_GlobalScript_scr_tiles_movement",
+        "key": "tile_get_penalty.sand=2"
+      },
+      {
+        "source": "game-data-1018",
+        "section": "gml_GlobalScript_scr_basic_useful",
+        "key": "apcost_step"
+      }
     ],
     "index_page": "Terrain",
     "tables": [
@@ -10213,7 +10274,7 @@
       "Each time you end a turn of eight minutes, the area may add one creature, or a small group, at a random spot out of your sight and outside private ground. Nothing more appears once 24 creatures are about. In real-time combat, 95% of turns add nothing. The ground at the chosen spot picks the table: every tile in the Rift-Thorn Mire uses its rift table; elsewhere water tiles use the water table, dry sand the sand table, and other ground the area's land table. Each area page lists its land table.",
       "The water and sand tables are the same in every area except the Rift-Thorn Mire, and they do not change with the time of day or the story.",
       "Outside Fort Solid Shorehold, some creatures can appear as a tougher form. In the Savage Mirk they always do. A Giant Mirkfang, including one upgraded from a Mirkfang, is a Mirkfang Matriarch 4% of the time.",
-      "The land tables change as the main story moves on. From the journal entry \"Bring the rune back\", Sceetlers join them. From \"Escort Viend\", Scaalmyr Grunts and Mutated Unwanted join too, and a Grunt brings a Sceetler 52.5% of the time. After \"Scaal defeated\", 95% of Scaalmyr spawns are cancelled and re-rolled elsewhere. The conditional land selection percentages now also include Deathlob's small relative weight; they are not the probability of an encounter each turn.",
+      "The land tables change as the main story moves on. From the journal entry \"Bring the rune back\", Sceetlers join them. From \"Escort Viend\", Scaalmyr Grunts and Mutated Unwanted join too, and a Grunt brings a Sceetler 52.5% of the time. After \"Scaal defeated\", the ordinary ambient caller rejects a selected Scaalmyr-team creature unconditionally. This does not purge existing creatures or change initial generation or the separate saved-area catch-up callers. The conditional land selection percentages now also include Deathlob's small relative weight; they are not the probability of an encounter each turn.",
       "Whenever you end a move, on foot or by raft, in medium or deep water anywhere but Fort Solid Shorehold, there is a 2% chance a Mire Serpent surges out beside you. It never appears any other way. At night, each turn has a 50% chance of releasing one to four Firefly lights while fewer than five are about.",
       "Each new tree's kind is drawn from the area's mix before a spot is chosen. A kind that cannot grow at the chosen spot simply fails, so kinds with a narrow height range, such as Trollgnarl and Cypress, end up rarer than the table suggests.",
       "Each area is stocked with wild plants, bird nests and skeletons when it is first made. A skeleton is sometimes a treasure chest instead. A chest is a common chest 88.2% of the time, a richer chest 9.8% and a treasure chest 2%. They have value budgets of roughly 3 to 20, 5 to 40 and 10 to 50, filled with a few valuable items rather than many cheap ones.",
@@ -10255,9 +10316,9 @@
         "key": "terrain_create_shore.off-grid.areaType100.areaType4;dungeonlike_areas.area13.spiders45:15/46:1"
       },
       {
-        "source": "game-data-1000",
+        "source": "game-data-1018",
         "section": "gml_Object_manager_area_Alarm_4",
-        "key": "population.cap24/repeat12/private/view;outside.weights/MQS10/MQS12/MQS29;fireflies;Toadkin.companion42;nonoutside.earlyExit.area13"
+        "key": "population.cap24/repeat12/private/view;outside.weights/MQS10/MQS12/MQS29;fireflies;Toadkin.companion42;nonoutside.earlyExit.area13;team5-reject"
       },
       {
         "source": "ui-en",
@@ -11274,7 +11335,7 @@
       "Rift creatures rule here on every kind of ground, even in the water, from the start of the game. No animals, Mudfin or Boulder Crabs spawn here, but a Mire Serpent can still surge out of medium or deep water.",
       "Far fewer trees, and about a quarter are Rift Vine. Trees die off faster here than anywhere else.",
       "While the rift is active, no lilypads, watercress, bird nests, Calmia Root plants, wild turnips or cranberries are placed, and Calmia Root does not come back on later visits. Crops on Rift Grass wither and goo cannot be planted, so this is a poor place for a garden.",
-      "After \"Scaal defeated\", 95% of rift creature spawns are cancelled, leaving about a 46% chance of any spawn each turn. Rift Grass and Rift Vine stop growing, and crops still cannot fully ripen."
+      "After \"Scaal defeated\", the ordinary ambient caller unconditionally rejects a selected Scaalmyr-team creature. The former 95% rejection and approximate 46% per-turn result no longer describe this caller. This is not a purge or a change to initial generation or saved-area revisits. Rift Grass and Rift Vine stop growing, and crops still cannot fully ripen."
     ,
       "A normal Giant Slug selection can become a Giant Snail: 55% in Savage Mirk and 22.5% in other areas outside Fort Solid Shorehold. The selection tables are unchanged; these chances apply afterwards. During repopulation, an ordinary Toadkin spawn can also bring a Shaman on an independent 20% companion roll."
     ],
@@ -11298,9 +11359,9 @@
         "key": "tree_try_to_create.willow.brambles0.3.cypress0.05.trollgnarl.drowned0.11.elder;nature_get_maxtile.areaType23.riftDeg.tree-death+0.005"
       },
       {
-        "source": "game-data-0900",
+        "source": "game-data-1018",
         "section": "gml_Object_manager_area_Alarm_4",
-        "key": "spawn-tables.areaType23.water.sand.areaType0.areaType22.default;sceetWeight-MQS10.gruntWeight-MQS12.team5-cancel0.95-MQS29"
+        "key": "spawn-tables.areaType23.water.sand.areaType0.areaType22.default;sceetWeight-MQS10.gruntWeight-MQS12.team5-reject-MQS29"
       },
       {
         "source": "game-data-0900",
@@ -12741,7 +12802,71 @@
     {"entity": "item-293", "paragraphs": ["This item has no crafting recipe in its definition. Its declared value alone does not establish merchant stock; random treasure still applies its usual eligibility checks and value budgets."], "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[293].type/weight/price/durabilityMax/stackLimit/burnTime/armor/insulation/waterproof/equipCost"}, {"source": "items-en-1000", "section": "ItemTitles", "key": "293"}, {"source": "game-data-1000", "section": "gml_GlobalScript_scr_items", "key": "treasure_get_lootarray.irandom(296)/NONLOOTABLE/type/price"}]},
     {"entity": "item-294", "paragraphs": ["This item has no crafting recipe in its definition. Its declared value alone does not establish merchant stock; random treasure still applies its usual eligibility checks and value budgets."], "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[294].type/weight/price/durabilityMax/stackLimit/burnTime/armor/insulation/waterproof/equipCost"}, {"source": "items-en-1000", "section": "ItemTitles", "key": "294"}, {"source": "game-data-1000", "section": "gml_GlobalScript_scr_items", "key": "treasure_get_lootarray.irandom(296)/NONLOOTABLE/type/price"}]},
     {"entity": "item-295", "paragraphs": ["This item has no crafting recipe in its definition. Its declared value alone does not establish merchant stock; random treasure still applies its usual eligibility checks and value budgets.", "Its base attack uses Sharp damage. The pattern shows potential per-cell damage, not guaranteed damage to a target."], "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[295].type/weight/price/durabilityMax/stackLimit/damageClass/apCost/attackPattern/tileRange/chopMod/cutMod/sparkChance/equipCost"}, {"source": "items-en-1000", "section": "ItemTitles", "key": "295"}, {"source": "game-data-1000", "section": "gml_GlobalScript_scr_items", "key": "treasure_get_lootarray.irandom(296)/NONLOOTABLE/type/price"}]},
-    {"entity": "item-296", "paragraphs": ["The listed weight is the base definition's 0.65 kg. Crafting recalculates weight from the components; the effective weight can therefore differ. Its declared value alone does not establish merchant stock.", "Its base attack uses Piercing damage. The pattern shows potential per-cell damage, not guaranteed damage to a target."], "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[296].type/weight/price/durabilityMax/stackLimit/burnTime/damageClass/apCost/attackPattern/tileRange/craftCost/craftReturn/equipCost"}, {"source": "items-en-1000", "section": "ItemTitles", "key": "296"}, {"source": "game-data-1000", "section": "gml_Object_obj_player_Create_0", "key": "myCraftingMenu.item296"}, {"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[296].components/craftCost/craftReturn;postprocessing.weight/price"}, {"source": "game-data-1000", "section": "gml_GlobalScript_scr_items", "key": "treasure_get_lootarray.irandom(296)/NONLOOTABLE/type/price"}]}
+    {"entity": "item-296", "paragraphs": ["The listed weight is the base definition's 0.65 kg. Crafting recalculates weight from the components; the effective weight can therefore differ. Its declared value alone does not establish merchant stock.", "Its base attack uses Piercing damage. The pattern shows potential per-cell damage, not guaranteed damage to a target."], "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[296].type/weight/price/durabilityMax/stackLimit/burnTime/damageClass/apCost/attackPattern/tileRange/craftCost/craftReturn/equipCost"}, {"source": "items-en-1000", "section": "ItemTitles", "key": "296"}, {"source": "game-data-1000", "section": "gml_Object_obj_player_Create_0", "key": "myCraftingMenu.item296"}, {"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[296].components/craftCost/craftReturn;postprocessing.weight/price"}, {"source": "game-data-1000", "section": "gml_GlobalScript_scr_items", "key": "treasure_get_lootarray.irandom(296)/NONLOOTABLE/type/price"}]},
+    {
+      "entity": "item-297",
+      "paragraphs": [
+        "A one-handed Force weapon that also chops and cuts. It is available in the personal crafting menu without a learning or workstation gate: 2 Twine, 1 Branch (Willow) and 1 Flint (Large) yield one axe for 8 base AP. Materials and sufficient AP are still required; modifiers can change actual expenditure.",
+        "Its effective crafted weight is 0.43 kg, not the listed base weight of 1 kg. Crafting first adjusts Twine to 0.03 kg, then combines two Twine with a 0.2 kg willow branch and 0.35 kg large flint at the usual 70% weight rule. Its base value remains 40 copper.",
+        "It can occur in eligible outdoor-skeleton, Unwanted-remains and Survivor-remains treasure rolls; budget and other selection rules still apply. It is not guaranteed, has no confirmed merchant stock, and cannot fit the one-cell Toadkin Shaman treasure pool."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[297]/itemDB[92]/numeric-ID-postprocessing.weight/price"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_obj_player_Create_0",
+          "key": "myCraftingMenu.item297"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "item_equip.type16/treasure_get_lootarray"
+        }
+      ]
+    },
+    {
+      "entity": "item-108",
+      "paragraphs": [
+        "An empty Hidden Hollow has a Deconstruct action in 1.0.1.8. With no item held by the cursor and the UI ready, it returns the full recipe: 4 Twine, 10 Twig (Willow) and 2 Branch (Willow), then removes the hollow. Empty it first; this is not available on arbitrary containers. The branch does not charge AP, and returned items use the normal item-receiving rules."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "container.index108/bag_is_empty/mouseItem/canSwitch/Deconstruct/item_receive"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[108].components"
+        },
+        {
+          "source": "items-en-1018",
+          "section": "ItemTitles",
+          "key": "19/34/92/108"
+        }
+      ]
+    },
+    {
+      "entity": "item-240",
+      "paragraphs": [
+        "Simple Shelter can now replace a tree's weak shade with its stronger shelter shade. The existing 1% step check accepts either unshaded or weak-shade ground; this is not immediate placement, does not remove the tree and does not change all tree shade."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_obj_station_Step_0",
+          "key": "index240.chance0.01/Data0-or-2-to5"
+        }
+      ]
+    }
   ],
   "construction_recipes": [
     {

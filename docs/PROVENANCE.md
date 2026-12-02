@@ -1125,6 +1125,105 @@ audio from stronger unsupported promises. The provenance publication cap
 increases from 104 to 110 KiB and the release regression file from 10 to
 12 KiB for this evidence and its focused tests; other policy bounds remain.
 
+## Version 1.0.1.8 update
+
+The public Steam announcement was posted on **2 December 2026 at 08:07:33 UTC**
+(news ID `1851095567567415`). The already-installed public build 27081425
+identifies 1.0.1.8 in the menu, version check and save writer. The analysis
+worker did not perform the Steam installation. Its owned 181-second run
+closed gracefully and produced a stable runtime language snapshot; no
+gameplay save fixture or compatibility result is inferred.
+
+The independently hash-checked comparison covers all 284 code entries:
+20 changed, none added or removed. `game-data-1018` fingerprints the binary
+`e00d1fd83d94a6724b76ba3b06e2de1aba0a946374b299e7538dc45e6dc0a44a`.
+All 35 language files match the post-run snapshot. Seventeen sources are
+added including the binary and previously unrecorded language hashes,
+bringing the register to 125. English Items, Bestiary and UI have new
+fingerprints; unchanged files retain earlier citations. Translation changes
+include the axe name and Deconstruct action in all seven languages,
+English dialogue corrections and Spanish names. Fonts are unchanged.
+
+Complete item initialization and numeric-ID-ordered recipe postprocessing
+establish new item 297, **Flint Axe**: type 16, Force damage class 16,
+6 base attack AP, 35 durability, 1 x 3 cells, range 1.5, 1.2 equip AP and
+attack-pattern totals 1--3. Its direct personal-menu recipe has no learning
+gate: 2 Twine (92), Branch (Willow) (34) and Flint (Large) (276), yielding
+one for 8 base AP. Literal weight 1 is retained in the initializer profile,
+not presented as effective weight. Twine normalizes from four Plant Fiber
+units to 0.03; the axe's ordered 70% recipe calculation then yields
+**0.43 kg**. Its 0.4-silver value is not increased by the price pass.
+No missing localized description, merchant stock or fixed loot rate is
+invented. The new entity, recipe, profiles, attack grid, taxonomy, hand
+classification and acquisition information follow existing item conventions.
+The generic noun-based browse order already puts Flint Axe with the axes.
+
+The only amended old database field is item 159's price: **20 to 12.5
+silver**, exactly 1 gold, 2 silver and 50 copper. All other old item fields,
+19 nature definitions and 46 being definitions are unchanged. Reproducing
+all 13 accepted treasure pools from the complete old helper and ordered
+item definitions first establishes the baseline. Re-running the same
+budget/minimum/type/dimension rules on 1.0.1.8 adds the axe only to
+outdoor-skeleton, Unwanted-remains and Survivor-remains pools, and Serpent
+Fang to common chests. The helper's candidate range becomes 0--297.
+Shaman mode 5 still takes only one-cell items, excluding the axe.
+The complete death handler places its existing budgeted treasure in a
+separate pickup; meat 162 stays in the corpse. No budget or probability
+change is claimed.
+
+`UI_Draw_64` checks an empty Hidden Hollow (108), no cursor item and UI
+readiness before returning its exact components: **4 Twine, 10 Twig
+(Willow) (19), 2 Branch (Willow)**. Item 19 is not Grass. This branch has
+no AP loss call; ordinary item-receiving behavior still governs overflow.
+Destroyed containers now close their local menu. Nearby-container amount,
+loss and membership helpers exclude status -210 as well as corpse -209,
+requiring plant materials to be harvested or picked up before crafting.
+Loot All is UI-gated; exhausted throwing, planting and placement references
+are forcibly removed. These are scoped fixes, not universal exploit proofs.
+Bag equip/drop recalculates anchor-only contents with nested real weight;
+Clay's Magus Hood (264) preserves its zero-content-weight exception.
+
+The raft constant and complete new `apcost_raft` helper produce 1.4 AP
+cardinally and 2.0 diagonally after the 1.4 multiplier and 0.2 rounding.
+Player draw and step callers use it for preview, affordability and loss.
+The sand penalty falls from 6 to 2; `apcost_step` gives ordinary clear
+cardinal sand 1.2 AP before other modifiers, not a universal step price.
+Mud remains 6. Rain's ordered hourly back-to-cloud check changes from
+`max(0.01, 0.25 * (1 + balance))` to
+`max(0.02, 0.275 * (1 + balance))`; the later direct-clearing check is
+unchanged. Weather, terrain, sand and action-point prose is amended.
+
+Complete `manager_area_Alarm_4` establishes that the stage-29 team-5
+rejection is now unconditional, formerly 95%. This is the eligible
+ambient outdoor/rift-24/25 caller, not all enemies, initial generation,
+saved-area catch-up or a purge. The area-13 early exit remains, and the
+separate 1.0.1.5 screenfader spider-revisit logic is unchanged. Earlier
+retraction history and immutable tester metadata/redirect direction remain.
+
+Simple Shelter's existing 1% step check now accepts weak tree shade as
+well as unshaded ground, without removing trees. Menu synchronization closes
+stale fire menus before incompatible actions; dousing stops the target
+light's emitter stream, not every particle system. Tool pickers gain bounded
+arrows/wheel scrolling and reset on closure. Codex filters actual visible
+categories before indexing: its bound 39 is not 39 visible categories.
+`load_player` resynchronizes movement/ground/depth/camera after loading
+coordinates, with no new save fields. These claims are derived from the
+complete affected branches and their helpers rather than stronger patch-note
+shorthand.
+
+Only the axe inventory frame is newly registered. The private 16 x 48
+frame `spr_ui_items16x48`, subimage 31, is normalized at zero alpha and
+enlarged 5x nearest-neighbor. The preserved original is 80 x 240; its crop
+is 75 x 220 at offset 0,10. Pillow and System.Drawing independently compare
+every pixel, scaling, bounds and hashes, followed by visual review.
+All previous 422 illustration records stay byte-for-byte unchanged; the
+register becomes 423 with 343 crops. The two PNGs and attribution sidecars
+stay outside Git. Their reviewed operator import, backups and live byte/
+author/credit/history acceptance are separate prerequisites to publication,
+not implied by source preparation. The provenance and focused release-test
+publication caps grow deliberately from 110 to 116 KiB and 12 to 16 KiB
+respectively for this evidence; other limits remain.
+
 ## Build output
 
 The builder reads exactly the named authored pages and vetted JSON. It sorts

@@ -1,4 +1,4 @@
-'''Version 1.0.1.5''' is the patch released on 27 November 2026, following [[Version 1.0.1.0]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852988563 official Steam announcement] was posted at 08:15:26 UTC. This wiki shows 1.0.1.5 values.
+'''Version 1.0.1.5''' is the patch released on 27 November 2026, following [[Version 1.0.1.0]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852988563 official Steam announcement] was posted at 08:15:26 UTC. The wiki now shows values from [[Version 1.0.1.8]]; this page preserves the earlier patch history.
 
 This page contains '''location spoilers''' for the spider cave.
 
