@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "build": "1.0.1.5",
+  "build": "1.0.1.8",
   "sources": [
     {
       "id": "starting-equipment",
@@ -519,9 +519,9 @@
       "confidence": "observed",
       "evidence": [
         {
-          "source": "game-data-0965",
+          "source": "game-data-1018",
           "section": "gml_GlobalScript_scr_items",
-          "key": "treasure_get_lootarray.irandom(287);loot_amountchances"
+          "key": "treasure_get_lootarray.irandom(297);loot_amountchances"
         },
         {
           "source": "game-data-0899",
@@ -4118,7 +4118,12 @@
     }
   ,
     {"id": "snail-remains", "title": "Giant Snail loot", "kind": "enemy", "summary": "Shell pieces found on a Giant Snail's corpse.", "conditions": ["Ordinary corpse loot, before recovered arrows or other additional effects."], "rows": [], "related_entities": ["Giant Snail", "Snail Shell Shard", "Intact Snail Shell"], "related_pages": ["Loot tables"], "confidence": "inferred", "evidence": [{"source": "game-data-0950", "section": "gml_Object_obj_being_Alarm_0", "key": "corpse43.item278/item279"}], "existing_entry_ids": ["corpse-43-278", "corpse-43-279"]},
-    {"id": "shaman-remains", "title": "Toadkin Shaman loot", "kind": "enemy", "summary": "Toadkin Meat and small budgeted treasure from a Toadkin Shaman.", "conditions": ["Ordinary corpse loot, before recovered arrows or other additional effects."], "rows": [], "related_entities": ["Toadkin Shaman", "Toadkin Meat"], "related_pages": ["Loot tables"], "confidence": "inferred", "evidence": [{"source": "game-data-0950", "section": "gml_Object_obj_being_Alarm_0", "key": "corpse42.item162/treasure_get_lootarray[5,1.2,0.25]"}], "existing_entry_ids": ["corpse-42-162"], "pool_refs": [{"pool": "shaman-remains", "condition": "A fixed 1.2-silver budget, separately from the Toadkin Meat drop. Exact per-item odds are unknown."}]}
+    {"id": "shaman-remains", "title": "Toadkin Shaman loot", "kind": "enemy", "summary": "Toadkin Meat remains in the corpse; small budgeted treasure appears as a separate nearby pickup.", "conditions": ["From 1.0.1.8 the treasure pickup is separate from the corpse meat. The treasure budget and one-cell restriction are unchanged; no fixed per-item odds or guaranteed coins are established."], "rows": [], "related_entities": ["Toadkin Shaman", "Toadkin Meat"], "related_pages": ["Loot tables"], "confidence": "inferred", "evidence": [{"source": "game-data-0950", "section": "gml_Object_obj_being_Alarm_0", "key": "corpse42.item162/treasure_get_lootarray[5,1.2,0.25]"},
+      {
+        "source": "game-data-1018",
+        "section": "gml_Object_obj_being_Alarm_0",
+        "key": "index42.lootArray.item162/extraArr/obj_container"
+      }], "existing_entry_ids": ["corpse-42-162"], "pool_refs": [{"pool": "shaman-remains", "condition": "A fixed 1.2-silver budget in a separate pickup, not inside the meat-bearing corpse. Only one-cell items qualify; the 1 x 3 Flint Axe cannot appear here."}]}
   ,
     {"id": "spider-45-remains", "title": "Mirk Lurker loot", "kind": "enemy", "summary": "Spider Meat and Spider Silk from a lootable Mirk Lurker corpse.", "conditions": ["Newly generated areas can provide a spider-cave entrance."], "rows": [], "related_entities": ["Mirk Lurker", "Spider Meat", "Spider Silk"], "related_pages": ["World generation", "Loot tables"], "confidence": "inferred", "evidence": [{"source": "game-data-0965", "section": "gml_Object_obj_being_Alarm_0", "key": "corpse[45]"}, {"source": "game-data-1000", "section": "gml_Object_manager_area_Alarm_2", "key": "eligibleCave.chance0.333.specialEntrance"}], "existing_entry_ids": ["corpse-45-284", "corpse-45-286"]},
     {"id": "spider-46-remains", "title": "Deathlob loot", "kind": "enemy", "summary": "Spider Meat and Spider Silk from a lootable Deathlob corpse.", "conditions": ["Newly generated areas can provide a spider-cave entrance."], "rows": [], "related_entities": ["Deathlob", "Spider Meat", "Spider Silk"], "related_pages": ["World generation", "Loot tables"], "confidence": "inferred", "evidence": [{"source": "game-data-0965", "section": "gml_Object_obj_being_Alarm_0", "key": "corpse[46]"}, {"source": "game-data-1000", "section": "gml_Object_manager_area_Alarm_2", "key": "eligibleCave.chance0.333.specialEntrance"}], "existing_entry_ids": ["corpse-46-284", "corpse-46-286"]}
@@ -4233,7 +4238,8 @@
         "item-293",
         "item-294",
         "item-295",
-        "item-296"
+        "item-296",
+        "item-297"
       ],
       "quantity": null,
       "probability": null,
@@ -4260,6 +4266,16 @@
           "source": "game-data-0899",
           "section": "gml_GlobalScript_scr_menu_related",
           "key": "menu_add.status[-214].maxam=loot_amountchances[3.25,50]/10"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "treasure_get_lootarray.irandom(297)/budget/type/cells/minimumValue"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[159].price/itemDB[297].price/type/sprite;recipe-postprocessing"
         }
       ]
     },
@@ -4494,7 +4510,8 @@
         "item-293",
         "item-294",
         "item-295",
-        "item-296"
+        "item-296",
+        "item-159"
       ],
       "quantity": null,
       "probability": null,
@@ -4521,6 +4538,16 @@
           "source": "game-data-0899",
           "section": "gml_GlobalScript_scr_menu_related",
           "key": "menu_add.index149.maxam=loot_amountchances[3.5,20]"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "treasure_get_lootarray.irandom(297)/budget/type/cells/minimumValue"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[159].price/itemDB[297].price/type/sprite;recipe-postprocessing"
         }
       ]
     },
@@ -5059,7 +5086,8 @@
         "item-277"
       ,
         "item-285",
-        "item-286"
+        "item-286",
+        "item-297"
       ],
       "quantity": null,
       "probability": null,
@@ -5086,6 +5114,16 @@
           "source": "game-data-0899",
           "section": "gml_Object_obj_being_Alarm_0",
           "key": "case31/case32.treasure_get_lootarray[1,1,0.1]"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "treasure_get_lootarray.irandom(297)/budget/type/cells/minimumValue"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[159].price/itemDB[297].price/type/sprite;recipe-postprocessing"
         }
       ]
     },
@@ -5167,7 +5205,8 @@
       ,
         "item-286"
       ,
-        "item-291"
+        "item-291",
+        "item-297"
       ],
       "quantity": null,
       "probability": null,
@@ -5194,6 +5233,16 @@
           "source": "game-data-0899",
           "section": "gml_Object_obj_being_Alarm_0",
           "key": "case35.treasure_get_lootarray[1,1.5,0.2]"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "treasure_get_lootarray.irandom(297)/budget/type/cells/minimumValue"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[159].price/itemDB[297].price/type/sprite;recipe-postprocessing"
         }
       ]
     }
@@ -5295,7 +5344,7 @@
     {
       "item": "item-48",
       "kind": "unreleased",
-      "text": "Not obtainable in 1.0.1.5. The game files name this item but give it no item data, so it has no stats, icon, recipe, seller or drop and cannot appear in play. It may be planned for a later update.",
+      "text": "Not obtainable in 1.0.1.8. The game files name this item but give it no item data, so it has no stats, icon, recipe, seller or drop and cannot appear in play. It may be planned for a later update.",
       "evidence": [
         {
           "source": "game-data-0899",
@@ -5307,7 +5356,7 @@
     {
       "item": "item-49",
       "kind": "unreleased",
-      "text": "Not obtainable in 1.0.1.5. The game files name this item but give it no item data, so it has no stats, icon, recipe, seller or drop and cannot appear in play. It may be planned for a later update.",
+      "text": "Not obtainable in 1.0.1.8. The game files name this item but give it no item data, so it has no stats, icon, recipe, seller or drop and cannot appear in play. It may be planned for a later update.",
       "evidence": [
         {
           "source": "game-data-0899",
@@ -5319,7 +5368,7 @@
     {
       "item": "item-40",
       "kind": "unverified",
-      "text": "Acquisition in 1.0.1.5: Unknown. Ordinary treasure excludes this ignition tool, and its value exceeds the Unwanted and Survivor corpse budgets. Recipes, fixed finds and sellers are not documented.",
+      "text": "Acquisition in 1.0.1.8: Unknown. Ordinary treasure excludes this ignition tool, and its value exceeds the Unwanted and Survivor corpse budgets. Recipes, fixed finds and sellers are not documented.",
       "evidence": [
         {
           "source": "game-data-0899",

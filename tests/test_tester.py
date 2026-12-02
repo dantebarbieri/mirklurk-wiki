@@ -28,10 +28,10 @@ class TesterDocumentationTests(unittest.TestCase):
         before = copy.deepcopy(self.stable)
         pages = build_pages(ROOT, *self.inputs)
         self.assertEqual(self.stable, before)
-        self.assertEqual(self.stable["game"]["build"], "1.0.1.5")
+        self.assertEqual(self.stable["game"]["build"], "1.0.1.8")
         self.assertLessEqual({row["id"] for row in self.tester["data"]["entities"]},
                              {row["id"] for row in self.stable["entities"]})
-        self.assertIn("'''Current version:''' 1.0.1.5", pages["Main Page"])
+        self.assertIn("'''Current version:''' 1.0.1.8", pages["Main Page"])
         self.assertNotIn("== 0.9.9.7 tester ==", pages["Finish Raft"])
         for entity in self.tester["data"]["entities"]:
             text = pages[entity["name"]]
@@ -143,12 +143,57 @@ class TesterDocumentationTests(unittest.TestCase):
         self.assertIn("as soon as Finish Raft crafting succeeds", page)
         self.assertIn("without reloading", page)
         self.assertEqual(page.count("Push targets a free tile 16 pixels away"), 1)
-        self.assertIn("AP costs, movement and direct-boarding rules are unchanged", page)
+        self.assertIn("That patch did not change their AP costs or direct-boarding rules", page)
         version = self.pages["Version 1.0.1.5"]
         self.assertIn("27 November 2026", version)
         self.assertIn("seventh language", version)
         self.assertIn("base text remains", version)
         self.assertIn("font already gained Polish characters in 1.0.1.0", version)
+
+    def test_flint_axe_has_normalized_weight_force_damage_and_one_recipe(self):
+        page = self.pages["Flint Axe"]
+        self.assertIn("0.43 kg", page)
+        self.assertIn("base weight of 1 kg", page)
+        self.assertIn("[[Force|", page)
+        self.assertIn("One-handed; main-hand slot", page)
+        for material, quantity in (("Twine", 2), ("Branch (Willow)", 1), ("Flint (Large)", 1)):
+            self.assertIn("{{Item|" + material + "|quantity=" + str(quantity) + "}}", page)
+        self.assertEqual(page.count("|output={{Item|Flint Axe|quantity=1}}"), 1)
+        self.assertNotIn("Base crafting cost", page.split("== How to acquire ==", 1)[0])
+        self.assertIn("Flint Axe icon (cropped).png", page)
+        self.assertIn("no confirmed merchant stock", page)
+        hollow = self.pages["Hidden Hollow"]
+        self.assertIn("10 Twig (Willow)", hollow)
+        self.assertIn("does not charge AP", hollow)
+        self.assertNotIn("10 Grass", hollow)
+
+    def test_patch_movement_weather_and_ambient_spawns_keep_their_scope(self):
+        self.assertIn("1.2 AP", self.pages["Sand"])
+        self.assertNotIn("Bare dry sand costs 1.4", self.pages["Sand"])
+        self.assertIn("1.4 AP for a cardinal step and 2.0 AP diagonally", self.pages["Finish Raft"])
+        self.assertIn("27.5%", self.pages["Weather"])
+        self.assertIn("only if the cloudy check fails", self.pages["Weather"])
+        world = self.pages["World generation"]
+        self.assertIn("unconditionally rejects", world)
+        self.assertIn("unrelated teams are not all disabled", world)
+        self.assertIn("does not purge saved enemies", world)
+        self.assertIn("separate saved-area catch-up", world)
+        self.assertIn("relative weights 15:1", world)
+        self.assertIn("ordinary caller still exits for the spider cave", world)
+
+    def test_changed_price_rechecks_pool_membership_without_putting_axe_in_shaman_loot(self):
+        acquisition = json.loads((ROOT / "content" / "facts" / "acquisition.json").read_text())
+        pools = {p["id"]: set(p["eligible_item_ids"]) for p in acquisition["pools"]}
+        self.assertIn("item-159", pools["chest-common"])
+        self.assertEqual({key for key, values in pools.items() if "item-297" in values},
+                         {"skeleton-outdoors", "unwanted-remains", "survivor-remains"})
+        shaman = self.pages["Toadkin Shaman loot"]
+        self.assertIn("separate nearby pickup", shaman)
+        self.assertIn("not inside the meat-bearing corpse", shaman)
+        self.assertIn("1 x 3 Flint Axe cannot appear here", shaman)
+        fang = next(p for p in self.inputs[2]["profiles"] if p["id"] == "item-159-initializer")
+        self.assertEqual(fang["values"]["initial-price"], 12.5)
+        self.assertIn("1 gold, 2 silver and 50 copper", self.pages["Version 1.0.1.8"])
 
     def test_shadowed_stable_entities_and_unapproved_beta_art_fail_before_rendering(self):
         def shadow(document):

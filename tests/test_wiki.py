@@ -301,14 +301,14 @@ class DataTests(unittest.TestCase):
         data = load_data(ROOT / "content" / "facts" / "game.json")
         self.assertEqual(
             {key: len(data[key]) for key in ("sources", "entities", "facts", "entries")},
-            {"sources": 108, "entities": 384, "facts": 107, "entries": 362},
+            {"sources": 125, "entities": 385, "facts": 107, "entries": 365},
         )
         self.assertEqual(
             Counter(entry["kind"] for entry in data["entries"]),
-            {"quest": 37, "merchant": 88, "recipe": 100, "loot": 94, "algorithm": 43},
+            {"quest": 37, "merchant": 88, "recipe": 101, "loot": 94, "algorithm": 45},
         )
         # 0.8.9.9 deliberately amended these original entries; the rest of the handoff stays pinned.
-        amended = {"skill-1-0-mechanics", "skill-3-4-mechanics", "loot-amount-distribution", "crafting-station-modifiers",
+        amended = {"skill-1-0-mechanics", "skill-3-4-mechanics", "loot-amount-distribution", "weather-state-machine", "crafting-station-modifiers",
                    *(f"skill-{group}-{skill}-mechanics" for group, skill in
                      ((0, 0), (0, 1), (0, 3), (1, 1), (1, 3), (1, 4))),
                    "corpse-budgeted-treasure", "corpse-30-66", "corpse-29-103", "corpse-4-82", "corpse-14-129",
@@ -319,25 +319,25 @@ class DataTests(unittest.TestCase):
         extension = {"sources": [], "entities": [], "facts": data["facts"][79:],
                      "entries": [row for row in data["entries"][:249] if row["id"] not in amended]}
         raw = json.dumps(extension, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), "b85b9e4b47d06c6b1decb7c51575e356f7fcc9369c7bfb8bebdaef3960eedff9")
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), "d4ebbcc68784e5c8b9bc97ff80fbd2ef75c93aa3b3704913f48e7c16b2f14769")
         supplement = {"sources": [], "entities": [], "facts": [],
                       "entries": [row for row in data["entries"][249:293] if row["id"] not in amended]}
         raw = json.dumps(supplement, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
         self.assertEqual(hashlib.sha256(raw).hexdigest(), "d6aa4b58cbb7179362901457682a3e5270931d4fa9fb1846beaa2e26520686cc")
         update = [row for index, row in enumerate(data["entries"]) if row["id"] in amended or index >= 293]
-        self.assertEqual(len(update), 101)
+        self.assertEqual(len(update), 105)
         raw = json.dumps(update, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), "c5231ab651598beff29a8dbf4c891c2bc201a1b2017d050063325a3e2506414f")
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), "33048e3f48feed81fce6b2e53cc203f55e02d5bfdf1afb7fb3dc4ea6205df7a0")
         self.assertEqual(data.get("illustrations", []), [])
         pages = build_pages(ROOT, data)
-        self.assertEqual(len([title for title, text in pages.items() if f"\n'''{title}''' groups " not in text]), 451)
+        self.assertEqual(len([title for title, text in pages.items() if f"\n'''{title}''' groups " not in text]), 453)
         self.assertTrue(RESEARCH_PAGE_FILES.keys() <= pages.keys())
         for title in RESEARCH_PAGE_FILES:
             self.assertIn(f"[[{title}]]", pages["Main Page"])
         self.assertIn("[[Loot mechanics", pages["Loot tables"])
         self.assertIn("Budgeted creature treasure", pages["Loot mechanics"])
         self.assertIn("There is no seed code you can enter to recreate a world", pages["World generation"])
-        self.assertIn("These guides cover '''1.0.1.5'''", pages["Game mechanics"])
+        self.assertIn("These guides cover '''1.0.1.8'''", pages["Game mechanics"])
         self.assertIn("versionString", audit_report(data))
         self.assertNotIn("versionString", pages["Game mechanics"])
 
@@ -357,7 +357,7 @@ class DataTests(unittest.TestCase):
         amended = [record for key in ("entities", "facts") for record in data[key] if record["id"] in AMENDED_0815]
         raw = json.dumps(amended, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
         self.assertEqual(hashlib.sha256(raw).hexdigest(), "7ce6c6f3f6a19475c651b7a9b1a745d9e9bce2ebd0f10dc6890e0c0f46b60a0f")
-        self.assertEqual(data["game"]["build"], "1.0.1.5")
+        self.assertEqual(data["game"]["build"], "1.0.1.8")
         self.assertEqual(
             {confidence: sum(f["confidence"] == confidence for f in data["facts"][:79])
              for confidence in ("localization-described", "inferred")},
@@ -628,7 +628,7 @@ class HealthArmorTests(unittest.TestCase):
         from wiki_render import cell_grid
         # 0.8.9.9 pin: adds the new beings' and magic weapons' grids and the reviewed item-188/189 melee changes.
         self.assertEqual(hashlib.sha256(json.dumps(self.details["grids"], sort_keys=True).encode()).hexdigest(),
-                         "1dbbf1eda46f38cd7cbb39bf79588eddb618bb913f127e374e00a37ef423fefd")
+                         "18690ce7cf54918a89146f5bf9a930d773ad8e6243730baf63caabf7cf80b925")
         totals = {0: 0, 1: 0, 2: 0, 3: 0}
         for grid in self.details["grids"]:
             rendered = cell_grid(grid, "being", self.data["illustrations"])

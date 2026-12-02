@@ -3,7 +3,7 @@
   "game": {
     "name": "MirkLurk",
     "developer": null,
-    "build": "1.0.1.5",
+    "build": "1.0.1.8",
     "steam_app_id": 3972980
   },
   "sources": [
@@ -654,6 +654,108 @@
       "path": "Languages\\Russian\\UI.ini",
       "sha256": "0aa257172127177d7b18a44a983a27f2cb171c2a7ef912f97431b07b4554d834",
       "build": "1.0.1.5"
+    },
+    {
+      "id": "game-data-1018",
+      "path": "data.win",
+      "sha256": "e00d1fd83d94a6724b76ba3b06e2de1aba0a946374b299e7538dc45e6dc0a44a",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "items-zh-1018",
+      "path": "Languages\\Chinese\\Items.ini",
+      "sha256": "a6a6ade46398dad85e2e557507294dc70176e58bf40013ae61fc125c481a0760",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "ui-zh-1018",
+      "path": "Languages\\Chinese\\UI.ini",
+      "sha256": "fc5814bf2a647b00039f87bb3dd6d93c123a1182654de8ff8ebec0e5c3580037",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "beings-en-1018",
+      "path": "Languages\\English\\Bestiary.ini",
+      "sha256": "f4fd5e3b1e4b26bae6e1de47165520825d2c06486c925a8462cd95ac74f97dd3",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "items-en-1018",
+      "path": "Languages\\English\\Items.ini",
+      "sha256": "aeb36a45e82e4b4190f348c6e0c3a5b3a4c09271e5f8f7f997bd90ba60f0c4fa",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "ui-en-1018",
+      "path": "Languages\\English\\UI.ini",
+      "sha256": "98ce04b1e877227d07a350d69cd97c4f73bfbeeff52142f6cf5b8e628118f3d1",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "beings-es-1018",
+      "path": "Languages\\Español\\Bestiary.ini",
+      "sha256": "1b5f11e64a2b35e7e92c8796cb5181d04f49061fc18bb55f243b97adce8ba8f2",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "items-es-1018",
+      "path": "Languages\\Español\\Items.ini",
+      "sha256": "3510303860ce16927556758700dfc91ce5c1eacd34591868cd089499a018704c",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "ui-es-1018",
+      "path": "Languages\\Español\\UI.ini",
+      "sha256": "95b581c1c311ec4359664af8570c83e3227f86c2895895d50d6f88157dc5a07c",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "items-de-1018",
+      "path": "Languages\\German\\Items.ini",
+      "sha256": "d0d01f3f59ca80ae8cba9ab85f08727d5d200f1da613e0bd8db2f1d32939c4b8",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "ui-de-1018",
+      "path": "Languages\\German\\UI.ini",
+      "sha256": "63622e1db689756d0b577a8fd728b952c8a5b871698f9d63fa09768d39253b2a",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "items-pl-1018",
+      "path": "Languages\\Polish\\Items.ini",
+      "sha256": "cea215e1a2e620633f87a8cb26d544fcfaf0736cdbc0695be1e3f6a0f0a0d405",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "ui-pl-1018",
+      "path": "Languages\\Polish\\UI.ini",
+      "sha256": "47325e8c68437160b6550a8bc3f2096d3cbeca22cc6217fd291603211b71d228",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "items-pt-1018",
+      "path": "Languages\\Portuguese (Brazil)\\Items.ini",
+      "sha256": "9584a5f15d49308cdd145e6ed3bb74175519896af885a63d1179b9c0a08c50f7",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "ui-pt-1018",
+      "path": "Languages\\Portuguese (Brazil)\\UI.ini",
+      "sha256": "a4364048167179d7b8a7c530406415e2b9a9e5f55ac2a13e6bd5dfc631e39e00",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "items-ru-1018",
+      "path": "Languages\\Russian\\Items.ini",
+      "sha256": "7864ad2c076dbf2b54f330ff2a55a8ecd4ab24315849f9775429c15eb343dcc1",
+      "build": "1.0.1.8"
+    },
+    {
+      "id": "ui-ru-1018",
+      "path": "Languages\\Russian\\UI.ini",
+      "sha256": "247950a32a0f990f572f93a3a0e4f38121a56b670a0d017454ca2e1da2a82e97",
+      "build": "1.0.1.8"
     }
   ],
   "entities": [
@@ -5528,6 +5630,19 @@
           "source": "items-en-1000",
           "section": "ItemTitles",
           "key": "296"
+        }
+      ]
+    },
+    {
+      "id": "item-297",
+      "category": "item",
+      "name": "Flint Axe",
+      "confidence": "observed",
+      "evidence": [
+        {
+          "source": "items-en-1018",
+          "section": "ItemTitles",
+          "key": "297"
         }
       ]
     },
@@ -16346,9 +16461,9 @@
       "confidence": "inferred",
       "evidence": [
         {
-          "source": "game-data",
+          "source": "game-data-1018",
           "section": "gml_GlobalScript_scr_basic_useful",
-          "key": "player_endturn.manager_day"
+          "key": "player_endturn.manager_day/backToCloudy/straightToSun"
         },
         {
           "source": "game-data",
@@ -16368,7 +16483,7 @@
           "Clear weather tests a cloud threshold of the larger of 0.02 and 0.12 times one minus the balance.",
           "Cloudy weather first tests clearing: the larger of 0.02 and 0.10 times one plus the balance. Only after failure does it test rain: the larger of 0.02 and 0.30 times one minus the balance.",
           "Rain onset from cloudy weather is disabled while daysAlive is below two and the difficulty ID is at most two.",
-          "Rainy weather first tests return to clouds using the larger of 0.01 and 0.25 times one plus the balance. Only after failure does it test direct clearing using the larger of 0.01 and 0.05 times one plus the balance.",
+          "Rainy weather first tests return to clouds using the larger of 0.02 and 0.275 times one plus the balance. Only after failure does it test direct clearing using the larger of 0.01 and 0.05 times one plus the balance.",
           "If rain continues, intensity is perturbed by a random amount between minus 0.10 and plus 0.10 and clamped. Ending rain can fade over subsequent turns."
         ],
         "fact_ids": [
@@ -18288,9 +18403,9 @@
       "confidence": "inferred",
       "evidence": [
         {
-          "source": "game-data-1000",
+          "source": "game-data-1018",
           "section": "gml_GlobalScript_scr_items",
-          "key": "loot_amountchances;treasure_get_lootarray.irandom(296)"
+          "key": "loot_amountchances;treasure_get_lootarray.irandom(297)"
         },
         {
           "source": "game-data",
@@ -18302,7 +18417,7 @@
         "page": "Loot tables",
         "steps": [
           "The amount helper builds progressively wider inclusive integer draws from the minimum up to the stated maximum, then chooses one of those draws uniformly. Low quantities therefore occur more frequently.",
-          "The treasure helper repeatedly samples an item ID from zero through 296, rejecting undefined or nonlootable entries and entries that fail budget, minimum-value, type, size or story conditions.",
+          "The treasure helper repeatedly samples an item ID from zero through 297, rejecting undefined or nonlootable entries and entries that fail budget, minimum-value, type, size or story conditions.",
           "Accepted items reduce the remaining value budget. Defined-item attempts increment a counter capped at 500; undefined-item draws and the early story-gated rejection are not counted.",
           "Durability and stack size can be randomized after selection. Listed shared bonus checks are additive rather than mutually exclusive weights."
         ],
@@ -22572,7 +22687,7 @@
           "The base item action cost is 6 AP rather than stable 0.9.6.5's 6.4 AP. The release adds Push, Pull and Board to the context menu; Push and Pull each cost 6 AP.",
           "Push targets a free tile 16 pixels away. AP is spent before the destination check, so a blocked push still costs AP. Pull moves the player 3 pixels away and then moves the raft toward that position; push nudges the player 3 pixels toward it.",
           "Direct boarding requires being within 8 pixels; otherwise interaction opens the context menu. Push/pull motion takes time and its destination is not saved. No persistence of an in-progress movement is promised.",
-          "Version 1.0.1.5 assigns the shared interaction menu as soon as Finish Raft crafting succeeds. The newly finished raft can therefore offer the existing Push, Pull and Board context actions without reloading. Their AP costs, movement and direct-boarding rules are unchanged."
+          "Version 1.0.1.5 assigns the shared interaction menu as soon as Finish Raft crafting succeeds. The newly finished raft can therefore offer the existing Push, Pull and Board context actions without reloading. That patch did not change their AP costs or direct-boarding rules."
         ],
         "fact_ids": []
       }
@@ -22794,6 +22909,134 @@
           "Placement checks up to 256 candidate positions for terrain, creature-class and collision requirements. If no suitable position is found, the candidate is destroyed, so a call need not add a creature.",
           "The distinct 1.0.1.0 revisit caller could select Mirk Runner, Mirk Mauler, Cave Troll or Firelouse in this cave. The unchanged ordinary turn-by-turn population updater exits before its dungeon fallback; that earlier correction did not rule out the separate revisit caller.",
           "Existing saved non-spider inhabitants are not purged. Area 13 no longer runs the ordinary cave-nature regrowth branch (nature 16, tile 148); other caves keep their existing restocking and regrowth rules. Initial spider-cave generation and creature stats are unchanged."
+        ],
+        "fact_ids": []
+      }
+    },
+    {
+      "id": "recipe-personal-crafting-menu-297",
+      "kind": "recipe",
+      "title": "Flint Axe at Personal crafting menu",
+      "summary": "Listed inputs and yield are the base recipe. Skill or station modifiers can reduce AP expenditure or ingredient consumption; this is not a claim about every effective crafting cost.",
+      "conditions": "Requires the listed ingredients and sufficient AP.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[297].components/craftCost/craftReturn"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_obj_player_Create_0",
+          "key": "myCraftingMenu.item[297]"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_inventory_has_reqs/player_inventory_get_amount"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "crafting.result.craftReturn/item_receive"
+        },
+        {
+          "source": "items-en-1018",
+          "section": "ItemTitles",
+          "key": "297"
+        }
+      ],
+      "details": {
+        "station": "Personal crafting menu",
+        "inputs": [
+          {
+            "item": "item-92",
+            "quantity": 2
+          },
+          {
+            "item": "item-34",
+            "quantity": 1
+          },
+          {
+            "item": "item-276",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "item-297",
+            "quantity": 1
+          }
+        ],
+        "cost": {
+          "amount": 8.0,
+          "unit": "base AP"
+        }
+      }
+    },
+    {
+      "id": "postboss-ambient-spawns-1018",
+      "kind": "algorithm",
+      "title": "Post-Scaal ambient spawning",
+      "summary": "After Scaal's defeat, the ordinary ambient caller rejects a selected Scaalmyr-team creature.",
+      "conditions": "Only this ambient caller is covered; existing creatures, initial generation and saved-area revisit callers are separate.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_manager_area_Alarm_4",
+          "key": "nonoutside-early-exit/popCap/class.team5/MAINQUESTSTAGE>=29"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_obj_being_Alarm_0",
+          "key": "index22.MAINQUESTSTAGE=29"
+        }
+      ],
+      "details": {
+        "page": "World generation",
+        "steps": [
+          "Once the main quest records Scaal's defeat, the ordinary ambient population updater unconditionally rejects a selected Scaalmyr-team creature. Previously this rejection had a 95% chance.",
+          "The caller can reach the selection in eligible outdoor areas and the two rift interior types. Other population, placement and combat checks still apply; unrelated teams are not all disabled.",
+          "This does not purge saved enemies, alter initial generation or replace the separate saved-area catch-up rules. The 1.0.1.5 spider-cave revisit branch remains unchanged, and the ordinary caller still exits for the spider cave before its later dungeon fallback."
+        ],
+        "fact_ids": []
+      }
+    },
+    {
+      "id": "raft-paddling-1018",
+      "kind": "algorithm",
+      "title": "Raft paddling costs",
+      "summary": "Cardinal and diagonal paddling share one AP calculation for preview, affordability and expenditure.",
+      "conditions": "Raft movement only; Push, Pull and direct boarding are separate actions.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1018",
+          "section": "gml_Room_rm_int_Create",
+          "key": "global.raftMoveCost"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "apcost_raft"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_obj_player_Draw_73",
+          "key": "state24.apcost_raft"
+        },
+        {
+          "source": "game-data-1018",
+          "section": "gml_Object_obj_player_Step_0",
+          "key": "state24.apcost_raft/affordability/player_ap_lose"
+        }
+      ],
+      "details": {
+        "page": "Finish Raft",
+        "steps": [
+          "From 1.0.1.8, paddling costs 1.4 AP for a cardinal step and 2.0 AP diagonally. The diagonal multiplies the base by 1.4 before rounding to 0.2 AP. Preview, combat affordability and actual AP loss use the same helper. Push, Pull and direct boarding are separate actions."
         ],
         "fact_ids": []
       }

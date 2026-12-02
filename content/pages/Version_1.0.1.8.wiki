@@ -1,0 +1,54 @@
+'''Version 1.0.1.8''' is the patch released on 2 December 2026, following [[Version 1.0.1.5]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567567415 official Steam announcement] was posted at 08:07:33 UTC. This wiki shows 1.0.1.8 values.
+
+This page contains '''late-story and location spoilers'''.
+
+== New content ==
+=== Flint Axe ===
+The [[Flint Axe]] is a one-handed Force weapon and chopping tool. Its personal-menu recipe needs 2 Twine, 1 Branch (Willow) and 1 Flint (Large) for one axe at 8 base AP, without a learning or workstation gate. Its attack costs 6 base AP, durability is 35, and inventory footprint is 1 x 3.
+
+'''Not in the patch notes:''' crafting adjustments make its effective weight 0.43 kg, not the listed 1 kg base weight. Its base value stays 40 copper. It can qualify for outdoor-skeleton, Unwanted-remains and Survivor-remains treasure rolls; budget and selection checks still apply. It cannot fit the one-cell Shaman pool, and no merchant stock is confirmed.
+
+== Changes ==
+=== Hidden Hollow ===
+An empty [[Hidden Hollow]] now offers Deconstruct. With the cursor empty and the UI ready, it returns the full recipe: 4 Twine, 10 [[Twig (Willow)]] and 2 Branch (Willow), then removes the hollow. This is not a general container action.
+
+'''Not in the patch notes:''' this branch has no AP charge. Returns use the normal item-receiving rules, so do not assume every returned item fits in your inventory.
+
+=== Movement ===
+Paddling a [[Finish Raft|finished raft]] costs 1.4 [[Action points|AP]] cardinally and 2.0 AP diagonally, rather than a flat 1.8. The preview, combat affordability and actual AP loss use the same calculation; Push, Pull and direct boarding are separate actions.
+
+The [[Sand]] land penalty drops from 6 to 2, giving an ordinary unobstructed cardinal base step of 1.2 AP rather than 1.4. [[Terrain|Vegetation]], skills, encumbrance, diagonals and water can alter the actual cost. Mud keeps its old penalty.
+
+=== Rain ===
+[[Weather|Rain]] has a higher hourly chance of returning to clouds: the coefficient rises from 25% to 27.5%, multiplied by one plus the rain-history balance, with the minimum rising from 1% to 2%. At zero balance the check is 27.5%. Direct clearing remains a separate, unchanged check after that one fails. This does not establish a fixed rain duration or reduce every rain-onset chance.
+
+=== Serpent Fang ===
+[[Serpent Fang]] base value falls from 2 gold to '''1 gold, 2 silver and 50 copper''' (12.5 silver), not 12 silver. Its other stats are unchanged. The lower value also makes it eligible for common-chest treasure selection, subject to the budget and remaining selection checks.
+
+=== After Scaal ===
+After [[Scaal]] is defeated, the ordinary ambient population updater unconditionally rejects a selected Scaalmyr-team creature, rather than rejecting it 95% of the time. This concerns that [[World generation|ambient caller]], not every enemy, initial generation, saved-area revisits or removal of existing inhabitants.
+
+The separate spider-cave revisit rules introduced in 1.0.1.5 are unchanged. The ordinary updater still exits for the spider cave before its later dungeon fallback.
+
+=== Toadkin Shaman loot ===
+[[Toadkin Shaman loot|Shaman treasure]] appears in a separate pickup rather than inside the corpse. [[Toadkin Meat]] remains in the corpse. The 1.2-silver treasure budget and one-cell restriction are unchanged: this does not guarantee coins or allow the new axe.
+
+== Fixes ==
+=== Inventory, crafting and containers ===
+The patch addresses item duplication with tighter Loot All timing and removal of exhausted item references after throwing, planting or placing the last unit. This is a scoped fix, not proof that every duplication exploit is impossible.
+
+Plant materials must be harvested or picked up before crafting. The nearby-container helpers no longer count the temporary searched-plant container; ordinary inventory and eligible nearby containers still work.
+
+Equipping or dropping a bag recalculates the weight of its contents, counting an item's anchor only once and including nested contents. [[Clay's Magus Hood]] keeps its weightless-pocket exception.
+
+=== Shelter, fire and menus ===
+[[Simple Shelter]] can replace a tree's weaker shade through its existing 1% step check; it is not immediate and does not remove trees. Stale fire menus are closed before incompatible interactions, addressing the reported rare fire-start crash. Dousing a placed light stops that light's flame-emitter stream.
+
+Tool-selection menus for chopping and butchering can scroll through large collections, with arrows, wheel support and a reset when closed. Codex scrolling now indexes the actual visible categories.
+
+'''Not in the patch notes:''' loading a player now resynchronizes the loaded position's movement, ground, depth and camera state. No new save fields or save-compatibility guarantee are established.
+
+=== Text ===
+English dialogue typos and several Spanish names are corrected. The axe name and Deconstruct action are localized in all seven languages. Existing English entity names and font coverage are unchanged.
+
+[[Versions]] | [[Game mechanics]] | [[Main Page]]

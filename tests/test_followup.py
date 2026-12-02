@@ -92,7 +92,7 @@ class FollowupTests(unittest.TestCase):
         # Both are re-pinned for readable anchors and title selectors replacing source-ID anchors.
         # Strip only the known mobile wrappers and float clears for this comparison, never for sync.
         digests = {
-            "Items": "ff56b8635705d5dfb4f5edf3ec2c0843a639a138fdf18b6474abcdd40396c96d",
+            "Items": "5904bc70927f155cecd0ed022c917280ac40b2d386b022c280798a070129f90f",
             "Wooden Recorder": "530049392f8fadd7d209949fdb1356a6c317d1227e1783b404460fa55d02e5e9",
         }
         for title, digest in digests.items():

@@ -536,6 +536,32 @@ Uploads outside the data, such as the four pre-mature `File:Nature-4.png`,
 `File:Nature-7.png`, `File:Nature-17.png` and `File:Nature-20.png` tiles, are
 not moved; a reviewer decides whether to delete them.
 
+## Version 1.0.1.8 Flint Axe
+
+The new Flint Axe uses item 297's `spr_ui_items16x48` frame 31. The private
+16 x 48 native canvas is enlarged **5x** (not 8x) with nearest-neighbor
+scaling after fully transparent pixels are zeroed. Its alpha-bound crop
+removes only transparent margins at uploaded offset 0,10:
+
+| File | Dimensions | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `File:Flint Axe icon.png` | 80 x 240 | 1,175 | `3d74da517d3e3c3c226520cacc50d1a481c2a2e0bcaf019467109cf2d788e920` |
+| `File:Flint Axe icon (cropped).png` | 75 x 220 | 1,124 | `46d9a39e081cfa0309d8b5e3329deff6c81db87e59754e90e0c1d7b1942e185c` |
+
+Pillow and System.Drawing independently verify every pixel, native-scale
+correspondence, crop boundary and hash. Visual review confirms the selected
+inventory axe. Both individually reviewed PNGs and their Summary/Credit
+sidecars remain outside Git and retain the established Edym Pixels
+public-wiki permission wording, not a repository redistribution license.
+The active register becomes **423 illustrations and 343 crops**, preserving
+all previous 422 records exactly. No flag, equipped animation or other
+unnecessary game asset is imported.
+
+The two-file operator import must follow the guarded workflow below,
+including immediate paired pre/post snapshots, shared lock, web freeze,
+dry-run review and exact served-byte/WikiAdmin/credit/history acceptance
+before publication. Prepared metadata does not assert an import occurred.
+
 ## Transparent-margin crops
 
 The 2026-10-02 crop pass removes empty transparent padding without rewriting

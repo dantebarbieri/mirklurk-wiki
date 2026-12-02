@@ -48,7 +48,7 @@ class AcquisitionTests(unittest.TestCase):
         self.assertEqual(unverified, {"item-40", "item-48", "item-49", "item-292"})
         self.assertFalse(normal & unverified)
         self.assertIn("item-254", normal)
-        self.assertEqual(len(normal | (notes.keys() - unverified)), 280)
+        self.assertEqual(len(normal | (notes.keys() - unverified)), 281)
         self.assertEqual(normal | notes.keys(), {entity["id"] for entity in self.data["entities"] if entity["category"] == "item"})
         self.assertFalse(any("No documented acquisition source is available yet." in text for text in self.pages.values()))
         self.assertIn("built-in", self.pages["Unarmed"])
@@ -78,7 +78,7 @@ class AcquisitionTests(unittest.TestCase):
                 for slot in slots:
                     self.assertIn("[[:Category:" + slot + "|", section)
         anchors = re.findall(r'id="item-([^"]+)"', self.pages["Items"])
-        self.assertEqual(len(anchors), 283)
+        self.assertEqual(len(anchors), 284)
         self.assertEqual(set(anchors), {locations[row["id"]].replace(" ", "_") for row in self.data["entities"] if row["category"] == "item" and row["id"] != "item-31"})
 
     def test_overlapping_clothing_tags_never_duplicate_primary_index_anchors(self):
@@ -168,7 +168,7 @@ class AcquisitionTests(unittest.TestCase):
         # Prose carries prerequisites too: retain condition, odds_note and probability.scope.
         snapshot = json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n"
         self.assertEqual(hashlib.sha256(snapshot.encode()).hexdigest(),
-                         "a81ff2a2a9151939e58dd8ba332ee154e0fa379edbddabb9ad8f7a803d4a9dc0")
+                         "7048096a27439853ecc1df975acd9c2d1cf8a017b043754b524e27bbf4f1578d")
 
     def test_gathering_quantities_and_insect_distributions_remain_exact(self):
         sources = {source["id"]: source for source in self.catalog["acquisition"]["sources"]}
@@ -344,11 +344,11 @@ class AcquisitionTests(unittest.TestCase):
         from test_editorial import gameplay_record
         unchanged = [gameplay_record(pool) for pool in document["pools"]]
         self.assertEqual(hashlib.sha256((json.dumps(unchanged, sort_keys=True, separators=(",", ":")) + "\n").encode()).hexdigest(),
-                         "8adba713352f0ff0aec72cf9c6d2d68347b1fea3f89dff79cf771d63df26efa4")
+                         "3b821fc851c00d9a860a4a43d86789ee80dc3c0cfd06a8d04ff04b8aefc2e795")
         self.assertEqual({identity: len(pool["eligible_item_ids"]) for identity, pool in pools.items()}, {
-            "skeleton-outdoors": 100, "skeleton-indoors": 78, "chest-common": 109, "chest-middle": 107,
+            "skeleton-outdoors": 101, "skeleton-indoors": 78, "chest-common": 110, "chest-middle": 107,
             "chest-rich": 89, "ruins-large": 21, "ruins-small": 10, "nest-tiny": 7,
-            "cracks-tiny": 6, "unwanted-remains": 75, "survivor-remains": 70, "shaman-remains": 6,
+            "cracks-tiny": 6, "unwanted-remains": 76, "survivor-remains": 71, "shaman-remains": 6,
             "webbed-treasure": 98,
         })
         self.assertEqual(pools["chest-common"]["item_conditions"], {})

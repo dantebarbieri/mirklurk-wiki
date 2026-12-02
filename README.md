@@ -143,34 +143,44 @@ variants, and corrects fonts, translations and long equipment labels.
 comparison and 30 verified language files. No new item art or world-generation
 changes are introduced.
 
-Patch **1.0.1.5**, released on 2026-11-27, is the stable/default reference.
-It adds Polish and an eating-sound option that substitutes a UI thud, fixes
+Patch **1.0.1.5**, released on 2026-11-27, adds Polish and an
+eating-sound option that substitutes a UI thud, fixes
 newly finished raft interactions, and changes the distinct saved spider-cave
 revisit caller. Placement can fail and saved non-spiders are not purged;
 the ordinary population updater's early exit remains unchanged.
 [Provenance](docs/PROVENANCE.md#version-1015-update) records 11 changed code
 entries, 35 verified language files and the additive historical caller evidence.
-Existing stats, fonts and approved item artwork are unchanged.
+Existing stats, fonts and approved item artwork are unchanged in that patch.
 
-The reference now contains **107 numeric facts and 362 structured entries**:
-37 quest/journal notes, 88 merchant offers, 100 station-specific recipe
-variants, 94 conditional loot entries, and 43 original algorithm/skill
-summaries. The encyclopedia presentation generates 555 main-namespace pages:
-379 stable individual item, being, nature, skill, and damage-type pages,
+Patch **1.0.1.8**, released on 2026-12-02, is the stable/default reference.
+It adds the craftable Flint Axe and empty Hidden Hollow deconstruction,
+adjusts raft/sand movement, rain ending and Serpent Fang value, separates
+Shaman treasure from corpse meat, and tightens post-Scaal ambient spawning.
+Inventory, shelter, tool-picker, Codex and fire-menu fixes retain their
+source-supported limits. [Provenance](docs/PROVENANCE.md#version-1018-update)
+records 20 changed code entries, all 35 runtime language hashes, the ordered
+0.43 kg axe calculation and reproduced treasure pools. Only the axe needs
+new original/cropped art; previous artwork and tester history are preserved.
+
+The reference now contains **107 numeric facts and 365 structured entries**:
+37 quest/journal notes, 88 merchant offers, 101 station-specific recipe
+variants, 94 conditional loot entries, and 45 original algorithm/skill
+summaries. The encyclopedia presentation generates 557 main-namespace pages:
+380 stable individual item, being, nature, skill, and damage-type pages,
 54 item-family
 pages, plus workstation articles, topic guides/indexes, the version pages and
 compatibility redirects. Another 125 ordinary MediaWiki category pages support hierarchical
 browsing; the retired Miscellaneous items category redirects to Items.
 
-Supplemental source-scoped profiles preserve **3,037 scalar values**
-in 617 profiles across 331 entities: 269 items, 46 beings, and 16 nature records.
+Supplemental source-scoped profiles preserve **3,182 scalar values**
+in 634 profiles across 345 entities: 283 items, 46 beings, and 16 nature records.
 Their 55 shared property definitions distinguish literal initializer values,
 computed attack-pattern totals, and unresolved runtime effects. Flax and Linen
 have localized names but no reviewed initializer profile; no stats are invented
 for them. Equipment AP costs are documented separately from attack/use costs,
-and 48 range profiles record each weapon's literal reach in tiles.
+and 55 range profiles record each weapon's literal reach in tiles.
 
-The 148 curated grids preserve 46 base health shapes and 102 attack patterns,
+The 154 curated grids preserve 46 base health shapes and 108 attack patterns,
 including holes, orientation, armor layers, and occupied zero-to-one cells.
 Native `{{Health grid|...}}` and `{{Attack grid|...}}` templates render accessible
 tables with coordinate/value hover titles. They reference three separately approved shield
@@ -194,11 +204,10 @@ image-sizing policy as other artwork. See [author syntax and limits](docs/TEMPLA
 [separate runtime deployment prerequisite](docs/DEPLOYMENT.md). Publication
 fails closed before page edits if the target wiki lacks working Scribunto.
 
-The metadata-only artwork register covers 409 reviewed selections: 266 items,
-44 beings, 25 skills, 16 nature records, three workstation variants and 31
-ground and area guide images.
+The metadata-only artwork register covers 423 reviewed selections for items,
+beings, skills, nature, workstation variants, and ground and area guides.
 Three supplementary NPC-location exteriors and ten overworld sprites
-preserve the existing portraits. 329 records now embed transparent-margin crops
+preserve the existing portraits. 343 records now embed transparent-margin crops
 under `(cropped)` File titles; the original Files are kept. All File titles
 use readable [page-title names](docs/IMAGES.md#file-titles)
 ([details](docs/IMAGES.md#transparent-margin-crops)).
