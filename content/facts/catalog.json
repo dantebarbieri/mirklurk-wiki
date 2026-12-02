@@ -5741,7 +5741,7 @@
         "Clear weather tests a cloud threshold of the larger of 2% and 12% times one minus the balance.",
         "Cloudy weather first tests clearing: the larger of 2% and 10% times one plus the balance. Only after failure does it test rain: the larger of 2% and 30% times one minus the balance.",
         "The early-game protection described above can block this transition from clouds to new rain; it does not promise clear skies throughout the protected period.",
-        "Rainy weather first tests return to clouds using the larger of 1% and 25% times one plus the balance. Only after failure does it test direct clearing using the larger of 1% and 5% times one plus the balance.",
+        "Rainy weather first tests return to clouds using the larger of 2% and 27.5% times one plus the balance. Only after failure does it test direct clearing using the larger of 1% and 5% times one plus the balance.",
         "If rain continues, intensity changes by a random amount between minus 10 and plus 10 percentage points and is clamped to its limits. Ending rain can fade over subsequent turns."
       ],
       "summary": "Weather checks run on hourly turn boundaries. Later checks run only if earlier ones fail.",

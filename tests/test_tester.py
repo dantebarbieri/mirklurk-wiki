@@ -173,6 +173,11 @@ class TesterDocumentationTests(unittest.TestCase):
         self.assertIn("1.4 AP for a cardinal step and 2.0 AP diagonally", self.pages["Finish Raft"])
         self.assertIn("27.5%", self.pages["Weather"])
         self.assertIn("only if the cloudy check fails", self.pages["Weather"])
+        self.assertIn(
+            "Rainy weather first tests return to clouds using the larger of 2% and 27.5% times one plus the balance. "
+            "Only after failure does it test direct clearing using the larger of 1% and 5% times one plus the balance.",
+            self.pages["Weather"],
+        )
         world = self.pages["World generation"]
         self.assertIn("unconditionally rejects", world)
         self.assertIn("unrelated teams are not all disabled", world)
