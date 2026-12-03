@@ -1224,6 +1224,75 @@ not implied by source preparation. The provenance and focused release-test
 publication caps grow deliberately from 110 to 116 KiB and 12 to 16 KiB
 respectively for this evidence; other limits remain.
 
+## Version 1.0.2.0 update
+
+The official announcement was posted on 3 December 2026 at 08:52:59 UTC.
+The installed public menu, version check and save writer identify 1.0.2.0
+(Steam build 27110335). The coordinator observed the already-installed game
+running for 180.795764 seconds and closing gracefully; this is not evidence
+of a save-load, gameplay or restore test. No new save fixture is claimed.
+
+All 284 old/new code-entry hashes were independently compared with their
+private dumps: 16 differ, none were added or removed. The database constructors
+retain all 283 items, 19 nature records and 46 beings; quests, loot, merchants,
+recipes and world generation remain unchanged. `game-data-1020` records the
+new binary identity. All 35 language files match the immutable runtime
+snapshot; only the seven `UI.ini` files changed, each adding `TTgen` key 49.
+Their seven new source records bring the source register to 133. Only five
+English files were freshly written at startup; not every translation is
+claimed regenerated. Raw strings, dumps and binaries remain private.
+
+`weather-state-machine` is amended in place and both its catalog display
+override and Weather guide are updated. The complete `player_endturn`
+function in `gml_GlobalScript_scr_basic_useful` decrements a positive cooldown
+once per accepted eight-minute turn, zeroes only the hourly cloudy-to-rain
+roll while it is positive, and starts an inclusive `i_r(70,220)` counter only
+when positive rain fading reaches zero. `i_r` in `scr_smartones` delegates to
+the inclusive integer range helper. Thus the counter is 560–1760 game minutes
+(9h20–29h20), not an exact dry-interval prediction or protection from every
+weather change. `manager_day_Create_0` initializes zero; `save_player` and
+the guarded `load_player` persist optional `MDrainCooldown`. Existing
+1.0.1.8 ending coefficients and separate direct-clearing checks are preserved.
+
+The new inferred `menu-locking-and-persistence-1020` algorithm cites complete
+`ui_grabbercloser`/`UI_close_all`, `UI_Step_0`, `menu_add`/`menu_close`,
+`save_player`/`load_player`, and `textf_keyreplace` implementations plus the
+new tooltip identity and player menu construction. Only player-parent types
+0, 1 and 6 qualify; unlinked menus expose a toggle and linked eligible menus
+inherit the parent value. The Close sweep skips locked menus, whereas dragging
+and direct X closing remain separate. Movement, targeting and other menus can
+still delay Options. Existing configurable keyboard/controller Close bindings
+are substituted into the tooltip; no new input action is introduced.
+
+The seven optional `[X,Y,locked]` arrays are `equipSETS`, `statSETS`,
+`craftingSETS`, `fireSETS`, `campfireSETS`, `journalSETS` and `largeTTSETS`.
+Every load is individually existence-guarded. They are not seven lockable
+classes or a list of open menus; carried inventories also travel through the
+existing equipped-item serialization and grid reconstruction. The Controls
+guide's unbound-Esc sentence now respects locks. `menu_close` clears the cursor
+highlight/tile and primes `checkTick=7`; the cursor caller retains its gated
+eight-tick check, so no exact real-time response is promised.
+
+The Version page records the complete guarded `apcost_raft` behavior without
+changing valid 1.4/2.0 AP costs, removal of the repeated-search collision bypass
+without changing plant yields, and tree-shadow stride 3 to 2 with existing
+culling and branch/vine/leaf rules retained. Codex tooltip storage changes,
+not the 35 visible categories. Fonts are unchanged. Of 4,248 identical sprite
+frames, only two UI frames changed and three UI frames were added; entity
+artwork is unchanged and no optional padlock images are imported. The removed
+`ost_final` resource does not establish ending behavior; all other 426 sound
+records/audio remain unchanged.
+
+There are now 366 entries and one new authored page, Version 1.0.2.0.
+The prior 385 entities, 107 facts, all profiles, grids, recipe rows, treasure
+pools, illustrations and tester source remain preserved. Flint Axe retains
+its 0.43 kg effective weight and Serpent Fang its 12.5-silver value. All 28
+accepted live Files and their history remain outside this source-only update.
+Publication and any runtime changes still require a separately coordinated
+window; source readiness is not deployment acceptance.
+The provenance publication cap deliberately grows from 116 to 120 KiB for
+this evidence; other caps remain unchanged.
+
 ## Build output
 
 The builder reads exactly the named authored pages and vetted JSON. It sorts

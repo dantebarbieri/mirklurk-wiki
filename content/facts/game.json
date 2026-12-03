@@ -3,7 +3,7 @@
   "game": {
     "name": "MirkLurk",
     "developer": null,
-    "build": "1.0.1.8",
+    "build": "1.0.2.0",
     "steam_app_id": 3972980
   },
   "sources": [
@@ -756,6 +756,54 @@
       "path": "Languages\\Russian\\UI.ini",
       "sha256": "247950a32a0f990f572f93a3a0e4f38121a56b670a0d017454ca2e1da2a82e97",
       "build": "1.0.1.8"
+    },
+    {
+      "id": "game-data-1020",
+      "path": "data.win",
+      "sha256": "282d23049de87500ffa1058d740a8585e59630cf11957ea2eeec9b450eaec9f3",
+      "build": "1.0.2.0"
+    },
+    {
+      "id": "ui-zh-1020",
+      "path": "Languages\\Chinese\\UI.ini",
+      "sha256": "b173571eec3720d163ce6024658d2bc541793c8b0f38148820b301875b83578f",
+      "build": "1.0.2.0"
+    },
+    {
+      "id": "ui-en-1020",
+      "path": "Languages\\English\\UI.ini",
+      "sha256": "458b935707f68d13475af4be26a1672298ab19210dd2cbeb4b409af7138d9344",
+      "build": "1.0.2.0"
+    },
+    {
+      "id": "ui-es-1020",
+      "path": "Languages\\Español\\UI.ini",
+      "sha256": "00a47c0551d424ad49b21e826f2d64f9622dca169a0b83f495a6a58f9934f9da",
+      "build": "1.0.2.0"
+    },
+    {
+      "id": "ui-de-1020",
+      "path": "Languages\\German\\UI.ini",
+      "sha256": "d80663ee81e3c8f60f64a59ddd6de8dad5e4e435b7dd1f176c5870e93896de78",
+      "build": "1.0.2.0"
+    },
+    {
+      "id": "ui-pl-1020",
+      "path": "Languages\\Polish\\UI.ini",
+      "sha256": "cf80f341ff70deaefc8ccbf92c4fe706f874478e8951ea6d9ed4fb8f865c94f6",
+      "build": "1.0.2.0"
+    },
+    {
+      "id": "ui-pt-1020",
+      "path": "Languages\\Portuguese (Brazil)\\UI.ini",
+      "sha256": "41f1fe18d549e78338ae727638cdd9b6ee9f209fe08481428f600b405d180fef",
+      "build": "1.0.2.0"
+    },
+    {
+      "id": "ui-ru-1020",
+      "path": "Languages\\Russian\\UI.ini",
+      "sha256": "f3467082b810af4c9a7533c445321c7a1b96a326a54ea9e0f10d5b1638a07a53",
+      "build": "1.0.2.0"
     }
   ],
   "entities": [
@@ -16461,9 +16509,9 @@
       "confidence": "inferred",
       "evidence": [
         {
-          "source": "game-data-1018",
+          "source": "game-data-1020",
           "section": "gml_GlobalScript_scr_basic_useful",
-          "key": "player_endturn.manager_day/backToCloudy/straightToSun"
+          "key": "player_endturn.minute+=8/rainCooldown/backToCloudy/straightToSun"
         },
         {
           "source": "game-data",
@@ -16474,6 +16522,21 @@
           "source": "game-data",
           "section": "gml_GlobalScript_scr_smartones",
           "key": "chance/f_r"
+        },
+        {
+          "source": "game-data-1020",
+          "section": "gml_Object_manager_day_Create_0",
+          "key": "rainCooldown=0"
+        },
+        {
+          "source": "game-data-1020",
+          "section": "gml_GlobalScript_scr_saveload",
+          "key": "save_player.MDrainCooldown/load_player.variable_struct_exists"
+        },
+        {
+          "source": "game-data-1020",
+          "section": "gml_GlobalScript_scr_smartones",
+          "key": "i_r.irandom_range"
         }
       ],
       "details": {
@@ -16484,7 +16547,9 @@
           "Cloudy weather first tests clearing: the larger of 0.02 and 0.10 times one plus the balance. Only after failure does it test rain: the larger of 0.02 and 0.30 times one minus the balance.",
           "Rain onset from cloudy weather is disabled while daysAlive is below two and the difficulty ID is at most two.",
           "Rainy weather first tests return to clouds using the larger of 0.02 and 0.275 times one plus the balance. Only after failure does it test direct clearing using the larger of 0.01 and 0.05 times one plus the balance.",
-          "If rain continues, intensity is perturbed by a random amount between minus 0.10 and plus 0.10 and clamped. Ending rain can fade over subsequent turns."
+          "If rain continues, intensity is perturbed by a random amount between minus 0.10 and plus 0.10 and clamped. Ending rain can fade over subsequent turns.",
+          "When fading rain reaches zero, a cooldown of 70 through 220 end-turns inclusive starts. At eight game minutes per turn this is 9 hours 20 minutes to 29 hours 20 minutes, not an exact fixed dry interval. While the counter is positive, it blocks only the hourly cloudy-to-rain roll; hourly timing and later random rolls can extend the wait. Other ways of setting rain to zero do not all start the counter, and this is not immunity to forced weather changes.",
+          "The counter decreases once per accepted end-turn and is saved with the character. Older saves without it keep the default zero. The existing rain-history balance, early-game protection, cloud/sun checks and 1.0.1.8 rain-ending coefficients otherwise remain unchanged."
         ],
         "fact_ids": [
           "turn-minutes",
@@ -23037,6 +23102,62 @@
         "page": "Finish Raft",
         "steps": [
           "From 1.0.1.8, paddling costs 1.4 AP for a cardinal step and 2.0 AP diagonally. The diagonal multiplies the base by 1.4 before rounding to 0.2 AP. Preview, combat affordability and actual AP loss use the same helper. Push, Pull and direct boarding are separate actions."
+        ],
+        "fact_ids": []
+      }
+    },
+    {
+      "id": "menu-locking-and-persistence-1020",
+      "kind": "algorithm",
+      "title": "Menu locking and saved positions",
+      "summary": "Keep eligible carried menus open during Close, and retain character-specific menu positions.",
+      "conditions": "Player-owned menus only; a Close-key lock is not a drag lock or protection from the direct X button.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1020",
+          "section": "gml_GlobalScript_scr_gui_general",
+          "key": "ui_grabbercloser.type0/1/6.player-parent/linkedMenu/locked;UI_close_all/direct-X"
+        },
+        {
+          "source": "game-data-1020",
+          "section": "gml_Object_UI_Step_0",
+          "key": "keyClose/safetyESC.locked-skip/allIsClosed/options"
+        },
+        {
+          "source": "game-data-1020",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_add.missing-locked=false/menu_close"
+        },
+        {
+          "source": "game-data-1020",
+          "section": "gml_GlobalScript_scr_saveload",
+          "key": "save_player/load_player.equipSETS/statSETS/craftingSETS/fireSETS/campfireSETS/journalSETS/largeTTSETS"
+        },
+        {
+          "source": "game-data-1020",
+          "section": "gml_GlobalScript_scr_text_related",
+          "key": "textf_keyreplace.QQQ.inputClose/inputClosePad"
+        },
+        {
+          "source": "ui-en-1020",
+          "section": "TTgen",
+          "key": "49"
+        },
+        {
+          "source": "game-data-1020",
+          "section": "gml_Object_obj_player_Create_0",
+          "key": "myEquips/playerStats/menu.locked=false"
+        }
+      ],
+      "details": {
+        "page": "Controls",
+        "steps": [
+          "The padlock is available on player-owned carried inventory, Equipment and Stats & Skills menus. Only an unlinked eligible menu exposes its own button; linked eligible menus inherit their parent's lock. Ground containers do not gain this lock.",
+          "Locked menus are skipped by the Close-key sweep. Close is configurable for keyboard and controller, and the tooltip shows the active binding. This is not a drag lock: you can still move a locked window, and its direct X button still uses the normal close checks.",
+          "Locked menus alone no longer prevent Options from opening, but movement, targets, placement or other menus can still need clearing first. This does not guarantee Options on the first press.",
+          "Character saves retain position and lock values for seven menus: Equipment, Stats & Skills, Crafting, Fire, Campfire, Journal and Codex/help. Seven saved menu settings do not mean seven lockable menu classes; only the eligible carried inventory, Equipment and Stats & Skills menus expose locks.",
+          "The existing equipped-item save path also preserves carried inventory menu positions and their lock state. Each new menu setting is loaded only when present, so older saves without it keep their constructed defaults. These are character-save settings, not new global Options settings or a new saved list of open windows."
         ],
         "fact_ids": []
       }
