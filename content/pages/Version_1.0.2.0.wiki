@@ -1,0 +1,37 @@
+'''Version 1.0.2.0''' is the patch released on 3 December 2026, following [[Version 1.0.1.8]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572089 official Steam announcement] was posted at 08:52:59 UTC. This wiki shows 1.0.2.0 values.
+
+== New content ==
+=== Menu locks and saved positions ===
+The padlock on player-owned carried inventory, Equipment and Stats & Skills windows keeps them open when using Close. Only unlinked eligible windows show their own button; linked eligible windows inherit their parent's lock. Ground containers do not become lockable.
+
+This is not a position lock: dragging still works, and the direct X button can still close a locked window through the usual close checks. The tooltip shows the current keyboard or controller Close binding. See the menu-locking section of the Controls guide.
+
+Character saves now retain position and lock values for Equipment, Stats & Skills, Crafting, Fire, Campfire, Journal and Codex/help. These seven saved settings do not mean seven lockable menu classes. Carried inventory menu state also travels through the existing equipped-item save path. Older saves without a new setting retain its default; this is not a new saved list of open windows.
+
+== Changes ==
+=== Controls ===
+The [[Controls]] guide now explains which windows can stay open through Close and how their positions are saved. The lock does not stop dragging or direct X closing.
+
+=== Rain cooldown ===
+When [[Weather|rain]] finishes fading to zero, the game starts a cooldown of '''70 through 220 end-turns inclusive'''. Each turn advances eight game minutes: the counter therefore spans '''9 hours 20 minutes to 29 hours 20 minutes''', rather than the announcement's approximate fraction-of-a-day range.
+
+The positive counter blocks only the hourly cloudy-to-rain roll. Hourly sampling and later random rolls can extend the actual dry interval. This is not immunity to forced weather changes, and not every way of setting rain to zero starts it. The counter is saved with the character; older saves without it start at zero. The rain-ending coefficients changed in 1.0.1.8 remain unchanged.
+
+=== Tree shadows ===
+Tree shadows sample every second tree part instead of every third. Existing size culling, vine adjustments, branches and leaf checks remain; this does not add tree species or change world generation.
+
+== Fixes ==
+=== Menus and cursor ===
+Closing a menu clears the old cursor highlight and primes the next eligible cursor check. Locked menus alone no longer prevent Options opening, but movement, targets, placement and other menus may still need clearing first: Options is not guaranteed on the first press.
+
+The lock tooltip is available in all seven supported languages. The Codex keeps 35 visible categories; its internal scroll boundary changes to accommodate the new tooltip, not a new visible category.
+
+=== Rafts ===
+The raft movement-cost calculation now handles a missing or non-struct node and a node without previous-node data before reading it, addressing the reported crash. Valid movement still costs '''1.4 AP cardinally and 2.0 AP diagonally'''; Push, Pull and direct boarding remain separate actions.
+
+=== Plant searching ===
+Repeated searching no longer bypasses an existing interactable to create another temporary search target. The usual removal of an old search target and exception for a rift remain. This is not a change to plant yields or loot tables.
+
+'''Not in the patch notes:''' one finale-audio resource is removed. This alone does not establish a new ending or disabled finale. Item, nature and creature records, recipes, loot pools, quests and entity artwork are unchanged from 1.0.1.8.
+
+[[Versions]] | [[Game mechanics]] | [[Main Page]]

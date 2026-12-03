@@ -38,6 +38,7 @@ PAGE_FILES = {
     "Version 1.0.1.0": "Version_1.0.1.0.wiki",
     "Version 1.0.1.5": "Version_1.0.1.5.wiki",
     "Version 1.0.1.8": "Version_1.0.1.8.wiki",
+    "Version 1.0.2.0": "Version_1.0.2.0.wiki",
     "Achievements": "Achievements.wiki",
     "Versions": "Versions.wiki",
 }
@@ -61,7 +62,7 @@ ENTRY_PAGES = {
     "loot": "Loot tables",
 }
 ALGORITHM_PAGES = {"Weather", "Level progression", "World generation", *RESEARCH_PAGE_REDIRECTS, "Skills", "Crafting", "Loot tables",
-                   "Achievements", "Finish Raft", "Fern", "Willow", "Cypress", "Trollgnarl", "Elderwort Shrub"}
+                   "Achievements", "Controls", "Finish Raft", "Fern", "Willow", "Cypress", "Trollgnarl", "Elderwort Shrub"}
 CATEGORY_PAGES = {
     "item": "Items",
     "being": "Bestiary",

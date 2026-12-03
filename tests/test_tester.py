@@ -28,10 +28,10 @@ class TesterDocumentationTests(unittest.TestCase):
         before = copy.deepcopy(self.stable)
         pages = build_pages(ROOT, *self.inputs)
         self.assertEqual(self.stable, before)
-        self.assertEqual(self.stable["game"]["build"], "1.0.1.8")
+        self.assertEqual(self.stable["game"]["build"], "1.0.2.0")
         self.assertLessEqual({row["id"] for row in self.tester["data"]["entities"]},
                              {row["id"] for row in self.stable["entities"]})
-        self.assertIn("'''Current version:''' 1.0.1.8", pages["Main Page"])
+        self.assertIn("'''Current version:''' 1.0.2.0", pages["Main Page"])
         self.assertNotIn("== 0.9.9.7 tester ==", pages["Finish Raft"])
         for entity in self.tester["data"]["entities"]:
             text = pages[entity["name"]]
@@ -199,6 +199,30 @@ class TesterDocumentationTests(unittest.TestCase):
         fang = next(p for p in self.inputs[2]["profiles"] if p["id"] == "item-159-initializer")
         self.assertEqual(fang["values"]["initial-price"], 12.5)
         self.assertIn("1 gold, 2 silver and 50 copper", self.pages["Version 1.0.1.8"])
+
+    def test_rain_cooldown_keeps_exact_bounds_and_only_blocks_the_hourly_roll(self):
+        page = self.pages["Weather"]
+        for phrase in ("70 through 220", "9 hours 20 minutes to 29 hours 20 minutes",
+                       "hourly cloudy-to-rain roll", "not immunity to forced weather changes",
+                       "Older saves without it keep the default zero",
+                       "larger of 2% and 27.5%", "larger of 1% and 5%"):
+            self.assertIn(phrase, page)
+        entry = next(row for row in self.stable["entries"] if row["id"] == "weather-state-machine")
+        self.assertIn("game-data-1020", {ref["source"] for ref in entry["evidence"]})
+
+    def test_close_locks_are_not_drag_locks_or_seven_lockable_classes(self):
+        page = self.pages["Controls"]
+        for phrase in ("player-owned carried inventory, Equipment and Stats",
+                       "Ground containers do not gain this lock", "not a drag lock",
+                       "direct X button", "not mean seven lockable menu classes",
+                       "older saves without it keep their constructed defaults",
+                       "does not guarantee Options on the first press",
+                       "Esc still runs Close/Cancel, subject to menu locks"):
+            self.assertIn(phrase, page)
+        self.assertNotIn("Esc still closes menus.", page)
+        self.assertIn("1.4 AP for a cardinal step and 2.0 AP diagonally", self.pages["Finish Raft"])
+        self.assertIn("without previous-node data", self.pages["Version 1.0.2.0"])
+        self.assertIn("not a change to plant yields or loot tables", self.pages["Version 1.0.2.0"])
 
     def test_shadowed_stable_entities_and_unapproved_beta_art_fail_before_rendering(self):
         def shadow(document):

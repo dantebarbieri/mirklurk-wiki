@@ -152,7 +152,7 @@ the ordinary population updater's early exit remains unchanged.
 entries, 35 verified language files and the additive historical caller evidence.
 Existing stats, fonts and approved item artwork are unchanged in that patch.
 
-Patch **1.0.1.8**, released on 2026-12-02, is the stable/default reference.
+Patch **1.0.1.8**, released on 2026-12-02, added the next stable reference.
 It adds the craftable Flint Axe and empty Hidden Hollow deconstruction,
 adjusts raft/sand movement, rain ending and Serpent Fang value, separates
 Shaman treasure from corpse meat, and tightens post-Scaal ambient spawning.
@@ -162,10 +162,19 @@ records 20 changed code entries, all 35 runtime language hashes, the ordered
 0.43 kg axe calculation and reproduced treasure pools. Only the axe needs
 new original/cropped art; previous artwork and tester history are preserved.
 
-The reference now contains **107 numeric facts and 365 structured entries**:
+Patch **1.0.2.0**, released on 2026-12-03, is the stable/default reference.
+It adds scoped carried-menu locks and character-specific saved positions,
+a saved 70–220-turn rain cooldown, fuller tree-shadow sampling, and cursor,
+raft and plant-search fixes. [Provenance](docs/PROVENANCE.md#version-1020-update)
+records all 284 code fingerprints, 16 changed entries, and all 35 runtime
+language files. The seven changed UI files add only the lock tooltip.
+Items, recipes, loot, entity artwork and historical tester data are unchanged;
+no File imports are required.
+
+The reference now contains **107 numeric facts and 366 structured entries**:
 37 quest/journal notes, 88 merchant offers, 101 station-specific recipe
-variants, 94 conditional loot entries, and 45 original algorithm/skill
-summaries. The encyclopedia presentation generates 557 main-namespace pages:
+variants, 94 conditional loot entries, and 46 original algorithm/skill
+summaries. The encyclopedia presentation generates 558 main-namespace pages:
 380 stable individual item, being, nature, skill, and damage-type pages,
 54 item-family
 pages, plus workstation articles, topic guides/indexes, the version pages and

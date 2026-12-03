@@ -5742,7 +5742,9 @@
         "Cloudy weather first tests clearing: the larger of 2% and 10% times one plus the balance. Only after failure does it test rain: the larger of 2% and 30% times one minus the balance.",
         "The early-game protection described above can block this transition from clouds to new rain; it does not promise clear skies throughout the protected period.",
         "Rainy weather first tests return to clouds using the larger of 2% and 27.5% times one plus the balance. Only after failure does it test direct clearing using the larger of 1% and 5% times one plus the balance.",
-        "If rain continues, intensity changes by a random amount between minus 10 and plus 10 percentage points and is clamped to its limits. Ending rain can fade over subsequent turns."
+        "If rain continues, intensity changes by a random amount between minus 10 and plus 10 percentage points and is clamped to its limits. Ending rain can fade over subsequent turns.",
+        "When fading rain reaches zero, a cooldown of 70 through 220 end-turns inclusive starts. At eight game minutes per turn this is 9 hours 20 minutes to 29 hours 20 minutes, not an exact fixed dry interval. While the counter is positive, it blocks only the hourly cloudy-to-rain roll; hourly timing and later random rolls can extend the wait. Other ways of setting rain to zero do not all start the counter, and this is not immunity to forced weather changes.",
+        "The counter decreases once per accepted end-turn and is saved with the character. Older saves without it keep the default zero. The existing rain-history balance, early-game protection, cloud/sun checks and 1.0.1.8 rain-ending coefficients otherwise remain unchanged."
       ],
       "summary": "Weather checks run on hourly turn boundaries. Later checks run only if earlier ones fail.",
       "conditions": null
@@ -7932,16 +7934,16 @@
   "currency": {
     "schema_version": 1,
     "documented_build": {
-      "version": "1.0.1.8",
-      "confirmation": "The official Steam patch announcement of 2 December 2026 and the installed public menu, version check and save writer identify 1.0.1.8.",
+      "version": "1.0.2.0",
+      "confirmation": "The official Steam patch announcement of 3 December 2026 and the installed public menu, version check and save writer identify 1.0.2.0.",
       "evidence": [
         {
-          "source": "game-data-1018",
+          "source": "game-data-1020",
           "section": "gml_Object_obj_menu_Create_0",
           "key": "versionString"
         },
         {
-          "source": "game-data-1018",
+          "source": "game-data-1020",
           "section": "gml_Object_obj_menu_Step_0",
           "key": "manager_area.versionCheck"
         }
@@ -8916,13 +8918,15 @@
         "Rain applies clothing-filtered wetness to each body part and wets carried inventory, capped at full wetness. Container contents are wetted according to their container's waterproofing. Rain reduces container drying by rain strength times 0.15, never below zero; waterproof equipment stats themselves are unchanged. While using a bed, bedroll or tent, incoming rain is multiplied by one minus half the sleeping item's waterproof value before the usual clothing filters and inventory propagation. For example, 80% waterproofing gives a 0.6 multiplier, not rain immunity. Sleep and bed rest still process ordinary drying and other wetness changes."
       ,
         "The spider cave is dungeon-like as well as cave-like. Its HUD uses the underground indicator without weather overlays. Player warmth and drying use a normalized 0.35 ambient baseline. Container drying also uses 0.35 before existing fire, rain and waterproofing modifiers; this does not mean every wetness calculation ignores weather.",
-        "In 1.0.1.8, the rainy-to-cloudy hourly check is the larger of 2% and 27.5% times one plus the rain-history balance. At zero balance that is 27.5%, previously 25%. The separate direct-clearing check is unchanged and runs only if the cloudy check fails. This is not a fixed rain duration or a change to every rain-onset chance."
+        "In 1.0.1.8, the rainy-to-cloudy hourly check is the larger of 2% and 27.5% times one plus the rain-history balance. At zero balance that is 27.5%, previously 25%. The separate direct-clearing check is unchanged and runs only if the cloudy check fails. This is not a fixed rain duration or a change to every rain-onset chance.",
+        "When fading rain reaches zero, a cooldown of 70 through 220 end-turns inclusive starts. At eight game minutes per turn this is 9 hours 20 minutes to 29 hours 20 minutes, not an exact fixed dry interval. While the counter is positive, it blocks only the hourly cloudy-to-rain roll; hourly timing and later random rolls can extend the wait. Other ways of setting rain to zero do not all start the counter, and this is not immunity to forced weather changes. The counter persists through saving and loading; an older save without it starts at zero."
       ],
       "section_titles": ["Changing weather", "Rain history", "Early-game rain protection", "Wetness and exposure", "Shelter and local conditions", "Resting through weather",
                                                                                                                                                                               null
                                                                                                                                                                             ,
                                                                                                                                                                               "Spider cave in 1.0",
-        "Rain ending"
+        "Rain ending",
+        "Dry-weather cooldown"
                                                                                                                                                                             ],
       "related_entities": ["Campfire", "Traveller's Cloak", "Great Bedroll", "Furhide Bedroll"],
       "related_pages": ["Temperature", "Wellbeing", "Resting", "Action points"],
@@ -8946,6 +8950,16 @@
           "source": "game-data-1018",
           "section": "gml_GlobalScript_scr_basic_useful",
           "key": "player_endturn.hour/backToCloudy/straightToSun"
+        },
+        {
+          "source": "game-data-1020",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_endturn.rainFadePower/rainPower<=0/rainCooldown=i_r[70,220]/hourly-cloudy-roll"
+        },
+        {
+          "source": "game-data-1020",
+          "section": "gml_GlobalScript_scr_saveload",
+          "key": "save_player.MDrainCooldown/load_player.optional-counter"
         }
       ]
     },
@@ -11511,7 +11525,7 @@
       "paragraphs": [
         "MirkLurk is played mainly with the mouse. Point at a tile and left-click to walk there; while you hover, each step shows its action point cost. Left click moves, selects and attacks. Right click cancels and rotates things such as your attack pattern. The mouse wheel zooms the camera. With Balanced Zoom, an option that is on by default, the standard view has the same scale across screen resolutions, with a correction for displays wider than 16:9. The minimum zoom is still half the maximum. With it off, the view is a fixed share of your screen, so a 4K screen shows twice as wide an area as a 1080p one. Scout slides the view toward the cursor so you can look ahead; the further the cursor is from you, the further it looks. When you name a new character, the button beside the name field opens an on-screen keyboard. There are no WASD movement keys.",
         "Every other action has a keyboard shortcut. The table lists the defaults, using the names shown in Options > Controls. Tooltips show the key you have bound, so they stay correct after you change it.",
-        "Every binding can be changed in Options > Controls: click an entry, then press any key or mouse button. If another action already used that key, it becomes unbound and is highlighted as a conflict. Reset restores the defaults. Even if Close is left unbound, Esc still closes menus.",
+        "Every binding can be changed in Options > Controls: click an entry, then press any key or mouse button. If another action already used that key, it becomes unbound and is highlighted as a conflict. Reset restores the defaults. Even if Close is left unbound, Esc still runs Close/Cancel, subject to menu locks and the normal close checks.",
         "A controller is also supported, with its own Controller page in the options. You can swap the sticks and set their sensitivity (default 1) and dead zone (default 0.1). Stats, Crafting, Draw Weapon, Rest, Hitpoints, Auto-walk, Jump, Loot All, Journal, Swap, Scout, Codex, Show UI and Screenshot have no controller button by default.",
         "Early in the tutorial, Draw Weapon, Jump, Rest, Examine and End Turn stay locked until the story moves on.",
         "Quick-looting, stacking and inventory sorting can turn an item to fit if its current orientation has no room. A failed placement restores the original orientation. Automatic ground-pile resizing and preparation for trading or crafting do not use this rotation.",
