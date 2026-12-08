@@ -18574,6 +18574,11 @@
           "source": "game-data",
           "section": "gml_GlobalScript_scr_basic_useful",
           "key": "player_inventory_get_amount/player_inventory_lose_reqs"
+        },
+        {
+          "source": "game-data-1025",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "fire-menu.startAPcost=1+.4*(amount-1).before-success-roll"
         }
       ],
       "details": {
@@ -18584,7 +18589,7 @@
           "At station IDs 53, 131 and 172, Brewer multiplies crafting AP by one minus 0.08 per rank. The result rounds to 0.2 AP before being clamped to at least zero.",
           "At the same station IDs, each ingredient-consumption check can save one required unit with a threshold of 0.20 per completed three Brewer ranks. The component-saving check also works on the Survivor's Field Kit.",
           "A zero-quantity component is a presence requirement rather than a consumed ingredient. Component ID 10000 instead checks a carried tool's chopping capability.",
-          "Lighting a fire uses a separate one-AP attempt, fuel and ignition checks. Once lit, a Campfire offers fifteen cooking recipes; a Survivor's Field Kit instead offers fifteen alchemy recipes.",
+          "Lighting a fire is a separate attempt costing 1 AP for one item plus 0.4 AP per extra batch item, charged before the success roll. Fuel and ignition checks still apply. Once lit, a Campfire offers fifteen cooking recipes; a Survivor's Field Kit instead offers fifteen alchemy recipes.",
           "The fire-linked recipe menu is available only while the station has positive active fire time, and is closed when its fire expires.",
           "Ingredient checks and consumption use player inventory first, then containers within 24 world pixels (adjacent tiles, including diagonals), excluding corpses."
         ],

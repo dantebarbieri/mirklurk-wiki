@@ -54,6 +54,11 @@ class CatalogTests(unittest.TestCase):
                        "5 or more cells up to 2", "1, 1.4, 1.8, 2.2, 2.6 and 3 AP",
                        "charged before the success roll", "exits before normal stack consumption"):
             self.assertIn(phrase, fire)
+        self.assertIn("1 AP for a single item, plus 0.4 AP for each extra item", self.pages["Campfire"])
+        self.assertNotIn("separate one-AP attempt", self.pages["Campfire"])
+        guide = next(row for row in self.catalog["guides"] if row["title"] == "Controls")
+        self.assertTrue(any(ref["source"] == "game-data-1025" and "Pad.StrictMove" in ref["key"]
+                            for ref in guide["evidence"]))
 
     def test_patch_1025_crawl_is_bounded_and_lantern_offer_reaches_both_readers(self):
         death = self.pages["Death"]
@@ -1204,7 +1209,7 @@ class ProfileTests(unittest.TestCase):
             hashlib.sha256((ROOT / "content" / "facts" / "game.json").read_bytes().replace(
                 b'"build": "1.0.2.5"', b'"build": null', 1,
             )).hexdigest(),
-            "7613d7b40415eefaf1ab93c902169316aa4659e06702e70107ff27c79671d9aa",
+            "936a9b4f28a5932242d1d810acc7cd7b4ba06d812a1d02e381a5d65752ad4e1f",
         )
 
 

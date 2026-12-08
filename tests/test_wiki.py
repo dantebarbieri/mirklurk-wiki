@@ -327,7 +327,7 @@ class DataTests(unittest.TestCase):
         update = [row for index, row in enumerate(data["entries"]) if row["id"] in amended or index >= 293]
         self.assertEqual(len(update), 108)
         raw = json.dumps(update, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), "fdde82ab6dbb692d682ac75fcf2db2f2778ecfb0b6f9aefbb8cf4f94c66225a4")
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), "da9b5b067d0c91a8f313ee9cdc1e0998282f8952f7f702090973fc45ef61f19e")
         self.assertEqual(data.get("illustrations", []), [])
         pages = build_pages(ROOT, data)
         self.assertEqual(len([title for title, text in pages.items() if f"\n'''{title}''' groups " not in text]), 455)

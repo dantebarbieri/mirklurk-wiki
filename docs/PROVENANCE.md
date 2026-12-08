@@ -1334,7 +1334,11 @@ The amended records and source boundaries are:
   existing 0.2-AP grid. Normal successful fuel duration and consumption scale
   with amount, including nearby-container consumption. Player-held torch
   lighting exits before normal stack consumption. Chances and fuel stats do
-  not change. The 2% contextual-hint roll in `scr_items.item_draw_info` is
+  not change. The Campfire station note and the existing
+  `crafting-station-modifiers` entry now distinguish the single-item cost
+  from batch attempt costs; their new cost evidence cites this build.
+  Controls' startup evidence also explicitly cites the corrected
+  `Pad/StrictMove` load in this build. The 2% contextual-hint roll in `scr_items.item_draw_info` is
   not an item-drop or item-loss probability.
 - `merchant-26-item-110` cites `scr_menu_related.menu_add`: Gurb-Gurb adds
   Lantern to its existing offers, without removing one. No finite quantity

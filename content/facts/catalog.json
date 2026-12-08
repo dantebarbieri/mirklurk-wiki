@@ -6190,11 +6190,11 @@
         {"source": "game-data", "section": "gml_GlobalScript_scr_basic_useful", "key": "player_inventory_get_amount/player_inventory_lose_reqs"},
         {"source": "game-data", "section": "gml_GlobalScript_scr_menu_related", "key": "menu_psynch.activeTurns/CM"},
         {"source": "game-data", "section": "gml_GlobalScript_scr_smartones", "key": "station_turnpass.activeTurns"},
-        {"source": "game-data", "section": "gml_Object_UI_Draw_64", "key": "fire-menu.startAPcost"},
+        {"source": "game-data-1025", "section": "gml_Object_UI_Draw_64", "key": "fire-menu.startAPcost=1+.4*(amount-1).before-success-roll"},
         {"source": "game-data-0899", "section": "gml_Object_UI_Draw_64", "key": "station-menu.PTII[38].activeTurns<=0;fire-menu.fireSelfC.stations<=24px/torch*0.33/held-lit-torch+0.3"}
       ],
       "notes": [
-        "Lighting a fire is a separate one-AP attempt that also requires fuel and a successful ignition check.",
+        "Lighting a fire is a separate attempt costing 1 AP for a single item, plus 0.4 AP for each extra item when batch burning. The attempt costs AP even if ignition fails; fuel and a successful ignition check are still required to light it. See Fire for batch limits.",
         "Fire-linked crafting is available only while the fire remains active; its recipe menu closes when the fire goes out.",
         "You cannot pack up a campfire while it is burning. Burning fires within about 1.5 tiles and lit torches in your hands raise the chance of lighting a new fire."
       ]
@@ -11753,9 +11753,9 @@
       "confidence": "observed",
       "evidence": [
         {
-          "source": "game-data-0900",
+          "source": "game-data-1025",
           "section": "gml_GlobalScript_scr_startups",
-          "key": "controls_set_default;cursor_get_keys;keys_write_array"
+          "key": "controls_set_default/cursor_get_keys.Pad.StrictMove-not-Jump/keys_write_array.DropItem-missing"
         },
         {
           "source": "game-data-0900",
