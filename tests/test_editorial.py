@@ -97,6 +97,15 @@ class EditorialTests(unittest.TestCase):
         self.assertIn("Most trees lose life very slowly", self.pages["Tree health and chopping"])
         self.assertIn("until the story restriction is lifted", self.pages["Planting"])
         self.assertIn("A separate nearby pickup holds", self.pages["Toadkin Shaman"])
+        pickup_ref = {
+            "source": "game-data-1018",
+            "section": "gml_Object_obj_being_Alarm_0",
+            "key": "index42.lootArray.item162/extraArr/obj_container",
+        }
+        shaman = next(row for row in self.catalog["classifications"] if row["entity"] == "being-42")
+        loot = next(row for row in self.catalog["acquisition"]["sources"] if row["id"] == "shaman-remains")
+        self.assertIn(pickup_ref, shaman["ability"]["evidence"])
+        self.assertIn(pickup_ref, loot["evidence"])
         self.assertIn("=== <nowiki>Window options</nowiki> ===", self.pages["Controls"])
         self.assertIn("=== <nowiki>Moving and linking menus</nowiki> ===", self.pages["Controls"])
         self.assertNotIn("The drop branch adds no explicit AP charge", self.pages["Controls"])
