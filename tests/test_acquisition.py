@@ -168,7 +168,7 @@ class AcquisitionTests(unittest.TestCase):
         # Prose carries prerequisites too: retain condition, odds_note and probability.scope.
         snapshot = json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n"
         self.assertEqual(hashlib.sha256(snapshot.encode()).hexdigest(),
-                         "d02b86adfaf3d482a44ca82cc65e6636c4a2eb6900535d51c11eeb20d129a97f")
+                         "07a14609f7256e1dc85ca31b74599d466f455e4515f003319aabb96121f1e8e0")
 
     def test_gathering_quantities_and_insect_distributions_remain_exact(self):
         sources = {source["id"]: source for source in self.catalog["acquisition"]["sources"]}

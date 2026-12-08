@@ -1293,6 +1293,84 @@ window; source readiness is not deployment acceptance.
 The provenance publication cap deliberately grows from 116 to 120 KiB for
 this evidence; other caps remain unchanged.
 
+## Version 1.0.2.5 update
+
+The official announcement was posted at 08:59:23 UTC on 8 December 2026.
+Public build 27226369 identifies 1.0.2.5 in the menu, version check and save
+writer. Source `game-data-1025` fingerprints its immutable `data.win` as
+`f8049a73e598ee0eea3000d0d5858049d07cc48a0904c8c2e451d66100789488`.
+All 284 old/new code-entry hashes were independently compared; 17 changed.
+The coordinator's actual owned title-screen run lasted 180.3927428 seconds,
+closed gracefully and loaded no save. This is not a gameplay reproduction.
+
+All 35 captured runtime INIs match the analysis copies. Only seven UI files
+change: each adds `KeyNames/DropItem` and `TTgen/50,51`. Their identities are
+`ui-{en,zh,es,de,pl,pt,ru}-1025`; all other 28 files remain byte-identical.
+English was regenerated at startup; foreign files receive missing-key-only
+additions. The changed embedded Russian tooltip-49 fallback does not overwrite
+an existing translation, and the captured Russian value remains unchanged.
+
+The amended records and source boundaries are:
+
+- `inventory-drop-shortcut-1025` cites `gml_Object_UI_Draw_64`,
+  `gml_Object_cursor_Step_1`, and `scr_startups`, `scr_items`,
+  `scr_gui_general` and `scr_mapcreations` global scripts, plus UI hints.
+  Defaults are D/68 and controller Down/32782. Keyboard input is held,
+  controller input pressed; only a hovered player-owned bag item qualifies,
+  subject to `UI.canSwitch`. The whole item struct/stack is transferred.
+  `UI_switcheroo(12)` throttles attempts; there is no new explicit AP charge.
+  `get_nearest_free_drop` searches rings 1-2, allowing the player's position
+  and status -205 ground piles while excluding other container statuses.
+  Failure retains the item. The shortcut is outside the earlier mouse-action
+  turn/cursor gates. Do not invent extra requirements or an empty-adjacent
+  guarantee. `keys_from_array` reads plural `DropItems` for keyboard row 25,
+  unlike singular runtime/default `DropItem`; `keys_write_array` lacks
+  keyboard row 25 and controller row 28. Working defaults are not evidence
+  of reliable persisted UI rebinding.
+- Fire cites the complete `gml_Object_UI_Draw_64` branch and UI tooltip 51.
+  Highlight is the existing modifier, not Strict Move. Footprint caps are
+  6/4/3/2 for areas 1-2/3/4/5+, limited by the actual stack. A valid attempt
+  charges `1 + 0.4 * (n - 1)` AP before the success roll, rounded to the
+  existing 0.2-AP grid. Normal successful fuel duration and consumption scale
+  with amount, including nearby-container consumption. Player-held torch
+  lighting exits before normal stack consumption. Chances and fuel stats do
+  not change. The 2% contextual-hint roll in `scr_items.item_draw_info` is
+  not an item-drop or item-loss probability.
+- `merchant-26-item-110` cites `scr_menu_related.menu_add`: Gurb-Gurb adds
+  Lantern to its existing offers, without removing one. No finite quantity
+  or negotiated price is inferred. Existing merchant rendering automatically
+  supplies both the merchant's wares and Lantern's acquisition view. Its
+  unchanged 3.5-silver base value joins the unit-price display and covered
+  offers, without asserting a negotiated transaction price.
+- Death cites `gml_Object_obj_menu_Draw_64` and `scr_basic_useful`.
+  The search is bounded to 128 attempts, relaxes the 112-pixel distance at
+  attempt 64, and restores original coordinates on reaching 128, even if the
+  last candidate could qualify. Earlier acceptance still requires free,
+  non-water terrain. `haelth = 0.01` sets normalized wellbeing, not HP.
+  Recovery targets, low-HP burn/wound treatment and equipment damage remain.
+  The old unconditional seven-tile relocation promise has been removed.
+- Controls qualifies its broad rebinding claim. `scr_startups` now loads
+  controller Strict Move from `Pad/StrictMove`, not `Pad/Jump`; its default
+  stays 32779. `scr_mapcreations.get_nearest_free` now receives an instance
+  and center explicitly; `manager_area_Step_0` and `obj_screenfader_Step_0`
+  callers pass them. Do not infer changed world generation or player-distance
+  ranking in the manager-instance context. The Codex retains 35 categories
+  while excluding the two new contextual hints from standalone entries.
+
+There are now 141 sources, 385 entities, 107 facts and 368 entries, with one
+new authored page, Version 1.0.2.5. All 283 item, 19 nature and 46 being
+database records, recipes, grids, loot pools, quests and save fields remain
+unchanged; the save script differs only in its version string. Existing
+1.0.2.0 menu/weather behavior and historical tester pages remain. All 4,253
+retained sprite frames, 426 sound records/payloads and fonts are unchanged.
+One unreferenced soundtrack graphic does not require public artwork or prove
+a visible new interface. No File import, image move, snapshot or runtime
+deployment is part of this update. The 28 accepted File pages, individual
+credits and originals are preserved; raw game material remains private.
+The provenance byte cap grows deliberately from 120 to 128 KiB for this
+source ledger, and the catalog-test cap from 96 to 100 KiB for two focused
+regressions, without relaxing content or publication safeguards.
+
 ## Build output
 
 The builder reads exactly the named authored pages and vetted JSON. It sorts

@@ -156,7 +156,7 @@ class DialogueTests(unittest.TestCase):
             for topic in self.topics[owner]:
                 for paragraph in topic["paragraphs"]:
                     self.assertNotIn(paragraph, selected)
-        self.assertEqual(count, 88)
+        self.assertEqual(count, 89)
 
     def test_curfew_crosslinks_preserve_single_detailed_owner(self):
         for owner in ("Soldier", "Magus Clay", "NPCs"):

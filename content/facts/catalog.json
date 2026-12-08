@@ -7837,7 +7837,8 @@
       {"entity": "item-293", "value": 3.5, "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[293].price;postprocessing.price"}]},
       {"entity": "item-294", "value": 3.5, "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[294].price;postprocessing.price"}]},
       {"entity": "item-295", "value": 4, "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[295].price;postprocessing.price"}]},
-      {"entity": "item-296", "value": 4.25, "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[296].price;postprocessing.price"}]}
+      {"entity": "item-296", "value": 4.25, "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[296].price;postprocessing.price"}]},
+      {"entity": "item-110", "value": 3.5, "confidence": "inferred", "evidence": [{"source": "game-data-1025", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[110].price;postprocessing.price"}]}
     ],
     "covered_offers": [
       "merchant-8-item-85",
@@ -7882,6 +7883,7 @@
       "merchant-26-item-179",
       "merchant-26-item-206",
       "merchant-26-item-251",
+      "merchant-26-item-110",
       "merchant-33-item-55",
       "merchant-33-item-54",
       "merchant-33-item-56",
@@ -7934,16 +7936,16 @@
   "currency": {
     "schema_version": 1,
     "documented_build": {
-      "version": "1.0.2.0",
-      "confirmation": "The official Steam patch announcement of 3 December 2026 and the installed public menu, version check and save writer identify 1.0.2.0.",
+      "version": "1.0.2.5",
+      "confirmation": "The official Steam patch announcement of 8 December 2026 and the installed public menu, version check and save writer identify 1.0.2.5.",
       "evidence": [
         {
-          "source": "game-data-1020",
+          "source": "game-data-1025",
           "section": "gml_Object_obj_menu_Create_0",
           "key": "versionString"
         },
         {
-          "source": "game-data-1020",
+          "source": "game-data-1025",
           "section": "gml_Object_obj_menu_Step_0",
           "key": "manager_area.versionCheck"
         }
@@ -8312,7 +8314,9 @@
         "Starting a fire requires tinder and either both spark components or a positive contribution from an existing flame. An equipped Flint Dagger can supply stone sparks. Nearby active Campfires, Survivor's Field Kits and placed torches within 24 world pixels, or lit torches in your active hands, can help. Wet tinder still reduces the chance, which must remain positive before you can attempt ignition. Neither spark tool adds its bonus unless both spark components are present; Fire Bond's 3 percentage points per rank has the same requirement. Tinder's own bonus and wetness remain separate.",
         "Returning to an area advances placed station and light timers for elapsed area time, but does not subtract that historical time from lights held in your active hands. Held lights still use fuel during ordinary turns. Catch-up is scaled through maximum AP, not a literal turns-per-hour rate."
       ,
-        "The fire menu can draw fuel from ordinary ground-loot or container inventories within 24 world pixels. This does not collect fuel from arbitrary distant tiles. Arrow buttons or the mouse wheel scroll the available fuel instead of widening the menu indefinitely. Merely adding fuel without both spark tools selected no longer takes the cutting-accident branch."
+        "The fire menu can draw fuel from ordinary ground-loot or container inventories within 24 world pixels. This does not collect fuel from arbitrary distant tiles. Arrow buttons or the mouse wheel scroll the available fuel instead of widening the menu indefinitely. Merely adding fuel without both spark tools selected no longer takes the cutting-accident branch.",
+        "Hold Highlight, Left Shift by default, when burning fuel to use several items from the selected stack. The cap depends on one item's inventory footprint: 1-2 cells allows up to 6 items, 3 cells up to 4, 4 cells up to 3, and 5 or more cells up to 2. A smaller stack limits the amount; without Highlight only one item is used.",
+        "A valid ignition attempt costs 1 AP plus 0.4 AP for each extra item: amounts 1 through 6 cost 1, 1.4, 1.8, 2.2, 2.6 and 3 AP. This is charged before the success roll, not only on success. On normal successful burning, fuel duration and consumption scale with the chosen amount, including eligible nearby-container stacks. Lighting a torch held by the player exits before normal stack consumption; it does not consume that torch batch."
       ],
       "related_entities": [
         "Simple Burn Remedy",
@@ -8383,7 +8387,17 @@
         }
       ,
         {"source": "game-data-0965", "section": "gml_Object_UI_Draw_64", "key": "type5.searchyGroundy/uiTempScroller/accRisk.subSlots0+1"},
-        {"source": "game-data-0965", "section": "gml_GlobalScript_scr_basic_useful", "key": "player_ui_search.arg3.distance24/status-209/type0"}
+        {"source": "game-data-0965", "section": "gml_GlobalScript_scr_basic_useful", "key": "player_ui_search.arg3.distance24/status-209/type0"},
+        {
+          "source": "game-data-1025",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "fire.C.keyShift/footprint6,4,3,2/AP1+.4*(n-1)/charge-before-chance/torch-early-exit/amount"
+        },
+        {
+          "source": "ui-en-1025",
+          "section": "TTgen",
+          "key": "51"
+        }
       ]
     },
     {
@@ -11524,9 +11538,9 @@
       "title": "Controls",
       "paragraphs": [
         "MirkLurk is played mainly with the mouse. Point at a tile and left-click to walk there; while you hover, each step shows its action point cost. Left click moves, selects and attacks. Right click cancels and rotates things such as your attack pattern. The mouse wheel zooms the camera. With Balanced Zoom, an option that is on by default, the standard view has the same scale across screen resolutions, with a correction for displays wider than 16:9. The minimum zoom is still half the maximum. With it off, the view is a fixed share of your screen, so a 4K screen shows twice as wide an area as a 1080p one. Scout slides the view toward the cursor so you can look ahead; the further the cursor is from you, the further it looks. When you name a new character, the button beside the name field opens an on-screen keyboard. There are no WASD movement keys.",
-        "Every other action has a keyboard shortcut. The table lists the defaults, using the names shown in Options > Controls. Tooltips show the key you have bound, so they stay correct after you change it.",
-        "Every binding can be changed in Options > Controls: click an entry, then press any key or mouse button. If another action already used that key, it becomes unbound and is highlighted as a conflict. Reset restores the defaults. Even if Close is left unbound, Esc still runs Close/Cancel, subject to menu locks and the normal close checks.",
-        "A controller is also supported, with its own Controller page in the options. You can swap the sticks and set their sensitivity (default 1) and dead zone (default 0.1). Stats, Crafting, Draw Weapon, Rest, Hitpoints, Auto-walk, Jump, Loot All, Journal, Swap, Scout, Codex, Show UI and Screenshot have no controller button by default.",
+        "Every other action has a keyboard shortcut. The table lists the defaults, using the names shown in Options > Controls. Tooltips generally show the active binding; the new Drop action has a rebinding limitation described below.",
+        "Existing bindings can be changed in Options > Controls; do not rely on the new Drop rows saving a rebind in 1.0.2.5: click an entry, then press any key or mouse button. If another action already used that key, it becomes unbound and is highlighted as a conflict. Reset restores the defaults. Even if Close is left unbound, Esc still runs Close/Cancel, subject to menu locks and the normal close checks.",
+        "A controller is also supported, with its own Controller page in the options. You can swap the sticks and set their sensitivity (default 1) and dead zone (default 0.1). Stats, Crafting, Draw Weapon, Rest, Hitpoints, Auto-walk, Jump, Loot All, Journal, Swap, Scout, Codex, Show UI and Screenshot have no controller button by default. Strict Move now reads its own controller setting rather than the Jump setting; its default is unchanged.",
         "Early in the tutorial, Draw Weapon, Jump, Rest, Examine and End Turn stay locked until the story moves on.",
         "Quick-looting, stacking and inventory sorting can turn an item to fit if its current orientation has no room. A failed placement restores the original orientation. Automatic ground-pile resizing and preparation for trading or crafting do not use this rotation.",
         "You can replace nonstackable equipment with another of the same kind, including an Improvised Shield, from inventory or the equipment slot. Normal equip AP checks still apply; this does not change stack limits. The equip-cost AP icon scales with its tooltip text at larger UI sizes.",
@@ -11658,6 +11672,10 @@
             [
               "F12",
               "Screenshot"
+            ],
+            [
+              "D (hold)",
+              "Drop the hovered carried item or its whole stack"
             ]
           ]
         },
@@ -11724,6 +11742,10 @@
             [
               "Right stick click",
               "Highlight"
+            ],
+            [
+              "D-pad Down",
+              "Drop the hovered carried item or its whole stack"
             ]
           ]
         }
@@ -11973,8 +11995,8 @@
         "Choose a death mode separately from difficulty at character creation: Crawl to Safety, Load Latest or Permadeath. Load Latest is the default. Older saves without a saved death-mode setting also use Load Latest.",
         "Load Latest takes you back to your most recent save. Crawl to Safety retains that reload option and adds a way to recover in the same area, wounded and with damaged equipment.",
         "Permadeath deletes the character's save directory when the death menu appears. There is no reload option while dead. Choose it only if you intend to lose the character permanently.",
-        "Crawling moves you to a free, non-water tile at least 112 world pixels (7 tiles) from where you fell. It applies 40 to 120 durability-loss calls randomly across eligible equipped gear, excluding orbs. This is not a percentage loss and not that many points from every item.",
-        "If you have no HP left after crawling relocates you and damages equipment, it first treats 1 to 3 distinct burnt cells, limited by how many exist, then separately rolls to heal 1 to 3 ordinary wounds. Burn treatment turns a burnt cell into an ordinary wound; it is not itself an HP grant. These recovery rolls do not run if you still have HP. Before the ensuing end-turn update it sets recovery targets of 15-25% wellbeing, 5-25% stamina and 10-25% focus, clears enemy targets and refreshes combat. The final displayed meters can differ after the turn resolves.",
+        "Crawling searches for a free, non-water tile, initially at least 112 world pixels (7 tiles) from where you fell. From attempt 64 the distance requirement is relaxed. The search ends after at most 128 attempts; if it reaches the limit, you remain at your original position rather than being guaranteed a relocation. It applies 40 to 120 durability-loss calls randomly across eligible equipped gear, excluding orbs. This is not a percentage loss and not that many points from every item.",
+        "If you have no HP left after crawling and equipment damage, it first treats 1 to 3 distinct burnt cells, limited by how many exist, then separately rolls to heal 1 to 3 ordinary wounds. Burn treatment turns a burnt cell into an ordinary wound; it is not itself an HP grant. These recovery rolls do not run if you still have HP. Before the ensuing end-turn update it sets recovery targets of 15-25% wellbeing, 5-25% stamina and 10-25% focus, clears enemy targets and refreshes combat. The final displayed meters can differ after the turn resolves. Crawl also sets current wellbeing to 1% before the turn update; that is not 1% HP.",
         "Autosaves occur on area entry and after successful sleep, except when wellbeing is almost gone. Saving on exit remains available while alive. The death-mode icon is shown alongside the character's name; deleting another save no longer shifts these icons onto the wrong entries."
       ],
       "related_entities": [],
@@ -12016,7 +12038,7 @@
           "key": "save_player.deathOption/load_player.absent-default1"
         },
         {
-          "source": "game-data-0950",
+          "source": "game-data-1025",
           "section": "gml_Object_obj_menu_Draw_64",
           "key": "death-menu.crawl/reload/permadeath"
         },
@@ -12036,7 +12058,7 @@
           "key": "being_heal"
         },
         {
-          "source": "game-data-0955",
+          "source": "game-data-1025",
           "section": "gml_Object_obj_menu_Draw_64",
           "key": "Crawl.DEATHOPTION0.state1.hitpoints<=0.burnt/ordinary.separate-i_r[1,3]"
         },
@@ -12049,6 +12071,11 @@
           "source": "game-data-0955",
           "section": "gml_Object_obj_menu_Alarm_11",
           "key": "save-list.deadLabels.reset"
+        },
+        {
+          "source": "game-data-1025",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_move_psynch/player_endturn.haelth-vs-hitpoints"
         }
       ]
     },

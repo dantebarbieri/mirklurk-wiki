@@ -39,6 +39,7 @@ PAGE_FILES = {
     "Version 1.0.1.5": "Version_1.0.1.5.wiki",
     "Version 1.0.1.8": "Version_1.0.1.8.wiki",
     "Version 1.0.2.0": "Version_1.0.2.0.wiki",
+    "Version 1.0.2.5": "Version_1.0.2.5.wiki",
     "Achievements": "Achievements.wiki",
     "Versions": "Versions.wiki",
 }

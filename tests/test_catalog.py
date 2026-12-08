@@ -41,6 +41,34 @@ class CatalogTests(unittest.TestCase):
         rows = sorted((display_entry(r, cls.catalog) for r in cls.data["entries"]), key=lambda r: r["id"])
         cls.shown = entry_fragments(rows, cls.owners, cls.locations, cls.catalog["construction_recipes"])
 
+    def test_patch_1025_drop_and_fire_keep_input_stack_and_attempt_cost_limits(self):
+        controls = self.pages["Controls"]
+        for phrase in ("D (hold)", "D-pad Down", "entire hovered stack", "player-owned inventory bag",
+                       "Keyboard input is held", "Controller input is a press", "first successful ring",
+                       "item stays in inventory", "neither new settings row has a matching save case",
+                       "Strict Move now reads its own controller setting"):
+            self.assertIn(phrase, controls)
+        self.assertNotIn("Every binding can be changed", controls)
+        fire = self.pages["Fire"]
+        for phrase in ("1-2 cells allows up to 6", "3 cells up to 4", "4 cells up to 3",
+                       "5 or more cells up to 2", "1, 1.4, 1.8, 2.2, 2.6 and 3 AP",
+                       "charged before the success roll", "exits before normal stack consumption"):
+            self.assertIn(phrase, fire)
+
+    def test_patch_1025_crawl_is_bounded_and_lantern_offer_reaches_both_readers(self):
+        death = self.pages["Death"]
+        for phrase in ("From attempt 64", "at most 128 attempts", "original position",
+                       "current wellbeing to 1%", "not 1% HP", "40 to 120 durability-loss calls"):
+            self.assertIn(phrase, death)
+        self.assertNotIn("Crawling moves you to a free, non-water tile at least", death)
+        offer = next(row for row in self.data["entries"] if row["id"] == "merchant-26-item-110")
+        self.assertEqual(offer["details"]["merchant"], "being-26")
+        self.assertEqual(offer["details"]["item"], "item-110")
+        self.assertIsNone(offer["details"]["price"])
+        self.assertIn("|item=Lantern\n", self.pages["Gurb-Gurb"])
+        self.assertIn("{{:Gurb-Gurb|view=offers|item=Lantern}}", self.pages["Lantern"])
+        self.assertIn("merchant-26-item-110", self.catalog["unit_prices"]["covered_offers"])
+
     def test_armor_points_guide_explains_and_lists_equipment_armor(self):
         page = self.pages["Armor points"]
         self.assertIn("rounded down to whole armor points", page)
@@ -97,7 +125,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(locations["item-221"], "Turnip (item)")
         self.assertEqual(locations["nature-18"], "Turnip (nature)")
         self.assertEqual(len(self.catalog["pages"]), 380)
-        self.assertEqual(sum(":" not in t and "''' groups " not in x for t, x in self.pages.items()), 504)
+        self.assertEqual(sum(":" not in t and "''' groups " not in x for t, x in self.pages.items()), 505)
         self.assertEqual(sum(title.startswith("Category:") for title in self.pages), 125)
         self.assertTrue(all(row["title"] in self.pages for row in self.catalog["pages"]))
         self.assertEqual(len({row["entity"] for row in self.catalog["pages"]}), 380)
@@ -551,9 +579,9 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256((json.dumps(original_prices, ensure_ascii=False, indent=2) + "\n").encode()).hexdigest(),
                          "cacc81734f11f214e0bf28c0115050d129fe497112d0e415ba70e8aff4e1dc4e")
         self.assertEqual(hashlib.sha256((json.dumps(raw_prices["prices"][42:], ensure_ascii=False, indent=2) + "\n").encode()).hexdigest(),
-                         "7a0232583d8e26758130ea85466df0c8c1133155be771cf209d3ec0a9adce7c6")
-        self.assertEqual(len(prices["prices"]), 74)
-        self.assertEqual(len(prices["covered_offers"]), 88)
+                         "80f1fc2dd46b7f39ef39d39332ce868c22bc65fd8b4602834926b7a5b6f0e975")
+        self.assertEqual(len(prices["prices"]), 75)
+        self.assertEqual(len(prices["covered_offers"]), 89)
         self.assertEqual(prices["unresolved_offers"], [])
         self.assertEqual({row["entity"]: row["value"] for row in prices["prices"] if row["entity"] in resolved},
                          {identity: Decimal(value) for identity, value in {
@@ -563,7 +591,7 @@ class CatalogTests(unittest.TestCase):
         locations = self.locations
         known_prices = {row["entity"]: row for row in prices["prices"]}
         items = {row["details"]["item"] for row in self.data["entries"] if row["kind"] == "merchant"}
-        self.assertEqual(len(items), 58)
+        self.assertEqual(len(items), 59)
         expected_default_owners = {locations[identity] for identity in known_prices} | {
             locations[row["entity"]] for row in self.catalog["currency"]["coins"]}
         self.assertEqual({title for title, page in self.pages.items() if "" in available_views(page)}, expected_default_owners)
@@ -642,7 +670,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("10% floor", guide)
         self.assertIn("fewest possible coins are not guaranteed", guide)
         self.assertIn("Currency and trading", self.pages["Merchants"])
-        self.assertEqual(self.data["game"]["build"], "1.0.2.0")
+        self.assertEqual(self.data["game"]["build"], "1.0.2.5")
         self.assertIn("user report", self.audit)
 
     def test_currency_editorial_qualifications_stay_on_technical_page(self):
@@ -915,8 +943,8 @@ class CatalogTests(unittest.TestCase):
             self.assertTrue(set(categories[parent]["members"]) <= set().union(*(set(row["members"]) for row in children)))
         self.assertIn("Fiber, twine and fabrics", self.pages["Category:Fibers and fabrics"])
         self.assertEqual(len(recipes), 101)
-        self.assertEqual(sum(entry["kind"] == "merchant" for entry in self.data["entries"]), 88)
-        self.assertEqual(len(self.catalog["unit_prices"]["prices"]), 74)
+        self.assertEqual(sum(entry["kind"] == "merchant" for entry in self.data["entries"]), 89)
+        self.assertEqual(len(self.catalog["unit_prices"]["prices"]), 75)
 
     def test_prices_use_exact_minimum_coin_count_and_approved_icons(self):
         cases = ((20, "{{Coins|2000}}"), (Decimal("3.57"), "{{Coins|357}}"),
@@ -1174,9 +1202,9 @@ class ProfileTests(unittest.TestCase):
         # Release pin, game build blanked.
         self.assertEqual(
             hashlib.sha256((ROOT / "content" / "facts" / "game.json").read_bytes().replace(
-                b'"build": "1.0.2.0"', b'"build": null', 1,
+                b'"build": "1.0.2.5"', b'"build": null', 1,
             )).hexdigest(),
-            "0492b454c38157db07dd2a6fe905b33097245954788da6bb2c01a2a054dc89eb",
+            "7613d7b40415eefaf1ab93c902169316aa4659e06702e70107ff27c79671d9aa",
         )
 
 
