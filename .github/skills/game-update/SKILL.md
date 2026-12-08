@@ -34,6 +34,8 @@ Below, `<v>` is the new version (`0.9.1.0`), `<p>` the previous one, and `<d>` t
 - Never modify anything in the game folder.
 - Verify every claim in the new dump, reading the whole function, not just the hunk. Label changes the patch notes omit with
   "Not in the patch notes:". Write reader prose as [CONTRIBUTING](../../../CONTRIBUTING.md#reader-facing-prose) asks.
+- A report's qualification is a claim too: check it against the complete behavior and existing shared wiki rules before
+  copying it. Do not invent negotiation, finite stock, failed mechanics or other contrasts from absent evidence.
 
 ## 1. Inputs
 
@@ -76,8 +78,8 @@ Follow #64's diff (`git show ca380e7`):
    06:57 UTC on 21 October, which Steam's Pacific-time pages show as the 20th), and say "This wiki shows `<v>` values."
    Use `== New content ==`, `== Changes ==` and `== Fixes ==` with `===` subsections, add a spoiler line when it names
    late-story content, and end with `[[Versions]] | [[Game mechanics]] | [[Main Page]]`. `tools/wiki_render.py` gives every page linked
-   under the top-level New content or Changes headings a "New in" or "Changed in" footer, which changes those pages and
-   some pins; links under other top-level headings, such as Fixes, get none. Link existing pages from Changes, never from
+   under the top-level New content heading a "New in" footer, and groups Changes links under neutral "Version history",
+   which changes those pages and some pins; links under other top-level headings, such as Fixes, get none. Link existing pages from Changes, never from
    New content. A change that no page documents (a splash screen, say) goes on the Version page only.
 2. **Register it:** add `!/content/pages/Version_<v>.wiki` to `.gitignore`, which is an allowlist,
    `"Version <v>": "Version_<v>.wiki"` to `PAGE_FILES` in `tools/wiki_data.py` (the publication check allows it from there),
@@ -95,8 +97,9 @@ Follow #64's diff (`git show ca380e7`):
 5. **Version mentions:** the "Current version" line on `Main_Page.wiki` and the `== Version ==` paragraph of
    `Game_mechanics.wiki`, which name only the latest version and link `[[Versions]]` for the rest (replace `<p>` there with
    `<v>`, never add it to a list); "This guide covers" in `World_generation.wiki`; and the previous
-   Version page, whose lead drops "This wiki shows `<p>` values" and points on ("The wiki now shows values from
-   [[Version `<v>`]] ..."). Then run `git grep -n "<p>" -- content tools tests docs README.md` for any others.
+   Version page, whose lead drops "This wiki shows `<p>` values" and links `[[Versions]]` for the current release.
+   Preserve historic dates and comparison limits without declaring a successor permanently current. Then run
+   `git grep -n "<p>" -- content tools tests docs README.md` for any others.
 6. **Docs:** add a paragraph for the patch to the README after the previous one, linking `docs/PROVENANCE.md#version-<d>-update`,
    and fix its totals if counts changed. Add `## Version <v> update` to `docs/PROVENANCE.md` before `## Build output`,
    covering the date, the code entries changed, new sources, each amended record and the entries cited.

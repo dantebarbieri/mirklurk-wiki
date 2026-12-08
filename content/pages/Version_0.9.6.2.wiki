@@ -1,4 +1,4 @@
-'''Version 0.9.6.2''' is the patch released on 18 November 2026, following [[Version 0.9.6.1]]. The Portuguese-language announcement names 0.9.6.2 in its body and describes two fixes. The wiki now shows values from [[Version 0.9.6.5]]; no separate 0.9.6.2 binary comparison was made.
+'''Version 0.9.6.2''' is the patch released on 18 November 2026, following [[Version 0.9.6.1]]. The Portuguese-language announcement names 0.9.6.2 in its body and describes two fixes. See [[Versions]] for the current release; no separate 0.9.6.2 binary comparison was made.
 
 == Changes ==
 === Portuguese (Brazil) ===

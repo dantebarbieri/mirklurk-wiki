@@ -8649,8 +8649,8 @@
       "id": "merchant-8-item-140",
       "kind": "merchant",
       "title": "Magus Clay: Minor Wound Salve",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -8687,8 +8687,8 @@
       "id": "merchant-8-item-32",
       "kind": "merchant",
       "title": "Magus Clay: Lesser Wound Salve",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -8725,8 +8725,8 @@
       "id": "merchant-8-item-84",
       "kind": "merchant",
       "title": "Magus Clay: Minor Antidote",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -8763,8 +8763,8 @@
       "id": "merchant-8-item-85",
       "kind": "merchant",
       "title": "Magus Clay: Sickness Remedy",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -8801,8 +8801,8 @@
       "id": "merchant-8-item-86",
       "kind": "merchant",
       "title": "Magus Clay: Sickness Cure",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -8839,8 +8839,8 @@
       "id": "merchant-8-item-27",
       "kind": "merchant",
       "title": "Magus Clay: Iron Hand Axe",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -8877,8 +8877,8 @@
       "id": "merchant-8-item-45",
       "kind": "merchant",
       "title": "Magus Clay: Iron Arrow",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -8915,8 +8915,8 @@
       "id": "merchant-8-item-14",
       "kind": "merchant",
       "title": "Magus Clay: Medium Backpack",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -8953,8 +8953,8 @@
       "id": "merchant-8-item-57",
       "kind": "merchant",
       "title": "Magus Clay: Sturdy Leather Boots",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -8991,8 +8991,8 @@
       "id": "merchant-8-item-44",
       "kind": "merchant",
       "title": "Magus Clay: Shortbow (Willow)",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9029,8 +9029,8 @@
       "id": "merchant-8-item-41",
       "kind": "merchant",
       "title": "Magus Clay: Torch",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9067,8 +9067,8 @@
       "id": "merchant-8-item-113",
       "kind": "merchant",
       "title": "Magus Clay: Cloth Repair Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9105,8 +9105,8 @@
       "id": "merchant-8-item-115",
       "kind": "merchant",
       "title": "Magus Clay: Metal Repair Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9143,8 +9143,8 @@
       "id": "merchant-8-item-114",
       "kind": "merchant",
       "title": "Magus Clay: Wood Repair Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9181,8 +9181,8 @@
       "id": "merchant-8-item-112",
       "kind": "merchant",
       "title": "Magus Clay: Lamp Oil",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9219,8 +9219,8 @@
       "id": "merchant-8-item-156",
       "kind": "merchant",
       "title": "Magus Clay: Map Drawing Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9257,8 +9257,8 @@
       "id": "merchant-12-item-113",
       "kind": "merchant",
       "title": "Ranger Bhato: Cloth Repair Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9300,8 +9300,8 @@
       "id": "merchant-12-item-115",
       "kind": "merchant",
       "title": "Ranger Bhato: Metal Repair Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9343,8 +9343,8 @@
       "id": "merchant-12-item-114",
       "kind": "merchant",
       "title": "Ranger Bhato: Wood Repair Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9386,8 +9386,8 @@
       "id": "merchant-12-item-144",
       "kind": "merchant",
       "title": "Ranger Bhato: Bandage",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9429,8 +9429,8 @@
       "id": "merchant-12-item-105",
       "kind": "merchant",
       "title": "Ranger Bhato: Longbow (Cypress)",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9472,8 +9472,8 @@
       "id": "merchant-12-item-106",
       "kind": "merchant",
       "title": "Ranger Bhato: Longbow (Yew)",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9515,8 +9515,8 @@
       "id": "merchant-12-item-45",
       "kind": "merchant",
       "title": "Ranger Bhato: Iron Arrow",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9558,8 +9558,8 @@
       "id": "merchant-12-item-46",
       "kind": "merchant",
       "title": "Ranger Bhato: Steel Arrow",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9601,8 +9601,8 @@
       "id": "merchant-12-item-148",
       "kind": "merchant",
       "title": "Ranger Bhato: Ranger's Backpack",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9644,8 +9644,8 @@
       "id": "merchant-12-item-153",
       "kind": "merchant",
       "title": "Ranger Bhato: Decent Bedroll",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9687,8 +9687,8 @@
       "id": "merchant-12-item-250",
       "kind": "merchant",
       "title": "Ranger Bhato: Canopy (3x3 tiles)",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9730,8 +9730,8 @@
       "id": "merchant-12-item-249",
       "kind": "merchant",
       "title": "Ranger Bhato: Canopy (2x2 tiles)",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9773,8 +9773,8 @@
       "id": "merchant-20-item-252",
       "kind": "merchant",
       "title": "Commander Tain: Map Ledger",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9811,8 +9811,8 @@
       "id": "merchant-19-item-140",
       "kind": "merchant",
       "title": "Viend: Minor Wound Salve",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9849,8 +9849,8 @@
       "id": "merchant-19-item-32",
       "kind": "merchant",
       "title": "Viend: Lesser Wound Salve",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9887,8 +9887,8 @@
       "id": "merchant-19-item-138",
       "kind": "merchant",
       "title": "Viend: Wound Salve",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9925,8 +9925,8 @@
       "id": "merchant-19-item-84",
       "kind": "merchant",
       "title": "Viend: Minor Antidote",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -9963,8 +9963,8 @@
       "id": "merchant-19-item-139",
       "kind": "merchant",
       "title": "Viend: Antidote",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10001,8 +10001,8 @@
       "id": "merchant-19-item-85",
       "kind": "merchant",
       "title": "Viend: Sickness Remedy",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10039,8 +10039,8 @@
       "id": "merchant-19-item-86",
       "kind": "merchant",
       "title": "Viend: Sickness Cure",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10077,8 +10077,8 @@
       "id": "merchant-19-item-45",
       "kind": "merchant",
       "title": "Viend: Iron Arrow",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10115,8 +10115,8 @@
       "id": "merchant-19-item-41",
       "kind": "merchant",
       "title": "Viend: Torch",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10153,8 +10153,8 @@
       "id": "merchant-19-item-113",
       "kind": "merchant",
       "title": "Viend: Cloth Repair Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10191,8 +10191,8 @@
       "id": "merchant-19-item-115",
       "kind": "merchant",
       "title": "Viend: Metal Repair Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10229,8 +10229,8 @@
       "id": "merchant-19-item-114",
       "kind": "merchant",
       "title": "Viend: Wood Repair Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10267,8 +10267,8 @@
       "id": "merchant-19-item-112",
       "kind": "merchant",
       "title": "Viend: Lamp Oil",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10305,8 +10305,8 @@
       "id": "merchant-19-item-156",
       "kind": "merchant",
       "title": "Viend: Map Drawing Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10343,8 +10343,8 @@
       "id": "merchant-19-item-252",
       "kind": "merchant",
       "title": "Viend: Map Ledger",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10381,8 +10381,8 @@
       "id": "merchant-26-item-138",
       "kind": "merchant",
       "title": "Gurb-Gurb: Wound Salve",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10414,8 +10414,8 @@
       "id": "merchant-26-item-139",
       "kind": "merchant",
       "title": "Gurb-Gurb: Antidote",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10447,8 +10447,8 @@
       "id": "merchant-26-item-86",
       "kind": "merchant",
       "title": "Gurb-Gurb: Sickness Cure",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10480,8 +10480,8 @@
       "id": "merchant-26-item-112",
       "kind": "merchant",
       "title": "Gurb-Gurb: Lamp Oil",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10513,8 +10513,8 @@
       "id": "merchant-26-item-172",
       "kind": "merchant",
       "title": "Gurb-Gurb: Survivor's Field Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10546,8 +10546,8 @@
       "id": "merchant-26-item-179",
       "kind": "merchant",
       "title": "Gurb-Gurb: Gurb's Expertimental Bow",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10579,8 +10579,8 @@
       "id": "merchant-26-item-206",
       "kind": "merchant",
       "title": "Gurb-Gurb: Thorns of Wackah",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10612,8 +10612,8 @@
       "id": "merchant-26-item-248",
       "kind": "merchant",
       "title": "Gurb-Gurb: Jar of Fireflies",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10645,8 +10645,8 @@
       "id": "merchant-26-item-251",
       "kind": "merchant",
       "title": "Gurb-Gurb: Gurb's Flask of Vileness",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10678,8 +10678,8 @@
       "id": "merchant-33-item-55",
       "kind": "merchant",
       "title": "Ihar: Steel Chestplate",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10711,8 +10711,8 @@
       "id": "merchant-33-item-54",
       "kind": "merchant",
       "title": "Ihar: Steel Bascinet",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10744,8 +10744,8 @@
       "id": "merchant-33-item-56",
       "kind": "merchant",
       "title": "Ihar: Steel Legplates",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10777,8 +10777,8 @@
       "id": "merchant-33-item-8",
       "kind": "merchant",
       "title": "Ihar: Steel Longsword",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10810,8 +10810,8 @@
       "id": "merchant-33-item-10",
       "kind": "merchant",
       "title": "Ihar: Steel Shortsword",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10843,8 +10843,8 @@
       "id": "merchant-33-item-58",
       "kind": "merchant",
       "title": "Ihar: Steel Shield",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10876,8 +10876,8 @@
       "id": "merchant-33-item-189",
       "kind": "merchant",
       "title": "Ihar: Steel Battleaxe",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10909,8 +10909,8 @@
       "id": "merchant-33-item-191",
       "kind": "merchant",
       "title": "Ihar: Steel Mace",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10942,8 +10942,8 @@
       "id": "merchant-33-item-187",
       "kind": "merchant",
       "title": "Ihar: Steel Warhammer",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -10975,8 +10975,8 @@
       "id": "merchant-33-item-185",
       "kind": "merchant",
       "title": "Ihar: Steel Greatsword",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20487,8 +20487,8 @@
       "id": "merchant-8-item-275",
       "kind": "merchant",
       "title": "Magus Clay: Storage Chest",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20525,8 +20525,8 @@
       "id": "merchant-19-item-275",
       "kind": "merchant",
       "title": "Viend: Storage Chest",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20563,8 +20563,8 @@
       "id": "merchant-19-item-28",
       "kind": "merchant",
       "title": "Viend: Steel Hand Axe",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20601,8 +20601,8 @@
       "id": "merchant-34-item-144",
       "kind": "merchant",
       "title": "Wilda: Bandage",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20639,8 +20639,8 @@
       "id": "merchant-34-item-32",
       "kind": "merchant",
       "title": "Wilda: Lesser Wound Salve",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20677,8 +20677,8 @@
       "id": "merchant-34-item-84",
       "kind": "merchant",
       "title": "Wilda: Minor Antidote",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20715,8 +20715,8 @@
       "id": "merchant-34-item-85",
       "kind": "merchant",
       "title": "Wilda: Sickness Remedy",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20753,8 +20753,8 @@
       "id": "merchant-34-item-45",
       "kind": "merchant",
       "title": "Wilda: Iron Arrow",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20791,8 +20791,8 @@
       "id": "merchant-34-item-174",
       "kind": "merchant",
       "title": "Wilda: Poison Arrow",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20829,8 +20829,8 @@
       "id": "merchant-34-item-219",
       "kind": "merchant",
       "title": "Wilda: Poison Arrow II",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20867,8 +20867,8 @@
       "id": "merchant-34-item-212",
       "kind": "merchant",
       "title": "Wilda: Improvised Enduring Torch",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20905,8 +20905,8 @@
       "id": "merchant-34-item-113",
       "kind": "merchant",
       "title": "Wilda: Cloth Repair Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20943,8 +20943,8 @@
       "id": "merchant-34-item-115",
       "kind": "merchant",
       "title": "Wilda: Metal Repair Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -20981,8 +20981,8 @@
       "id": "merchant-34-item-114",
       "kind": "merchant",
       "title": "Wilda: Wood Repair Kit",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -21019,8 +21019,8 @@
       "id": "merchant-36-item-127",
       "kind": "merchant",
       "title": "Grand Mother: Summoning Stone",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -21057,8 +21057,8 @@
       "id": "merchant-36-item-266",
       "kind": "merchant",
       "title": "Grand Mother: Staff of The Fire Eater",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -21095,8 +21095,8 @@
       "id": "merchant-36-item-272",
       "kind": "merchant",
       "title": "Grand Mother: Orb of Steel Essence",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -21133,8 +21133,8 @@
       "id": "merchant-36-item-271",
       "kind": "merchant",
       "title": "Grand Mother: Orb of Iron Essence",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -21171,8 +21171,8 @@
       "id": "merchant-36-item-270",
       "kind": "merchant",
       "title": "Grand Mother: Orb of Greater Fire",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -21209,8 +21209,8 @@
       "id": "merchant-36-item-269",
       "kind": "merchant",
       "title": "Grand Mother: Orb of Fire",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -21247,8 +21247,8 @@
       "id": "merchant-36-item-268",
       "kind": "merchant",
       "title": "Grand Mother: Orb of Greater Poison",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -21285,8 +21285,8 @@
       "id": "merchant-36-item-267",
       "kind": "merchant",
       "title": "Grand Mother: Orb of Poison",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -21323,8 +21323,8 @@
       "id": "merchant-36-item-274",
       "kind": "merchant",
       "title": "Grand Mother: Orb of Storm",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -21361,8 +21361,8 @@
       "id": "merchant-36-item-273",
       "kind": "merchant",
       "title": "Grand Mother: Orb of Wind",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -21399,8 +21399,8 @@
       "id": "merchant-36-item-262",
       "kind": "merchant",
       "title": "Grand Mother: Magus' Shard",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -22994,8 +22994,8 @@
       "id": "spider-cave-revisit-1015",
       "kind": "algorithm",
       "title": "Spider-cave revisit replenishment",
-      "summary": "A separate area-transition catch-up caller selects spiders on eligible spider-cave revisits.",
-      "conditions": "Applies to area 13 catch-up evaluations in 1.0.1.5; a placement call is not a guaranteed spawn.",
+      "summary": "Eligible spider-cave revisits can add a Mirk Lurker or Deathlob.",
+      "conditions": "Applies to eligible spider-cave revisits since 1.0.1.5; placement can fail.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -23022,11 +23022,11 @@
       "details": {
         "page": "World generation",
         "steps": [
-          "Returning to the spider cave in 1.0.1.5 makes one creature-placement call per eligible area-transition catch-up evaluation. It selects Mirk Lurker or Deathlob with relative weights 15:1, not a daily spawn rate.",
-          "This spider branch does not use the ordinary cave's elapsed-day or four-creature repeat gate. It does not require a cleared cave or a positive number of days away, and is not repeated on every catch-up frame.",
-          "Placement checks up to 256 candidate positions for terrain, creature-class and collision requirements. If no suitable position is found, the candidate is destroyed, so a call need not add a creature.",
-          "The distinct 1.0.1.0 revisit caller could select Mirk Runner, Mirk Mauler, Cave Troll or Firelouse in this cave. The unchanged ordinary turn-by-turn population updater exits before its dungeon fallback; that earlier correction did not rule out the separate revisit caller.",
-          "Existing saved non-spider inhabitants are not purged. Area 13 no longer runs the ordinary cave-nature regrowth branch (nature 16, tile 148); other caves keep their existing restocking and regrowth rules. Initial spider-cave generation and creature stats are unchanged."
+          "Since 1.0.1.5, each eligible spider-cave revisit evaluation attempts to place one Mirk Lurker or Deathlob with relative weights 15:1, not a daily spawn rate.",
+          "Replenishment does not require days away, fewer than four creatures or a cleared cave. It is not repeated on every catch-up frame.",
+          "Placement checks up to 256 candidate positions for terrain, creature-class and collision requirements. If none is suitable, no creature is added.",
+          "In 1.0.1.0, revisits could instead add Mirk Runner, Mirk Mauler, Cave Troll or Firelouse. Ordinary turn-by-turn population replenishment does not add inhabitants to the spider cave.",
+          "Existing saved non-spider inhabitants remain. Ordinary cave plants do not regrow in the spider cave; other caves keep their existing restocking and regrowth rules. Initial spider-cave generation and creature stats are unchanged."
         ],
         "fact_ids": []
       }
@@ -23097,8 +23097,8 @@
       "id": "postboss-ambient-spawns-1018",
       "kind": "algorithm",
       "title": "Post-Scaal ambient spawning",
-      "summary": "After Scaal's defeat, the ordinary ambient caller rejects a selected Scaalmyr-team creature.",
-      "conditions": "Only this ambient caller is covered; existing creatures, initial generation and saved-area revisit callers are separate.",
+      "summary": "After Scaal's defeat, ordinary ambient spawning no longer adds Scaalmyr-team creatures.",
+      "conditions": "Applies to ordinary ambient spawning; existing creatures, initial generation and saved-area revisit replenishment follow their own rules.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -23115,9 +23115,9 @@
       "details": {
         "page": "World generation",
         "steps": [
-          "Once the main quest records Scaal's defeat, the ordinary ambient population updater unconditionally rejects a selected Scaalmyr-team creature. Previously this rejection had a 95% chance.",
-          "The caller can reach the selection in eligible outdoor areas and the two rift interior types. Other population, placement and combat checks still apply; unrelated teams are not all disabled.",
-          "This does not purge saved enemies, alter initial generation or replace the separate saved-area catch-up rules. The 1.0.1.5 spider-cave revisit branch remains unchanged, and the ordinary caller still exits for the spider cave before its later dungeon fallback."
+          "Once the main quest records Scaal's defeat, ordinary ambient spawning stops adding Scaalmyr-team creatures. Previously a selected Scaalmyr-team creature was rejected with a 95% chance.",
+          "This applies in eligible outdoor areas and the two rift interior types. Other population, placement and combat checks still apply; unrelated teams are not all disabled.",
+          "Existing saved enemies remain. Initial generation and separate saved-area catch-up rules are unchanged, including the 1.0.1.5 spider-cave revisit rules. Ordinary turn-by-turn population replenishment does not add inhabitants to the spider cave."
         ],
         "fact_ids": []
       }
@@ -23164,7 +23164,7 @@
       "kind": "algorithm",
       "title": "Menu locking and saved positions",
       "summary": "Keep eligible carried menus open during Close, and retain character-specific menu positions.",
-      "conditions": "Player-owned menus only; a Close-key lock is not a drag lock or protection from the direct X button.",
+      "conditions": "Player-owned carried inventory, Equipment and Stats & Skills menus only.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -23207,10 +23207,10 @@
         "page": "Controls",
         "steps": [
           "The padlock is available on player-owned carried inventory, Equipment and Stats & Skills menus. Only an unlinked eligible menu exposes its own button; linked eligible menus inherit their parent's lock. Ground containers do not gain this lock.",
-          "Locked menus are skipped by the Close-key sweep. Close is configurable for keyboard and controller, and the tooltip shows the active binding. This is not a drag lock: you can still move a locked window, and its direct X button still uses the normal close checks.",
-          "Locked menus alone no longer prevent Options from opening, but movement, targets, placement or other menus can still need clearing first. This does not guarantee Options on the first press.",
-          "Character saves retain position and lock values for seven menus: Equipment, Stats & Skills, Crafting, Fire, Campfire, Journal and Codex/help. Seven saved menu settings do not mean seven lockable menu classes; only the eligible carried inventory, Equipment and Stats & Skills menus expose locks.",
-          "The existing equipped-item save path also preserves carried inventory menu positions and their lock state. Each new menu setting is loaded only when present, so older saves without it keep their constructed defaults. These are character-save settings, not new global Options settings or a new saved list of open windows."
+          "Locked menus stay open when using Close. Close is configurable for keyboard and controller, and the tooltip shows the active binding. You can still drag a locked window or close it with its direct X button through the usual close checks.",
+          "Locked menus alone no longer prevent Options from opening, but movement, targets, placement or other menus may need clearing first.",
+          "Character saves retain position and lock values for seven menus: Equipment, Stats & Skills, Crafting, Fire, Campfire, Journal and Codex/help. Only the three eligible menu classes described above can be locked.",
+          "Carried inventory menu positions and locks are also saved with the character. Older saves use defaults for missing settings. These are character-save settings, separate from global Options settings; they do not save which windows are open."
         ],
         "fact_ids": []
       }
@@ -23219,8 +23219,8 @@
       "id": "merchant-26-item-110",
       "kind": "merchant",
       "title": "Gurb-Gurb: Lantern",
-      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
-      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
       "confidence": "inferred",
       "evidence": [
         {
@@ -23296,9 +23296,9 @@
         "page": "Controls",
         "steps": [
           "Hover the item in your carried inventory and hold D, or press D-pad Down on a controller. The action drops the entire hovered stack, not one unit or the whole inventory. It is not a shortcut for arbitrary ground containers or equipment slots.",
-          "Keyboard input is held, so it can repeat while you keep hovering an item. Controller input is a press. Each attempt briefly throttles further interface actions; this is not a fixed real-time interval. The drop branch adds no explicit AP charge.",
+          "Keyboard input is held, so it can repeat while you keep hovering an item. Controller input is a press. Each attempt briefly pauses further interface actions.",
           "The game searches up to two tile rings around you and chooses the nearest eligible position in the first successful ring. Your own position and ordinary ground piles can qualify, so this is not a promise of an empty adjacent tile. Other container types are excluded. If no position qualifies, the item stays in inventory.",
-          "Use the default Drop bindings for this release rather than relying on Options to save a rebind. The keyboard settings reader uses a different key name from the action, and neither new settings row has a matching save case."
+          "Drop rebinding is unreliable in 1.0.2.5; use the default bindings."
         ],
         "fact_ids": []
       }

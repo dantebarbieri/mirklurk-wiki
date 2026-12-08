@@ -1,4 +1,4 @@
-'''Version 1.0.1.8''' is the patch released on 2 December 2026, following [[Version 1.0.1.5]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567567415 official Steam announcement] was posted at 08:07:33 UTC. The wiki now shows values from [[Version 1.0.2.0]]; this page preserves the 1.0.1.8 changes.
+'''Version 1.0.1.8''' is the patch released on 2 December 2026, following [[Version 1.0.1.5]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567567415 official Steam announcement] was posted at 08:07:33 UTC. See [[Versions]] for the current release; this page preserves the 1.0.1.8 changes.
 
 This page contains '''late-story and location spoilers'''.
 

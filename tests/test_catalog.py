@@ -45,14 +45,14 @@ class CatalogTests(unittest.TestCase):
         controls = self.pages["Controls"]
         for phrase in ("D (hold)", "D-pad Down", "entire hovered stack", "player-owned inventory bag",
                        "Keyboard input is held", "Controller input is a press", "first successful ring",
-                       "item stays in inventory", "neither new settings row has a matching save case",
-                       "Strict Move now reads its own controller setting"):
+                       "item stays in inventory", "Drop rebinding is unreliable",
+                       "Strict Move uses its configured controller binding independently of Jump"):
             self.assertIn(phrase, controls)
         self.assertNotIn("Every binding can be changed", controls)
         fire = self.pages["Fire"]
         for phrase in ("1-2 cells allows up to 6", "3 cells up to 4", "4 cells up to 3",
                        "5 or more cells up to 2", "1, 1.4, 1.8, 2.2, 2.6 and 3 AP",
-                       "charged before the success roll", "exits before normal stack consumption"):
+                       "charged before the success roll", "Lighting a held torch does not consume the selected batch"):
             self.assertIn(phrase, fire)
         self.assertIn("1 AP for a single item, plus 0.4 AP for each extra item", self.pages["Campfire"])
         self.assertNotIn("separate one-AP attempt", self.pages["Campfire"])
@@ -63,7 +63,7 @@ class CatalogTests(unittest.TestCase):
     def test_patch_1025_crawl_is_bounded_and_lantern_offer_reaches_both_readers(self):
         death = self.pages["Death"]
         for phrase in ("From attempt 64", "at most 128 attempts", "original position",
-                       "current wellbeing to 1%", "not 1% HP", "40 to 120 durability-loss calls"):
+                       "current wellbeing, not HP, to 1%", "40 to 120 durability-loss rolls"):
             self.assertIn(phrase, death)
         self.assertNotIn("Crawling moves you to a free, non-water tile at least", death)
         offer = next(row for row in self.data["entries"] if row["id"] == "merchant-26-item-110")
@@ -73,6 +73,31 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("|item=Lantern\n", self.pages["Gurb-Gurb"])
         self.assertIn("{{:Gurb-Gurb|view=offers|item=Lantern}}", self.pages["Lantern"])
         self.assertIn("merchant-26-item-110", self.catalog["unit_prices"]["covered_offers"])
+
+    def test_merchants_share_fixed_prices_unlimited_wares_and_sale_rules(self):
+        trading = self.pages["Currency and trading"]
+        self.assertIn("same fixed price for each item", trading)
+        self.assertIn("All merchants buy the same saleable items", trading)
+        self.assertIn("Listed wares do not run out", trading)
+        self.assertIn("unlimited buying funds", trading)
+        self.assertIn("Quest items cannot be sold", trading)
+        self.assertIn("Rift Weave becomes saleable after Clay's initial sample investigation", trading)
+        self.assertIn("replaces the durability factor", trading)
+        self.assertIn("rounded to whole copper", trading)
+        self.assertIn("unlimited stock", self.pages["Merchants"])
+        self.assertIn("Shop access depends on dialogue and story progress", trading)
+        self.assertNotRegex(trading, r"negotiat|Template:Coins|Display quantities|finite stock|not guaranteed")
+        for entry in self.data["entries"]:
+            if entry["kind"] == "merchant":
+                self.assertNotRegex(entry["summary"] + entry["conditions"],
+                                    r"not evidence|require further verification|fixed transaction price")
+                merchant = self.locations[entry["details"]["merchant"]]
+                self.assertIn("Shared trading rules", self.pages[merchant])
+                self.assertIn("{{:" + self.locations[entry["details"]["item"]] + "}}", self.pages[merchant])
+        self.assertNotIn("negotiated", self.pages["Version 1.0.2.5"])
+        lantern = next(row for row in self.catalog["unit_prices"]["prices"] if row["entity"] == "item-110")
+        self.assertEqual(lantern["value"], Decimal("3.5"))
+        self.assertIn("{{Coins|350}}", self.pages["Lantern"])
 
     def test_armor_points_guide_explains_and_lists_equipment_armor(self):
         page = self.pages["Armor points"]
@@ -673,7 +698,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("The two discounts do not multiply", guide)
         self.assertIn("25% floor", guide)
         self.assertIn("10% floor", guide)
-        self.assertIn("fewest possible coins are not guaranteed", guide)
+        self.assertIn("rounding", guide)
         self.assertIn("Currency and trading", self.pages["Merchants"])
         self.assertEqual(self.data["game"]["build"], "1.0.2.5")
         self.assertIn("user report", self.audit)
@@ -681,9 +706,9 @@ class CatalogTests(unittest.TestCase):
     def test_currency_editorial_qualifications_stay_on_technical_page(self):
         guide = self.pages["Currency and trading"]
         self.assertNotRegex(guide, r"Describe descending|so do not promise|Use the coin pages as")
-        self.assertIn("Change uses the highest denominations first", guide)
-        self.assertIn("Copper change is rounded to a whole coin", guide)
-        self.assertIn("affect fractions smaller than one copper coin", guide)
+        self.assertIn("returns change in gold first, then silver, then copper", guide)
+        self.assertIn("then rounded copper", guide)
+        self.assertIn("Fractions smaller than one copper coin", guide)
         for rule in self.catalog["currency"]["rules"]:
             if rule["id"] in {"coin-consolidation", "coin-weight-units", "trade-standard-value"}:
                 self.assertIn(literal(rule["qualification"]), self.audit)
@@ -1209,7 +1234,7 @@ class ProfileTests(unittest.TestCase):
             hashlib.sha256((ROOT / "content" / "facts" / "game.json").read_bytes().replace(
                 b'"build": "1.0.2.5"', b'"build": null', 1,
             )).hexdigest(),
-            "936a9b4f28a5932242d1d810acc7cd7b4ba06d812a1d02e381a5d65752ad4e1f",
+            "c80eed98ee6ac93fec6b21df1bd93b6d8cc72ce3219f09f08a97b414edba8aa9",
         )
 
 
@@ -1248,8 +1273,8 @@ class ProfileTests(unittest.TestCase):
             self.assertNotIn(prefix + "-0953", sources)
         self.assertEqual(sources["game-data-0950"]["build"], "0.9.5.0")
         self.assertIn("6 November 2026", pages["Version 0.9.5.3"])
-        self.assertIn("[[Version 0.9.5.5]]", pages["Version 0.9.5.3"])
-        self.assertIn("[[Version 0.9.5.3]]", pages["Version 0.9.5.0"])
+        self.assertIn("See [[Versions]] for the current release", pages["Version 0.9.5.3"])
+        self.assertIn("See [[Versions]] for the current release", pages["Version 0.9.5.0"])
 
     def test_patch_0956_localization_provenance_does_not_overclaim(self):
         data, catalog, details = load_publication_inputs(ROOT)
@@ -1357,12 +1382,16 @@ class ProfileTests(unittest.TestCase):
         self.assertIn("No intermediate binary was individually compared", pages["Version 0.9.6.5"])
         self.assertNotIn("Portuguese (Brazil)", pages["Version 0.9.6.0"])
         self.assertNotIn("Return to Game", pages["Version 0.9.6.5"])
-        self.assertIn("Changed in [[Version 0.9.6.0|", pages["Scaalmyr Geomancer"])
-        self.assertNotIn("Changed in [[Version 0.9.6.5|", pages["Scaalmyr Geomancer"])
+        history = next(line for line in pages["Scaalmyr Geomancer"].splitlines()
+                       if line.startswith("Version history: "))
+        self.assertIn("[[Version 0.9.6.0|", history)
+        self.assertNotIn("[[Version 0.9.6.5|", history)
         for title in ("Mirk Lurker", "Deathlob", "Spider Meat", "Spider Silk",
                       "Grilled Spider Meat", "Steel Shield", "Grilled Bat Meat"):
             self.assertNotIn("New in [[Version 0.9.6.", pages[title])
-            self.assertNotIn("Changed in [[Version 0.9.6.", pages[title])
+            history = next((line for line in pages[title].splitlines()
+                            if line.startswith("Version history: ")), "")
+            self.assertNotIn("[[Version 0.9.6.", history)
         self.assertIn("check's body is empty", pages["Version 0.9.6.5"])
         self.assertIn("Crafting access is unconfirmed", pages["Version 0.9.6.5"])
 

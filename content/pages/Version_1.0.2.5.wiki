@@ -6,29 +6,29 @@ Hover an item in your carried inventory and hold '''D''', or press '''D-pad Down
 
 The destination search can select your own position or an ordinary ground pile; it is not guaranteed to find an empty adjacent tile. If nothing qualifies within two tile rings, the item stays in inventory.
 
-'''Not in the patch notes:''' the new settings rows do not establish reliable persisted rebinding: the keyboard reader uses a different key name from the action, and both new rows lack matching save cases. Use the working defaults for this release.
+'''Not in the patch notes:''' Drop rebinding is unreliable in this release. Use the default bindings.
 
 == Changes ==
 === Batch burning ===
 In the [[Fire]] menu, hold Highlight, '''Left Shift''' by default, to burn several items from the selected stack. One item's inventory footprint determines the cap: '''1-2 cells: 6 items; 3 cells: 4; 4 cells: 3; 5 or more cells: 2'''. A smaller stack reduces the amount; without Highlight it remains one.
 
-A valid attempt costs '''1 AP plus 0.4 AP for each extra item''', charged before the success roll. Normal successful fuel duration and consumption scale with the chosen amount, including eligible nearby-container stacks. Lighting a player-held torch still exits before normal stack consumption.
+A valid attempt costs '''1 AP plus 0.4 AP for each extra item''', charged before the success roll. Normal successful fuel duration and consumption scale with the chosen amount, including eligible nearby-container stacks. Lighting a held torch does not consume the selected batch.
 
 === Lantern seller ===
-[[Gurb-Gurb]] now offers a [[Lantern]]. Its stats, artwork and existing acquisition routes are unchanged. This does not fix a negotiated price or a finite stock quantity.
+[[Gurb-Gurb]] now sells [[Lantern]]s.
 
 === Controls ===
-[[Controls]] lists the new drop defaults and their rebinding caveat. '''Not in the patch notes:''' Strict Move now reads its own controller setting instead of Jump; its default is unchanged.
+[[Controls]] lists the new drop defaults and their rebinding caveat. '''Not in the patch notes:''' Strict Move uses its configured controller binding independently of Jump; its default is unchanged.
 
 == Fixes ==
 === Crawl to Safety ===
 The [[Death|Crawl to Safety]] destination search stops after at most '''128 attempts''', preventing an unbounded search in small areas. The initial seven-tile minimum distance is relaxed from attempt 64. Reaching the attempt limit keeps the original position, rather than guaranteeing relocation to a free tile.
 
-'''Not in the patch notes:''' Crawl sets current wellbeing to 1% before the turn update; this is not 1% HP. Existing recovery targets, separate low-HP burn and wound treatment, and equipment-damage rules remain.
+'''Not in the patch notes:''' Before the next turn resolves, Crawl sets current wellbeing, not HP, to 1%. See [[Death]] for recovery and equipment damage.
 
 === Position searches and help ===
-'''Not in the patch notes:''' ordinary nearest-free searches receive an explicit instance and search center, including the outdoor player correction and a story-character placement call. This is not a new world-generation algorithm.
+'''Not in the patch notes:''' Placement searches are corrected when repositioning the player outdoors and placing a story character.
 
-Drop and batch-burning hints are added in all seven supported languages. They are contextual help, not two extra visible Codex categories. Existing menu-lock/save compatibility, weather rules, recipes, loot pools, entity stats and retained artwork remain unchanged from 1.0.2.0.
+Drop and batch-burning hints are added in all seven supported languages.
 
 [[Versions]] | [[Game mechanics]] | [[Main Page]]

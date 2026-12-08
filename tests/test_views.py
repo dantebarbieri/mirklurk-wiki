@@ -287,8 +287,9 @@ class SelectiveViewTests(unittest.TestCase):
         self.assertNotIn("[[Category:Merchants]]", self.pages["Survivor"])
         self.assertNotIn("[[Survivor|", self.pages["Category:Merchants"])
         self.assertIn("Quest items cannot be sold", self.pages["Currency and trading"])
-        self.assertIn("Rift Weave cannot be sold", self.pages["Currency and trading"])
-        self.assertIn("no merchant, player or difficulty markup", self.pages["Currency and trading"])
+        self.assertIn("Rift Weave becomes saleable after Clay's initial sample investigation",
+                      self.pages["Currency and trading"])
+        self.assertIn("Merchants charge the same fixed price for each item", self.pages["Currency and trading"])
         self.assertNotIn("Wares", self.pages["Survivor"])
 
     def test_merchant_story_availability_is_owned_inside_offer_views(self):
@@ -315,7 +316,7 @@ class SelectiveViewTests(unittest.TestCase):
         self.assertTrue(any("MAINQUESTSTAGE>=27" in row["key"] for row in profiles["being-19"]["evidence"]))
         self.assertIn("He survives outside", profiles["being-8"]["conditions"])
         self.assertIn("He dies in the explosion", profiles["being-20"]["conditions"])
-        self.assertIn("Summoned characters cannot be interacted with", self.pages["Currency and trading"])
+        self.assertIn("Summoned characters cannot trade", self.pages["Currency and trading"])
         self.assertIn("Crafting here does not unlock Viend", self.pages["Alchemy workstation"])
         self.assertFalse(any("Other story restrictions are not established" in page for page in self.pages.values()))
 

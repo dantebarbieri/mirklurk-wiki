@@ -1,4 +1,4 @@
-'''Version 0.9.6.1''' is the patch released on 17 November 2026, following [[Version 0.9.6.0]]. Its announcement covers Chinese characters, item-use popups and fuel-menu navigation. The wiki now shows values from [[Version 0.9.6.5]]; no separate 0.9.6.1 binary comparison was made.
+'''Version 0.9.6.1''' is the patch released on 17 November 2026, following [[Version 0.9.6.0]]. Its announcement covers Chinese characters, item-use popups and fuel-menu navigation. See [[Versions]] for the current release; no separate 0.9.6.1 binary comparison was made.
 
 == Changes ==
 === Chinese characters ===

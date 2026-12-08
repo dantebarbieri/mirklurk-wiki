@@ -1,4 +1,4 @@
-'''Version 0.9.0.0''' is the official patch released on 14 October 2026. This page lists what is new and every documented value that changed from 0.8.1.5, the previous official version. The wiki now shows values from [[Version 0.9.0.1]], which followed a day later.
+'''Version 0.9.0.0''' is the official patch released on 14 October 2026. This page lists what is new and every documented value that changed from 0.8.1.5, the previous official version. [[Version 0.9.0.1]] followed a day later. See [[Versions]] for the current release.
 
 '''Spoilers:''' this page names late-story content.
 

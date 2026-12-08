@@ -57,7 +57,8 @@ class TesterDocumentationTests(unittest.TestCase):
         self.assertIn("Previously saved areas do not receive", self.pages["World generation"])
         self.assertIn("not 12.5% or 10%", self.pages["Deathlob"])
         self.assertIn("normalized 0.35", self.pages["Temperature"])
-        self.assertIn("ordinary population updater still exits", self.pages["World generation"])
+        self.assertIn("Ordinary turn-by-turn population replenishment does not add inhabitants here",
+                      self.pages["World generation"])
         self.assertEqual(self.pages["Version 0.9.9.7"], "#REDIRECT [[Version 1.0.0.0]]\n")
         for note in self.tester["page_notes"]:
             self.assertNotIn("== 0.9.9.7 tester ==", self.pages[note["page"]])
@@ -126,10 +127,10 @@ class TesterDocumentationTests(unittest.TestCase):
         self.assertEqual(entry["confidence"], "inferred")
         self.assertTrue(any(row["source"] == "game-data-1010" for row in entry["evidence"]))
         page = self.pages["World generation"]
-        for caveat in ("relative weights 15:1", "does not require a cleared cave",
-                       "up to 256 candidate positions", "candidate is destroyed",
-                       "Existing saved non-spider inhabitants are not purged",
-                       "unchanged ordinary turn-by-turn population updater"):
+        for caveat in ("relative weights 15:1", "does not require days away, fewer than four creatures or a cleared cave",
+                       "up to 256 candidate positions", "If none is suitable, no creature is added",
+                       "Existing saved non-spider inhabitants remain",
+                       "Ordinary turn-by-turn population replenishment does not add inhabitants"):
             self.assertIn(caveat, page)
         self.assertIn("Ordinary caves", self.pages["Interior floors"])
         self.assertIn("Placement can fail", self.pages["Areas"])
@@ -179,12 +180,12 @@ class TesterDocumentationTests(unittest.TestCase):
             self.pages["Weather"],
         )
         world = self.pages["World generation"]
-        self.assertIn("unconditionally rejects", world)
+        self.assertIn("ordinary ambient spawning stops adding Scaalmyr-team creatures", world)
         self.assertIn("unrelated teams are not all disabled", world)
-        self.assertIn("does not purge saved enemies", world)
+        self.assertIn("Existing saved enemies remain", world)
         self.assertIn("separate saved-area catch-up", world)
         self.assertIn("relative weights 15:1", world)
-        self.assertIn("ordinary caller still exits for the spider cave", world)
+        self.assertIn("Ordinary turn-by-turn population replenishment does not add inhabitants to the spider cave", world)
 
     def test_changed_price_rechecks_pool_membership_without_putting_axe_in_shaman_loot(self):
         acquisition = json.loads((ROOT / "content" / "facts" / "acquisition.json").read_text())
@@ -213,16 +214,17 @@ class TesterDocumentationTests(unittest.TestCase):
     def test_close_locks_are_not_drag_locks_or_seven_lockable_classes(self):
         page = self.pages["Controls"]
         for phrase in ("player-owned carried inventory, Equipment and Stats",
-                       "Ground containers do not gain this lock", "not a drag lock",
-                       "direct X button", "not mean seven lockable menu classes",
-                       "older saves without it keep their constructed defaults",
-                       "does not guarantee Options on the first press",
+                       "Ground containers do not gain this lock", "You can still drag a locked window",
+                       "direct X button", "Only the three eligible menu classes described above can be locked",
+                       "Older saves use defaults for missing settings",
+                       "movement, targets, placement or other menus may need clearing first",
                        "Esc still runs Close/Cancel, subject to menu locks"):
             self.assertIn(phrase, page)
         self.assertNotIn("Esc still closes menus.", page)
         self.assertIn("1.4 AP for a cardinal step and 2.0 AP diagonally", self.pages["Finish Raft"])
-        self.assertIn("without previous-node data", self.pages["Version 1.0.2.0"])
-        self.assertIn("not a change to plant yields or loot tables", self.pages["Version 1.0.2.0"])
+        self.assertIn("raft movement-cost calculation is fixed for missing path data", self.pages["Version 1.0.2.0"])
+        self.assertIn("Repeated searching no longer creates a duplicate temporary search target",
+                      self.pages["Version 1.0.2.0"])
 
     def test_shadowed_stable_entities_and_unapproved_beta_art_fail_before_rendering(self):
         def shadow(document):
