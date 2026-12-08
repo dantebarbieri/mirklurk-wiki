@@ -319,7 +319,7 @@ class DataTests(unittest.TestCase):
         extension = {"sources": [], "entities": [], "facts": data["facts"][79:],
                      "entries": [row for row in data["entries"][:249] if row["id"] not in amended]}
         raw = json.dumps(extension, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), "d4ebbcc68784e5c8b9bc97ff80fbd2ef75c93aa3b3704913f48e7c16b2f14769")
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), "3f561e73964623c3eeff9bba1d277db2729f8bcf2d8d79bd625afc00c595c9cf")
         supplement = {"sources": [], "entities": [], "facts": [],
                       "entries": [row for row in data["entries"][249:293] if row["id"] not in amended]}
         raw = json.dumps(supplement, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
@@ -327,7 +327,7 @@ class DataTests(unittest.TestCase):
         update = [row for index, row in enumerate(data["entries"]) if row["id"] in amended or index >= 293]
         self.assertEqual(len(update), 108)
         raw = json.dumps(update, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), "da9b5b067d0c91a8f313ee9cdc1e0998282f8952f7f702090973fc45ef61f19e")
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), "62717d98db9a9bc9e757475463a3b4f37b60bb2456a8fb833cd7f99a776407c0")
         self.assertEqual(data.get("illustrations", []), [])
         pages = build_pages(ROOT, data)
         self.assertEqual(len([title for title, text in pages.items() if f"\n'''{title}''' groups " not in text]), 455)

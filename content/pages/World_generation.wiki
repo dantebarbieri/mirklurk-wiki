@@ -9,10 +9,10 @@ In 1.0, when an eligible ordinary cave candidate passes the existing selection a
 
 The cave layout, webs, [[Mirk Lurker]], [[Deathlob]] and webbed treasure were already defined in 0.9.6.5; their base definitions are unchanged. Only newly generated areas can receive the entrance. Previously saved areas do not receive it when revisited.
 
-Public 1.0 treats this cave as dungeon-like for its underground HUD and 0.35 ambient-temperature baseline. The ordinary population updater still exits before its later dungeon fallback, so that fallback does not establish new inhabitants. Initial cave generation retains its relative Mirk Lurker:Deathlob weights of 15:1.
+Public 1.0 treats this cave as dungeon-like for its underground HUD and 0.35 ambient-temperature baseline. Ordinary turn-by-turn population replenishment does not add inhabitants here. Initial cave generation retains its relative Mirk Lurker:Deathlob weights of 15:1.
 
 === Revisit replenishment ===
-[[Version 1.0.1.5]] changes a separate area-transition catch-up caller to select spiders on eligible revisits. The prior correction of the ordinary population updater remains valid, but does not rule out this distinct caller. Existing saved non-spiders are not removed. The detailed selection, placement-failure and regrowth limits are below; [[Interior floors]] distinguishes this cave from ordinary cave restocking.
+Since [[Version 1.0.1.5]], eligible revisits can add a Mirk Lurker or Deathlob, weighted 15:1. Placement can fail, and existing saved non-spiders remain. The detailed selection, placement-failure and regrowth limits are below; [[Interior floors]] distinguishes this cave from ordinary cave restocking.
 
 == What is decided upfront? ==
 Creating a world chooses its grid of area types and the zones for Fort Solid, [[Ranger Bhato]]'s hideout, [[Scaal]]'s lair and the Library. Those assignments exist before all the zones are explored; their exact exterior positions are created when the relevant areas are generated.

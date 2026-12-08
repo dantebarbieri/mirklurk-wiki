@@ -126,8 +126,6 @@ def being_article(facts, profiles, properties, entities, locations, grids=(), fa
         text += scroll_open() + "\n".join([*lines, "|}"]) + "\n</div>\n"
     if behavior:
         text += "\n".join("* " + line for line in behavior) + "\n"
-    if profiles:
-        text += "\nBase values; equipment, condition and other effects can change them.\n"
     if "health" in by_kind:
         text += "\n" + anchor("grid", by_kind["health"]["id"]) + "\n=== Health ===\n"
         text += "{{Health grid|" + grid_argument(by_kind["health"]) + "}}\n"

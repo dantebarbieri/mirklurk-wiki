@@ -3,13 +3,11 @@
 import re
 from collections import defaultdict
 
-from wiki_portal import TOPIC_GROUPS, browse_order, story_order
+from wiki_portal import browse_order, story_order
 
 NAVBOX = ('<div class="mirklurk-navbox" role="navigation" style="clear:both;border:1px solid #a2a9b1;'
           'border-radius:4px;padding:4px 10px;margin:1.5em 0 0.5em;">')
 MAX_FAMILY = 30
-TOPIC_LABELS = {"Getting started": "getting-started", "Survival": "survival", "Combat": "combat", "Items and crafting": "item and crafting",
-                "World": "world", "People and story": "people and story"}
 
 
 def families(entities, locations, creatures, items, profile_values, taxonomy):
@@ -40,7 +38,7 @@ def families(entities, locations, creatures, items, profile_values, taxonomy):
             *_, name, kind, members = min(candidates)
             story = name == "Quest items"
             result[identity] = (name, kind, sorted(set(members), key=lambda i: story_order(entities[i]) if story else order(i)),
-                                "story order" if story else "weakest to strongest" if identity in creatures else "lowest to highest value")
+                                "story order" if story else "lowest to highest base XP" if identity in creatures else "lowest to highest value")
     return result, order
 
 
@@ -142,26 +140,17 @@ def see_also(text, guides):
 
 
 def add_guide_leads(pages, catalog, entities, locations):
-    """Open each guide with a one-line summary and section links."""
-    damage = {locations[i] for i, row in entities.items() if row["category"] == "damage_class"}
-    groups = {title: TOPIC_LABELS[heading] for heading, _, titles in TOPIC_GROUPS for title in titles}
+    """Open each guide with links to its sections."""
     for guide in catalog.get("guides", []):
         title = guide["title"]
         head, marker, rest = pages.get(title, "").partition("\n== How it works ==\n")
         head = head.replace(f"\n'''<nowiki>{title}</nowiki>'''\n", "\n")
         if not marker or any(line[:1].isalnum() or line.startswith("'''") for line in head.splitlines()[1:]):
             continue
-        if guide.get("index_page") == "Terrain":
-            lead = f"'''{title}''' is one of the [[Terrain|terrain types]]."
-        elif guide.get("index_page") == "Areas":
-            lead = f"'''{title}''' is one of the [[Areas|areas]] of the Mirk."
-        elif title in damage:
-            lead = f"'''{title}''' is one of the [[Damage types|damage types]]."
-        else:
-            lead = f"'''{title}''' is one of the [[Game mechanics|{groups.get(title, 'game mechanics')} topics]]."
+        lead = ""
         sections = guide.get("section_titles") or []
         if len([s for s in sections if s]) > 1:
-            lead += " On this page: " + " &middot; ".join(f"[[#{s.replace(' ', '_')}|{s}]]" for s in sections if s) + "."
+            lead = "On this page: " + " &middot; ".join(f"[[#{s.replace(' ', '_')}|{s}]]" for s in sections if s) + "."
         pages[title] = head.rstrip("\n") + "\n\n" + lead + "\n" + marker + rest
 
 

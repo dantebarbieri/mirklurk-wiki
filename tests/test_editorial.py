@@ -64,6 +64,44 @@ class EditorialTests(unittest.TestCase):
             intro = re.split(r"\n(?:== |<div|<span)", self.pages[title], maxsplit=1)[0]
             self.assertLess(len(intro.split()), 180, title)
 
+    def test_shared_copy_drops_generic_disclaimers_but_keeps_useful_item_details(self):
+        for title, text in self.pages.items():
+            for phrase in ("Base stats can change with equipment, condition and other effects.",
+                           "Base values; equipment, condition and other effects can change them.",
+                           "An individual item's condition can be lower."):
+                self.assertNotIn(phrase, text, title)
+        self.assertIn("Maximum durability:", self.pages["Steel Chestplate"])
+        self.assertIn("See [[Resting]] for recovery rates.", self.pages["Improvised Bedroll"])
+        self.assertIn("Base weight is before crafting adjustments", self.pages["Steel Chestplate"])
+
+    def test_inferred_version_mentions_are_grouped_without_claiming_changes(self):
+        for title in ("Controls", "Mirk Lurker"):
+            text = self.pages[title]
+            history = [line for line in text.splitlines() if line.startswith("Version history: ")]
+            self.assertEqual(len(history), 1, title)
+            versions = re.findall(r"\[\[Version ([\d.]+)\|", history[0])
+            self.assertEqual(versions, sorted(versions, key=lambda version: tuple(map(int, version.split(".")))))
+            self.assertNotIn("\nChanged in [[", text)
+        self.assertIn("[[Version 1.0.0.0|", self.pages["Mirk Lurker"])
+        self.assertTrue(any("\nNew in [[Version " in text for text in self.pages.values()))
+        self.assertFalse(any("The wiki now shows values from" in text for text in self.pages.values()))
+        self.assertIn("no separate 0.9.6.1 binary comparison", self.pages["Version 0.9.6.1"])
+
+    def test_current_guides_resolve_conflicting_prose_without_losing_restrictions(self):
+        terrain = next(row for row in self.catalog["guides"] if row["title"] == "Terrain")
+        movement = {row[0]["tile"]: row[1] for table in terrain["tables"]
+                    for row in table["rows"] if isinstance(row[0], dict) and "tile" in row[0]}
+        self.assertEqual(movement["Sand"], "1.2 when bare and dry")
+        self.assertEqual(movement["Mud"], "1.4 when bare and dry")
+        self.assertNotIn("the same as sand", self.pages["Mud"])
+        self.assertIn("Most trees lose life very slowly", self.pages["Tree health and chopping"])
+        self.assertIn("until the story restriction is lifted", self.pages["Planting"])
+        self.assertIn("A separate nearby pickup holds", self.pages["Toadkin Shaman"])
+        self.assertIn("=== <nowiki>Window options</nowiki> ===", self.pages["Controls"])
+        self.assertIn("=== <nowiki>Moving and linking menus</nowiki> ===", self.pages["Controls"])
+        self.assertNotIn("The drop branch adds no explicit AP charge", self.pages["Controls"])
+        self.assertNotIn("Dropping this way costs no AP", self.pages["Controls"])
+
     def test_audit_and_contributor_credits_never_reach_published_pages(self):
         audit = audit_report(self.data, self.catalog, self.details)
         headings = set(re.findall(r"^==+ *(.+?) *==+$", audit, re.M))
@@ -135,11 +173,15 @@ class EditorialTests(unittest.TestCase):
             "<onlyinclude>Source-inspected result</onlyinclude>",
             "[[Source provenance#Profiles|More details]]",
             "#REDIRECT [[Research policy]]",
+            "The prior correction of the ordinary population updater remains valid.",
+            "Neither new settings row has a matching save case.",
         ):
             with self.subTest(bad=bad), self.assertRaises(DataError):
                 validate_reader_pages({"Example": bad})
         validate_reader_text("Example", '<span id="stats-base"></span>Base weight: Unknown.')
         validate_reader_text("Quest", "Collect evidence for Clay's research.")
+        validate_reader_text("Controls", "Ground containers cannot be locked. Drop rebinding is unreliable.")
+        validate_reader_text("Cave", "Placement can fail; existing inhabitants remain.")
         self.assertIn("Research in progress", self.pages["Quests and journal"])
         self.assertIn("Search the target ruins for surviving evidence.", self.pages["Quests and journal"])
         with self.assertRaises(DataError):

@@ -219,8 +219,8 @@ def item_article(name, facts, profiles, properties, entities, locations, price=N
         sections.append(["Consumption", "", " ".join(sentences), ""])
 
     if present("Resting"):
-        sections.append(["Resting", "", "It provides " + take("comfort", "Resting")
-                         + " comfort while resting; this is not a direct recovery amount per turn.", ""])
+        sections.append(["Resting", "", "Comfort: " + take("comfort", "Resting")
+                         + ". See [[Resting]] for recovery rates.", ""])
 
     keys = present("Durability")
     if keys:
@@ -229,8 +229,7 @@ def item_article(name, facts, profiles, properties, entities, locations, price=N
             text, rest = DURABILITY_LABELS[identity]
             sentences.append(f"{text}: " + take("durability-max", text) + rest)
         elif "durability-max" in keys:
-            sentences.append("Maximum durability: " + take("durability-max", "Durability")
-                             + ". An individual item's condition can be lower.")
+            sentences.append("Maximum durability: " + take("durability-max", "Durability") + ".")
         if "break-chance" in keys:
             sentences.append("Break chance: " + take("break-chance", "Durability")
                              + ", tested when an action uses it.")
@@ -256,7 +255,7 @@ def item_article(name, facts, profiles, properties, entities, locations, price=N
 
     text = "\n" + top + "\n"
     if rows:
-        notes = ["Base stats can change with equipment, condition and other effects."] if coin is None else []
+        notes = []
         if coin is None and "initial-weight" in values and identity != "item-257":
             notes.append("Base weight is before crafting adjustments; final weight may differ.")
         if price_view is not None or any(key in used and used[key] == "summary" for key in ("initial-price", "value")):

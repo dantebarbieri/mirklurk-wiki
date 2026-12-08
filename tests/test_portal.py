@@ -69,13 +69,13 @@ class PortalTests(unittest.TestCase):
         self.assertIn("{{DEFAULTSORT:Socks 03 Decent Socks}}", socks)
         self.assertLess(socks.index("mirklurk-navbox"), socks.index("[[Category:"))
         mirkfang = self.pages["Giant Mirkfang"]
-        self.assertIn("'''[[:Category:Mirkfangs|Mirkfangs]]''' (weakest to strongest)", mirkfang)
+        self.assertIn("'''[[:Category:Mirkfangs|Mirkfangs]]''' (lowest to highest base XP)", mirkfang)
         self.assertIn("{{DEFAULTSORT:Mirkfangs 02 Giant Mirkfang}}", mirkfang)
 
-    def test_guides_open_with_a_lead_and_section_links(self):
+    def test_guides_keep_section_links_without_topic_taxonomy_filler(self):
         stamina = self.pages["Stamina"].split("\n== How it works ==\n", 1)[0]
-        self.assertIn("'''Stamina''' is one of the [[Game mechanics|survival topics]].", stamina)
-        self.assertIn("'''Sharp''' is one of the [[Damage types|damage types]].", self.pages["Sharp"])
+        self.assertNotIn("is one of the", stamina)
+        self.assertNotIn("is one of the", self.pages["Sharp"])
         self.assertNotIn("'''<nowiki>Sharp</nowiki>'''", self.pages["Sharp"])
         self.assertIn("On this page: [[#Mouse|Mouse]] &middot; [[#Keyboard|Keyboard]]", self.pages["Controls"])
         for title in ("Controls", "Difficulty", "Death", "Combat basics"):

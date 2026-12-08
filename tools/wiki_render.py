@@ -32,6 +32,8 @@ READER_META = re.compile(
     r"\bresearch (?:policy|status|notes|records|ledger|methodology)\b|\bmethodology\b|\binitializer\b|"
     r"\breviewed\b|\binspected\b|\bverified\b|\bvalidation\b|\bconfidence\b|"
     r"\bsource[- ](?:scoped|derived|inspected)\b|\bdeath.handler\b|\bnot established\b|"
+    r"\bprior correction of the ordinary population updater\b|"
+    r"\bneither new settings row has a matching save case\b|"
     r"\bgml_(?:Object|Script|GlobalScript)_|\bSHA-?256\b",
     re.I,
 )
@@ -445,8 +447,6 @@ def stat_table(facts, profiles, properties, entities, locations, price_item=None
                 fact_value(fact), literal(note),
             ])
     notes = []
-    if profiles and coin is None:
-        notes.append("Base stats can change with equipment, condition and other effects.")
     keys = {key for profile in profiles for key in profile["values"]}
     if coin is None and "initial-weight" in keys:
         notes.append("Base weight is before crafting adjustments; final weight may differ.")
@@ -1106,22 +1106,20 @@ def coin_summary(coin, entities, locations):
 
 
 CURRENCY_QUALIFICATIONS = {
-    "coin-consolidation": (
-        "Change uses the highest denominations first. Copper change is rounded to a whole coin, "
-        "so rounding can affect exact results; the fewest possible coins are not guaranteed at every rounding boundary."
-    ),
-    "trade-standard-value": (
-        "An unchanged, full-condition item has the same underlying buy and sell value. Rounding in the "
-        "affordability check and copper change can affect fractions smaller than one copper coin."
-    ),
+    "coin-consolidation": "",
+    "trade-standard-value": "",
+    "trade-stock-and-funds": "Shop access depends on dialogue and story progress. Summoned characters cannot trade.",
+    "trade-durability": "Items without durability, coins and gems sell at full value.",
+    "trade-fuel": "",
+    "trade-rounding": "Fractions smaller than one copper coin can be lost or gained through rounding.",
 }
 
 
 def currency_page(currency, entities, locations):
     coins = currency["coins"]
     text = ("[[Merchants]] | [[Items]] | [[Main Page]]\n\nTrade items or coins with merchants. An item's value is the price "
-            "merchants charge for it and the price they pay for one in full condition. Prices on this wiki use the "
-            "[[Template:Coins|Coins]] template, which shows gold, silver and copper.\n")
+            "merchants charge for it and the price they pay for one in full condition. "
+            "Prices are shown in gold, silver and copper coins.\n")
     for rule in currency["rules"]:
         text += "\n" + anchor("currency", rule["id"]) + f'\n== {CURRENCY_RULE_TITLES[rule["id"]]} ==\n'
         if rule["id"] == "coin-denominations":
@@ -1835,7 +1833,9 @@ def build_pages(root, data, catalog=None, details=None):
         for entry in entries:
             if entry["kind"] == "merchant" and "[[Currency and trading" not in pages[owners[entry["id"]]]:
                 pages[owners[entry["id"]]] += "\n[[Currency and trading|How prices, condition, and change work]]\n"
-    for title in [title for title in PAGE_FILES if title.startswith("Version ")]:
+    version_history = defaultdict(list)
+    for title in sorted((title for title in PAGE_FILES if title.startswith("Version ")),
+                        key=lambda title: tuple(map(int, title.removeprefix("Version ").split(".")))):
         section, labels = None, {}
         for line in pages[title].splitlines():
             if line.startswith("== "):
@@ -1845,7 +1845,12 @@ def build_pages(root, data, catalog=None, details=None):
                         and not pages[target].startswith("#REDIRECT"):
                     labels[target] = "Changed" if section == "Changes" else labels.get(target, "New")
         for target, label in sorted(labels.items()):
-            pages[target] += f"\n{label} in [[{title}|{title.lower()}]].\n"
+            if label == "New":
+                pages[target] += f"\nNew in [[{title}|{title.lower()}]].\n"
+            else:
+                version_history[target].append(f"[[{title}|{title.lower()}]]")
+    for target, versions in version_history.items():
+        pages[target] += "\nVersion history: " + " &middot; ".join(versions) + ".\n"
     categories = category_definitions(data, catalog)
     memberships = defaultdict(set)
 

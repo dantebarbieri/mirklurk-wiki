@@ -3543,7 +3543,7 @@
             "After Eir sends you to him, Clay requests three rift samples. Handing them over advances his research; continue talking to obtain access to the storage chest and Alchemy workstation, then return to Eir.",
             "Later, bring Bhato's rune to Clay. He provides Clay's Strange Potion for the return to the dead camp. His subsequent instructions send you to investigate ruins and warn about the toadkin around them. Follow the journal's old-records objective rather than treating his ordinary Advice option as another quest."
           ,
-            "When his Rift Weave request is active, carrying at least three Rift Weave now makes his quest marker appear while his dialogue is closed. This is a reminder, not a change to the handover requirement."
+            "When his Rift Weave request is active, carrying at least three Rift Weave now makes his quest marker appear while his dialogue is closed."
           ],
           "links": [
             {"label": "three rift samples", "target": "Quests and journal#quest-Rift_samples"},
@@ -3670,7 +3670,7 @@
           "id": "advice",
           "title": "Advice",
           "paragraphs": [
-            "Early on, Bhato recommends retreating from an area that is too difficult and returning after improving your skills and supplies. This is general survival guidance, not a level requirement imposed by the conversation. Level progression explains advancement; Resting explains recovery before another expedition.",
+            "Early on, Bhato recommends retreating from an area that is too difficult and returning after improving your skills and supplies. Level progression explains advancement; Resting explains recovery before another expedition.",
             "After he sends you back to Clay with the rune, Advice recommends Scout for distant aiming. After Scaal's defeat, it becomes a late-story remark about humility. His shop stock and main-quest progression are unchanged."
           ],
           "links": [
@@ -3863,8 +3863,7 @@
           "id": "information",
           "title": "Information",
           "paragraphs": [
-            "Viend says he formerly practiced healing magic and was exiled for helping people the Kingdom rejected. Continue the conversation to hear why he dislikes the magi's practice of treating everyone else as inferior.",
-            "These two Information responses describe his background; they are not a request to collect items. His later trading access is separate from this conversation."
+            "Viend says he formerly practiced healing magic and was exiled for helping people the Kingdom rejected. Continue the conversation to hear why he dislikes the magi's practice of treating everyone else as inferior."
           ],
           "links": [],
           "spoiler": false,
@@ -4094,7 +4093,7 @@
           "id": "information",
           "title": "Information",
           "paragraphs": [
-            "Gurb-Gurb identifies himself as toadkin, but says his unusual awareness and ability to converse set him apart. He cannot clearly remember how this change happened. This is his personal account, not an explanation of a player transformation mechanic or a quest objective."
+            "Gurb-Gurb identifies himself as toadkin, but says his unusual awareness and ability to converse set him apart. He cannot clearly remember how this change happened."
           ],
           "links": [],
           "spoiler": false,
@@ -4279,8 +4278,7 @@
           "id": "information",
           "title": "Information",
           "paragraphs": [
-            "Ihar says he fled to the Mirk while still wanted by the Kingdom, rather than being sentenced to exile as an Unwanted. Continue to hear about his failed rebellion and his doubts about his own ambitions.",
-            "This is character history, not a rebellion quest or a requirement for buying his goods."
+            "Ihar says he fled to the Mirk while still wanted by the Kingdom, rather than being sentenced to exile as an Unwanted. Continue to hear about his failed rebellion and his doubts about his own ambitions."
           ],
           "links": [],
           "spoiler": false,
@@ -4294,7 +4292,7 @@
           "id": "trade",
           "title": "Trade",
           "paragraphs": [
-            "Ihar explains that he claimed the shipwreck and its cargo of military equipment after losing his own boat. This supplies the background to his shop, not a separate treasure-recovery objective. His wares are listed below."
+            "Ihar explains that he claimed the shipwreck and its cargo of military equipment after losing his own boat. His wares are listed below."
           ],
           "links": [],
           "spoiler": false,
@@ -4714,7 +4712,7 @@
           "id": "advice",
           "title": "Advice",
           "paragraphs": [
-            "Her advice is about calm and staying present, not a game mechanic."
+            "She advises you to stay calm and present."
           ],
           "links": [],
           "spoiler": false,
@@ -5002,7 +5000,7 @@
       }
     }
   ,
-    {"entity": "being-42", "kind": "creature", "confidence": "inferred", "evidence": [{"source": "game-data-0950", "section": "gml_Object_databank_Alarm_3", "key": "beingDB[42].static-values"}, {"source": "beings-en-0950", "section": "Titles", "key": "42"}], "note": "Creature or enemy presentation grouping; this does not assert universal hostility.", "summary": "A Toadkin healer with an armored cross through its health grid. It can heal itself or a nearby Toadkin, while its blunt attack hits a 2 x 2 area.", "ability": {"title": "Healing and companions", "paragraphs": ["Every third own turn it looks for the closest wounded Toadkin-faction creature within 128 world pixels (8 tiles), including itself. Healing restores up to 5 lost HP cells and costs 4 AP; burnt cells do not heal.", "If nobody eligible is wounded, it keeps its accumulated turns until a target is available.", "When the area repopulates an ordinary Toadkin spawn, a separate 20% roll can add a Shaman companion. The existing 75% extra-Toadkin roll is independent, so both companions can appear.", "Its corpse contains 1 to 2 Toadkin Meat and a small treasure roll with a 1.2-silver budget, 25-copper minimum non-valuable value and a one-square item limit.", "It has 13 HP cells. The five cells in its central cross each start with two armor layers."], "related_entities": ["Toadkin", "Toadkin Meat"], "related_pages": ["Areas"], "confidence": "inferred", "evidence": [{"source": "game-data-0950", "section": "gml_GlobalScript_scr_basic_useful", "key": "being_initiate.index[42]"}, {"source": "game-data-0950", "section": "gml_Object_manager_area_Step_0", "key": "being42.turnCounter/specialTarget"}, {"source": "game-data-0950", "section": "gml_Object_obj_being_Step_0", "key": "being42.special"}, {"source": "game-data-0950", "section": "gml_Object_obj_being_Alarm_0", "key": "corpse[42]"}, {"source": "game-data-0950", "section": "gml_Object_manager_area_Alarm_4", "key": "Toadkin.companion42.chance0.2"}]}},
+    {"entity": "being-42", "kind": "creature", "confidence": "inferred", "evidence": [{"source": "game-data-0950", "section": "gml_Object_databank_Alarm_3", "key": "beingDB[42].static-values"}, {"source": "beings-en-0950", "section": "Titles", "key": "42"}], "note": "Creature or enemy presentation grouping; this does not assert universal hostility.", "summary": "A Toadkin healer with an armored cross through its health grid. It can heal itself or a nearby Toadkin, while its blunt attack hits a 2 x 2 area.", "ability": {"title": "Healing and companions", "paragraphs": ["Every third own turn it looks for the closest wounded Toadkin-faction creature within 128 world pixels (8 tiles), including itself. Healing restores up to 5 lost HP cells and costs 4 AP; burnt cells do not heal.", "If nobody eligible is wounded, it keeps its accumulated turns until a target is available.", "When the area repopulates an ordinary Toadkin spawn, a separate 20% roll can add a Shaman companion. The existing 75% extra-Toadkin roll is independent, so both companions can appear.", "Its corpse contains 1 to 2 Toadkin Meat. A separate nearby pickup holds its small treasure roll with a 1.2-silver budget, 25-copper minimum non-valuable value and a one-square item limit.", "It has 13 HP cells. The five cells in its central cross each start with two armor layers."], "related_entities": ["Toadkin", "Toadkin Meat"], "related_pages": ["Areas"], "confidence": "inferred", "evidence": [{"source": "game-data-0950", "section": "gml_GlobalScript_scr_basic_useful", "key": "being_initiate.index[42]"}, {"source": "game-data-0950", "section": "gml_Object_manager_area_Step_0", "key": "being42.turnCounter/specialTarget"}, {"source": "game-data-0950", "section": "gml_Object_obj_being_Step_0", "key": "being42.special"}, {"source": "game-data-0950", "section": "gml_Object_obj_being_Alarm_0", "key": "corpse[42]"}, {"source": "game-data-0950", "section": "gml_Object_manager_area_Alarm_4", "key": "Toadkin.companion42.chance0.2"}]}},
     {"entity": "being-43", "kind": "creature", "confidence": "inferred", "evidence": [{"source": "game-data-0950", "section": "gml_Object_databank_Alarm_3", "key": "beingDB[43].static-values"}, {"source": "beings-en-0950", "section": "Titles", "key": "43"}], "note": "Creature or enemy presentation grouping; this does not assert universal hostility.", "summary": "A slow, weak attacker whose shell armor regrows. It shares the Giant Slug faction but leaves useful shell pieces when killed.", "ability": {"title": "Shell regeneration and drops", "paragraphs": ["Every third own turn it restores one armor layer on each of its four shell cells that is still alive but has lost that layer. It does not heal lost HP or restore burnt cells.", "Its grid has 5 HP cells, four of which start with one armor layer.", "During normal spawn initialization, a selected Giant Slug becomes a Giant Snail 55% of the time in Savage Mirk and 22.5% in other areas outside Fort Solid Shorehold. There is no substitution in the fort's area.", "Its corpse holds 1 to 3 Snail Shell Shards. Separately, it has a 15% chance to drop an Intact Snail Shell, with 9 to 15 durability rather than a guaranteed full shell."], "related_entities": ["Giant Slug", "Snail Shell Shard", "Intact Snail Shell"], "related_pages": ["Areas"], "confidence": "inferred", "evidence": [{"source": "game-data-0950", "section": "gml_GlobalScript_scr_basic_useful", "key": "being_initiate.index[43]/slug-substitution"}, {"source": "game-data-0950", "section": "gml_Object_manager_area_Step_0", "key": "being43.turnCounter>=3"}, {"source": "game-data-0950", "section": "gml_Object_obj_being_Step_0", "key": "being43.special.hpgrid[1,0;2,0;1,1;2,1].1->2"}, {"source": "game-data-0950", "section": "gml_Object_obj_being_Alarm_0", "key": "corpse43.item278/item279.chance0.15.durability"}]}}
   ,
     {"entity": "being-45", "kind": "creature", "confidence": "inferred", "evidence": [{"source": "game-data-0965", "section": "gml_Object_databank_Alarm_3", "key": "beingDB[45].static-values"}], "note": "Its base definition predates 1.0; the release makes its cave ordinarily reachable in new areas.", "summary": "A spider with 12 HP cells and a 40% base dodge chance. Its spider cave is reachable in newly generated areas.", "ability": {"title": "Attacks, webs and drops", "paragraphs": ["Its 10 AP and 4-AP attack cost allow up to two attacks in a turn if it spends no AP elsewhere.", "Its base attacks are Blunt. An attack switches to Poison when its turn counter has reached two, then resets that counter. The counter advances during being-turn processing, not per strike; do not treat this as a guaranteed alternating-attack schedule.", "It starts with 12 HP cells and 0 inherent armor layers. Spiders avoid the ordinary ground-penalty grid and keep webs intact when stepping through them.", "The spider cave entrance is available in 1.0. Only newly generated areas can receive it; the creature's base stats are unchanged."], "related_entities": ["Spider Meat", "Spider Silk"], "related_pages": ["Areas"], "confidence": "inferred", "evidence": [{"source": "game-data-0965", "section": "gml_GlobalScript_scr_basic_useful", "key": "being_initiate.index[45];player_endturn.turnCounter"}, {"source": "game-data-0965", "section": "gml_Object_obj_being_Step_0", "key": "attackClass.index45.turnCounter"}, {"source": "game-data-0965", "section": "gml_GlobalScript_scr_mapcreations", "key": "dungeonlike_areas.area13"}, {"source": "game-data-1000", "section": "gml_Object_manager_area_Alarm_2", "key": "eligibleCave.chance0.333.specialEntrance"}]}},
@@ -6542,7 +6540,7 @@
   "unit_prices": {
     "schema_version": 1,
     "unit": "silver coin equivalents",
-    "context": "Standard unit purchase cost: the trade menu sums final item-definition price times quantity. The original definitions either have no components or are the explicitly excluded Lamp Oil recipe. Nine additional definitions retain their initializer prices after the actual numeric-ID-ordered recipe-value pass, including its comparison and rounding semantics. These are not resale values of damaged or partly burned items; separately authored vendor-specific prices remain distinct.",
+    "context": "Standard unit purchase cost: every merchant uses the final item-definition price times quantity. These are also full-condition resale values; wear or remaining fuel can lower resale value. Recipe-value adjustments are included where applicable.",
     "prices": [
       {
         "entity": "item-8",
@@ -8063,26 +8061,26 @@
       },
       {
         "id": "trade-standard-value",
-        "text": "Shops share the same rates, with no merchant, player or difficulty markup. Purchases use full item value; resale depends on condition. Bought items have full durability and fuel. Quest items cannot be sold. Rift Weave cannot be sold until after Clay's initial sample investigation.",
+        "text": "Merchants charge the same fixed price for each item. They pay the same value for it in full condition; wear and remaining fuel can lower its selling price. Bought items have full durability and fuel. All merchants buy the same saleable items. Quest items cannot be sold. Rift Weave becomes saleable after Clay's initial sample investigation.",
         "qualification": "An unchanged, full-condition item therefore has the same underlying buy and sell value. The affordability check and copper change involve rounding, so do not promise exact conservation of arbitrary sub-copper fractions.",
         "evidence": [
           {
-            "source": "game-data",
+            "source": "game-data-1025",
             "section": "gml_Object_UI_Draw_64",
             "key": "trade.totalSell/item_get_price/totalCost/get_dat_item.price"
           },
           {
-            "source": "game-data",
+            "source": "game-data-1025",
             "section": "gml_Object_UI_Draw_64",
             "key": "trade.purchased-items/new_item"
           },
           {
-            "source": "game-data",
+            "source": "game-data-1025",
             "section": "gml_GlobalScript_scr_items",
             "key": "item.constructor.durability/burnTimeLeft"
           },
           {
-            "source": "game-data",
+            "source": "game-data-1025",
             "section": "gml_Object_UI_Draw_64",
             "key": "trade.sale-selection.type26/item107.MAINQUESTSTAGE>6"
           }
@@ -8093,11 +8091,11 @@
         "text": "Listed wares do not run out, and merchants have unlimited buying funds.",
         "qualification": "These rules apply to available shops, not story gifts or exchanges. Dialogue and sale restrictions still apply. Display quantities are samples, not finite stock. Summoned characters cannot be interacted with. Clay, Bhato, Tain, Viend, Gurb-Gurb, Ihar, Wilda and Grand Mother have wares.",
         "evidence": [
-          {"source": "game-data", "section": "gml_GlobalScript_scr_text_related", "key": "dialogue_action101.myTradeMenu"},
-          {"source": "game-data", "section": "gml_GlobalScript_scr_menu_related", "key": "menu_add.type8.merchants8/12/20/19/26/33"},
-          {"source": "game-data", "section": "gml_Object_UI_Draw_64", "key": "trade.cart-quantity/confirmation.fresh-items/change/no-stock-or-purse-decrement"},
-          {"source": "game-data", "section": "gml_Object_UI_Draw_64", "key": "dialogue.being34.trade-option101"},
-          {"source": "game-data", "section": "gml_GlobalScript_scr_smartones", "key": "player_interact.turnLimit>=0/SummonBlock"},
+          {"source": "game-data-1025", "section": "gml_GlobalScript_scr_text_related", "key": "dialogue_action101.myTradeMenu"},
+          {"source": "game-data-1025", "section": "gml_GlobalScript_scr_menu_related", "key": "menu_add.type8.merchants8/12/20/19/26/33"},
+          {"source": "game-data-1025", "section": "gml_Object_UI_Draw_64", "key": "trade.cart-quantity/confirmation.fresh-items/change/no-stock-or-purse-decrement"},
+          {"source": "game-data-1025", "section": "gml_Object_UI_Draw_64", "key": "dialogue.being34.trade-option101"},
+          {"source": "game-data-1025", "section": "gml_GlobalScript_scr_smartones", "key": "player_interact.turnLimit>=0/SummonBlock"},
           {"source": "game-data-0899", "section": "gml_GlobalScript_scr_menu_related", "key": "menu_add.type8.merchants8/12/20/19/26/33/34/36"}
         ]
       },
@@ -8107,7 +8105,7 @@
         "qualification": "Items without durability use full value, and coins and gems always do: their hidden condition never lowers their value, and they do not wear in stashes. There is no second wear discount.",
         "evidence": [
           {
-            "source": "game-data",
+            "source": "game-data-1025",
             "section": "gml_GlobalScript_scr_items",
             "key": "item_get_price.durability/durabilityMax/max[0.1]"
           },
@@ -8124,7 +8122,7 @@
         "qualification": "Both a burn duration and remaining fuel are required; proximity to fire is not enough.",
         "evidence": [
           {
-            "source": "game-data",
+            "source": "game-data-1025",
             "section": "gml_GlobalScript_scr_items",
             "key": "item_get_price.burnTime/burnTimeLeft/max[0.25]"
           }
@@ -8136,12 +8134,12 @@
         "qualification": "There is no merchant commission. Fractions of a copper can be lost or gained through rounding.",
         "evidence": [
           {
-            "source": "game-data",
+            "source": "game-data-1025",
             "section": "gml_Object_UI_Draw_64",
             "key": "trade.Cpic/coinToGain/gold/silver/copper"
           },
           {
-            "source": "game-data",
+            "source": "game-data-1025",
             "section": "gml_GlobalScript_scr_items",
             "key": "item_draw_cost"
           }
@@ -8316,7 +8314,7 @@
       ,
         "The fire menu can draw fuel from ordinary ground-loot or container inventories within 24 world pixels. This does not collect fuel from arbitrary distant tiles. Arrow buttons or the mouse wheel scroll the available fuel instead of widening the menu indefinitely. Merely adding fuel without both spark tools selected no longer takes the cutting-accident branch.",
         "Hold Highlight, Left Shift by default, when burning fuel to use several items from the selected stack. The cap depends on one item's inventory footprint: 1-2 cells allows up to 6 items, 3 cells up to 4, 4 cells up to 3, and 5 or more cells up to 2. A smaller stack limits the amount; without Highlight only one item is used.",
-        "A valid ignition attempt costs 1 AP plus 0.4 AP for each extra item: amounts 1 through 6 cost 1, 1.4, 1.8, 2.2, 2.6 and 3 AP. This is charged before the success roll, not only on success. On normal successful burning, fuel duration and consumption scale with the chosen amount, including eligible nearby-container stacks. Lighting a torch held by the player exits before normal stack consumption; it does not consume that torch batch."
+        "A valid ignition attempt costs 1 AP plus 0.4 AP for each extra item: amounts 1 through 6 cost 1, 1.4, 1.8, 2.2, 2.6 and 3 AP. This is charged before the success roll, not only on success. On normal successful burning, fuel duration and consumption scale with the chosen amount, including eligible nearby-container stacks. Lighting a held torch does not consume the selected batch."
       ],
       "related_entities": [
         "Simple Burn Remedy",
@@ -9116,7 +9114,7 @@
                                                                                                                                                                                                                                                                                                            ],
       "paragraphs": [
         "Every part of a tree or shrub, from trunk to twig, has its own life value between 0 and 1. The Harvest menu shows it as a freshness label: Very Fresh from about 0.88 life, Fresh from about 0.63, Half Dead from about 0.38, Mostly Dead from about 0.13 and Dead below that. A plant starts at full life, and each new branch starts with the life of the part it grows from.",
-        "No. Life never goes back up, but most trees lose almost none. Plants grow only while you are away: when you return to an outdoor area, each plant catches up about one growth step per three hours you were gone, counting at most 240 hours. On each step a part of a Willow, Cypress, Trollgnarl or Elderwort Shrub has a small chance to lose some life. The chance is negligible on low, wet ground and rises the higher the ground sits within the range where the species grows. A trunk at the top of that range loses about a third of its life over a ten-day absence on average, while a lowland tree stays fresh. Low inner branches of tall trees are far more at risk and can die off on high ground. Trees in Withered Mire and Rift-Thorn Mire decay slightly faster, Elderwort Shrubs eight times slower, and Brambles and Rift Vine never lose life this way. Branch-death chance is now quartered within the 16-pixel view margin.",
+        "Most trees lose life very slowly. Life never goes back up. Plants grow only while you are away: when you return to an outdoor area, each plant catches up about one growth step per three hours you were gone, counting at most 240 hours. On each step a part of a Willow, Cypress, Trollgnarl or Elderwort Shrub has a small chance to lose some life. The chance is negligible on low, wet ground and rises the higher the ground sits within the range where the species grows. A trunk at the top of that range loses about a third of its life over a ten-day absence on average, while a lowland tree stays fresh. Low inner branches of tall trees are far more at risk and can die off on high ground. Trees in Withered Mire and Rift-Thorn Mire decay slightly faster, Elderwort Shrubs eight times slower, and Brambles and Rift Vine never lose life this way. Branch-death chance is now quartered within the 16-pixel view margin.",
         "A branch cannot stay much healthier than the part it grows from. On each growth step where a part's parent has lower life, the part's life moves halfway to its parent's. Once a parent falls below 0.33 life, the parts on it stop growing, so a dying trunk drags its whole crown down with it.",
         "Rifts dry out nearby plants of every kind, including Brambles and Rift Vine. When a rift opens, and every in-game hour while it stays open in your area, each plant part within 60 pixels of a small rift or 192 pixels of a large one has a two-in-three chance to lose 0.01 to 0.1 life. That averages about 0.04 life per hour, so a fresh part beside an open rift falls below 0.33 in roughly 18 hours. Plants still catching up on growth are skipped.",
         "A part at 0.33 life or less is dead wood: it shows no leaves and grows no new branches. This point falls inside the Mostly Dead label. Lower life also makes new branches less likely and fades a part toward pale grey. A part at 0.001 life or less becomes fully dead at 0.",
@@ -9556,7 +9554,7 @@
           [{"entity": "Bramble Seeds"}, "The upper half of low ground and both plateaus", "Stone, sand, slopes", {"entity": "Brambles"}],
           [{"entity": "Trollgnarl Seed Pods"}, "The upper half of the first plateau and the high plateau", "Stone, sand, slopes", {"entity": "Trollgnarl"}]
         ],
-        "caption": "Every seed is also refused under solid objects, on goo or spikes, on planted or cluttered tiles, in deep shade and near the fort."
+        "caption": "Every seed is also refused under solid objects, on goo or spikes, on planted or cluttered tiles, in deep shade and near the fort until the story restriction is lifted."
       }
     ]
     },
@@ -9625,7 +9623,7 @@
         "rows": [
           [{"tile": "Soil"}, "0.8", "Yes", "Every land seed, by height", "Area land table"],
           [{"tile": "Grassy ground"}, "0.8 when clear; vegetation adds penalties", "Yes", "As soil; crops shrink on Rift Grass", "Area land table"],
-          [{"tile": "Sand"}, "1.4 when bare and dry", "Yes", "Elderberry Seeds", "Sand table"],
+          [{"tile": "Sand"}, "1.2 when bare and dry", "Yes", "Elderberry Seeds", "Sand table"],
           [{"tile": "Mud"}, "1.4 when bare and dry", "Yes", "Every land seed, by height; not Cranberry Seeds", "Area land table"],
           [{"tile": "Stone ground"}, "0.8", "Yes", "None on dry stone", "Area land table"],
           [{"tile": "Goo"}, "Depends on the selected land or water penalty", "No", "None", "Rift-Thorn Mire table"],
@@ -9849,7 +9847,7 @@
     "paragraphs": [
       "Dark, wet mud lies in winding streaks across low ground. It is dry ground, not water.",
       "Every land area has 16 to 24 winding mud streaks, laid between the waterline and the first plateau. A Broken Fen has only about a third as many. Calmia Root plants grow only on mud, so mud is where to look for them.",
-      "Bare dry mud costs 1.4 AP for an unencumbered straight step, the same as sand. Vegetation can add a further penalty. You can build and place objects here if nothing else occupies the tile.",
+      "Bare dry mud costs 1.4 AP for an unencumbered straight step. Vegetation can add a further penalty. You can build and place objects here if nothing else occupies the tile.",
       "Mud takes every land seed at the right height, just like soil. Grass on mud never grows thick, so muddy shallows are no good for Cranberry Seeds.",
       "Creatures on mud come from the area's land table; see each area page. Every walking creature can cross it. Only the water creatures stay off it: the Mudfin, the Razorfin and the Mire Serpent. Flying creatures go anywhere."
     ],
@@ -10302,7 +10300,7 @@
       "Each time you end a turn of eight minutes, the area may add one creature, or a small group, at a random spot out of your sight and outside private ground. Nothing more appears once 24 creatures are about. In real-time combat, 95% of turns add nothing. The ground at the chosen spot picks the table: every tile in the Rift-Thorn Mire uses its rift table; elsewhere water tiles use the water table, dry sand the sand table, and other ground the area's land table. Each area page lists its land table.",
       "The water and sand tables are the same in every area except the Rift-Thorn Mire, and they do not change with the time of day or the story.",
       "Outside Fort Solid Shorehold, some creatures can appear as a tougher form. In the Savage Mirk they always do. A Giant Mirkfang, including one upgraded from a Mirkfang, is a Mirkfang Matriarch 4% of the time.",
-      "The land tables change as the main story moves on. From the journal entry \"Bring the rune back\", Sceetlers join them. From \"Escort Viend\", Scaalmyr Grunts and Mutated Unwanted join too, and a Grunt brings a Sceetler 52.5% of the time. After \"Scaal defeated\", the ordinary ambient caller rejects a selected Scaalmyr-team creature unconditionally. This does not purge existing creatures or change initial generation or the separate saved-area catch-up callers. The conditional land selection percentages now also include Deathlob's small relative weight; they are not the probability of an encounter each turn.",
+      "The land tables change as the main story moves on. From the journal entry \"Bring the rune back\", Sceetlers join them. From \"Escort Viend\", Scaalmyr Grunts and Mutated Unwanted join too, and a Grunt brings a Sceetler 52.5% of the time. After \"Scaal defeated\", ordinary ambient spawning no longer adds Scaalmyr-team creatures. Existing creatures remain; initial generation and saved-area revisit replenishment follow their own rules. The conditional land selection percentages now also include Deathlob's small relative weight; they are not the probability of an encounter each turn.",
       "Whenever you end a move, on foot or by raft, in medium or deep water anywhere but Fort Solid Shorehold, there is a 2% chance a Mire Serpent surges out beside you. It never appears any other way. At night, each turn has a 50% chance of releasing one to four Firefly lights while fewer than five are about.",
       "Each new tree's kind is drawn from the area's mix before a spot is chosen. A kind that cannot grow at the chosen spot simply fails, so kinds with a narrow height range, such as Trollgnarl and Cypress, end up rarer than the table suggests.",
       "Each area is stocked with wild plants, bird nests and skeletons when it is first made. A skeleton is sometimes a treasure chest instead. A chest is a common chest 88.2% of the time, a richer chest 9.8% and a treasure chest 2%. They have value budgets of roughly 3 to 20, 5 to 40 and 10 to 50, filled with a few valuable items rather than many cheap ones.",
@@ -10312,7 +10310,7 @@
       "A normal Giant Slug selection can become a Giant Snail: 55% in Savage Mirk and 22.5% in other areas outside Fort Solid Shorehold. The selection tables are unchanged; these chances apply afterwards. During repopulation, an ordinary Toadkin spawn can also bring a Shaman on an independent 20% companion roll."
     ,
       "Newly generated areas can receive spider-cave entrances through the 0.333 replacement roll for eligible, collision-valid ordinary cave candidates. This is not a one-third chance for every area or cave. Already saved terrain is loaded without that generation step. The existing Mirk Lurker and Deathlob definitions are unchanged.",
-      "Area 13 now uses dungeon-like exposure and UI rules. The ordinary population updater still exits for this nonoutside area before its later dungeon fallback; that fallback does not establish additional inhabitants. Initial cave generation retains its existing relative Mirk Lurker:Deathlob weights of 15:1. A separate revisit catch-up caller could add ordinary cave creatures in 1.0.1.0. From 1.0.1.5 that caller selects spiders at 15:1 once per eligible catch-up evaluation, without the ordinary elapsed-day or population repeat gate. Placement can fail, existing saved non-spiders remain, and ordinary cave-nature regrowth is excluded here; other caves are unchanged."
+      "The spider cave uses underground exposure and display rules. Initial generation selects Mirk Lurkers and Deathlobs with relative weights of 15:1. Since 1.0.1.5, eligible revisits attempt to add one spider at the same ratio, without the ordinary elapsed-day or population repeat requirement. Placement can fail, and existing saved non-spiders remain. Ordinary cave plants do not regrow here; other caves are unchanged."
     ],
     "related_entities": ["Mudfin", "Boulder Crab", "Mire Serpent", "Viper", "Red Fang", "Scaalmyr Grunt", "Sceetler", "Firefly", "Feather", "Egg", "Willow", "Brambles", "Cypress", "Trollgnarl", "Elderwort Shrub", "Rift Vine"],
     "related_pages": ["Fort Solid Shorehold", "Common Bog", "Withered Mire", "Drowned Fen", "Broken Fen", "Savage Mirk", "Sunken Ancient Ruins", "Rift-Thorn Mire", "Vast Waters", "Terrain", "Planting"],
@@ -11363,7 +11361,7 @@
       "Rift creatures rule here on every kind of ground, even in the water, from the start of the game. No animals, Mudfin or Boulder Crabs spawn here, but a Mire Serpent can still surge out of medium or deep water.",
       "Far fewer trees, and about a quarter are Rift Vine. Trees die off faster here than anywhere else.",
       "While the rift is active, no lilypads, watercress, bird nests, Calmia Root plants, wild turnips or cranberries are placed, and Calmia Root does not come back on later visits. Crops on Rift Grass wither and goo cannot be planted, so this is a poor place for a garden.",
-      "After \"Scaal defeated\", the ordinary ambient caller unconditionally rejects a selected Scaalmyr-team creature. The former 95% rejection and approximate 46% per-turn result no longer describe this caller. This is not a purge or a change to initial generation or saved-area revisits. Rift Grass and Rift Vine stop growing, and crops still cannot fully ripen."
+      "After \"Scaal defeated\", ordinary ambient spawning no longer adds Scaalmyr-team creatures. Existing creatures remain; initial generation and saved-area revisit replenishment follow their own rules. Rift Grass and Rift Vine stop growing, and crops still cannot fully ripen."
     ,
       "A normal Giant Slug selection can become a Giant Snail: 55% in Savage Mirk and 22.5% in other areas outside Fort Solid Shorehold. The selection tables are unchanged; these chances apply afterwards. During repopulation, an ordinary Toadkin spawn can also bring a Shaman on an independent 20% companion roll."
     ],
@@ -11539,15 +11537,15 @@
       "paragraphs": [
         "MirkLurk is played mainly with the mouse. Point at a tile and left-click to walk there; while you hover, each step shows its action point cost. Left click moves, selects and attacks. Right click cancels and rotates things such as your attack pattern. The mouse wheel zooms the camera. With Balanced Zoom, an option that is on by default, the standard view has the same scale across screen resolutions, with a correction for displays wider than 16:9. The minimum zoom is still half the maximum. With it off, the view is a fixed share of your screen, so a 4K screen shows twice as wide an area as a 1080p one. Scout slides the view toward the cursor so you can look ahead; the further the cursor is from you, the further it looks. When you name a new character, the button beside the name field opens an on-screen keyboard. There are no WASD movement keys.",
         "Every other action has a keyboard shortcut. The table lists the defaults, using the names shown in Options > Controls. Tooltips generally show the active binding; the new Drop action has a rebinding limitation described below.",
-        "Existing bindings can be changed in Options > Controls; do not rely on the new Drop rows saving a rebind in 1.0.2.5: click an entry, then press any key or mouse button. If another action already used that key, it becomes unbound and is highlighted as a conflict. Reset restores the defaults. Even if Close is left unbound, Esc still runs Close/Cancel, subject to menu locks and the normal close checks.",
-        "A controller is also supported, with its own Controller page in the options. You can swap the sticks and set their sensitivity (default 1) and dead zone (default 0.1). Stats, Crafting, Draw Weapon, Rest, Hitpoints, Auto-walk, Jump, Loot All, Journal, Swap, Scout, Codex, Show UI and Screenshot have no controller button by default. Strict Move now reads its own controller setting rather than the Jump setting; its default is unchanged.",
+        "To change an existing binding, click its entry in Options > Controls, then press a key or mouse button. Drop rebinding is unreliable in 1.0.2.5; use the default bindings. If another action already used that key, it becomes unbound and is highlighted as a conflict. Reset restores the defaults. Even if Close is left unbound, Esc still runs Close/Cancel, subject to menu locks and the normal close checks.",
+        "A controller is also supported, with its own Controller page in the options. You can swap the sticks and set their sensitivity (default 1) and dead zone (default 0.1). Stats, Crafting, Draw Weapon, Rest, Hitpoints, Auto-walk, Jump, Loot All, Journal, Swap, Scout, Codex, Show UI and Screenshot have no controller button by default. Strict Move uses its configured controller binding independently of Jump; its default is unchanged.",
         "Early in the tutorial, Draw Weapon, Jump, Rest, Examine and End Turn stay locked until the story moves on.",
         "Quick-looting, stacking and inventory sorting can turn an item to fit if its current orientation has no room. A failed placement restores the original orientation. Automatic ground-pile resizing and preparation for trading or crafting do not use this rotation.",
         "You can replace nonstackable equipment with another of the same kind, including an Improvised Shield, from inventory or the equipment slot. Normal equip AP checks still apply; this does not change stack limits. The equip-cost AP icon scales with its tooltip text at larger UI sizes.",
         "Right-clicking a stack to pick up half now rounds down: a stack of three gives you one and leaves two. A single item is still picked up whole.",
-        "Mouse-button labels now come from the selected language's Keys file. The second side-button label currently repeats the first side-button label, so do not rely on that text alone to distinguish them."
+        "Mouse-button labels use the selected language. The second side-button label currently repeats the first side-button label, so do not rely on that text alone to distinguish them."
       ,
-        "Options adds a 2560 x 1440 preset and a Borderless toggle. Borderless leaves fullscreen before changing the window border; it is a windowed workaround, not a guarantee of native multi-monitor fullscreen. Balanced Zoom now uses the window's actual width and height in windowed mode.",
+        "Options adds a 2560 x 1440 preset and a Borderless toggle. Borderless uses a borderless window rather than fullscreen. Balanced Zoom now uses the window's actual width and height in windowed mode.",
         "Menus can be grabbed nearer their right edge when partly offscreen. Automatic inventory linking now requires both menus to belong to the same parent; it does not join unrelated ground piles and carried inventories."
       ],
       "section_titles": [
@@ -11559,10 +11557,9 @@
         "Inventory rotation",
         "Replacing equipment and UI scale",
         "Splitting stacks",
-        "Localized mouse labels"
-      ,
-        null,
-        null
+        "Localized mouse labels",
+        "Window options",
+        "Moving and linking menus"
       ],
       "related_entities": [],
       "related_pages": [
@@ -11995,8 +11992,8 @@
         "Choose a death mode separately from difficulty at character creation: Crawl to Safety, Load Latest or Permadeath. Load Latest is the default. Older saves without a saved death-mode setting also use Load Latest.",
         "Load Latest takes you back to your most recent save. Crawl to Safety retains that reload option and adds a way to recover in the same area, wounded and with damaged equipment.",
         "Permadeath deletes the character's save directory when the death menu appears. There is no reload option while dead. Choose it only if you intend to lose the character permanently.",
-        "Crawling searches for a free, non-water tile, initially at least 112 world pixels (7 tiles) from where you fell. From attempt 64 the distance requirement is relaxed. The search ends after at most 128 attempts; if it reaches the limit, you remain at your original position rather than being guaranteed a relocation. It applies 40 to 120 durability-loss calls randomly across eligible equipped gear, excluding orbs. This is not a percentage loss and not that many points from every item.",
-        "If you have no HP left after crawling and equipment damage, it first treats 1 to 3 distinct burnt cells, limited by how many exist, then separately rolls to heal 1 to 3 ordinary wounds. Burn treatment turns a burnt cell into an ordinary wound; it is not itself an HP grant. These recovery rolls do not run if you still have HP. Before the ensuing end-turn update it sets recovery targets of 15-25% wellbeing, 5-25% stamina and 10-25% focus, clears enemy targets and refreshes combat. The final displayed meters can differ after the turn resolves. Crawl also sets current wellbeing to 1% before the turn update; that is not 1% HP.",
+        "Crawling searches for a free, non-water tile, initially at least 112 world pixels (7 tiles) from where you fell. From attempt 64 the distance requirement is relaxed. The search ends after at most 128 attempts; if it reaches the limit, you remain at your original position rather than being guaranteed a relocation. It makes 40 to 120 durability-loss rolls, distributed among eligible equipped gear, excluding orbs. This is not a percentage loss or a loss of 40 to 120 points from every item.",
+        "If you have no HP left after crawling and equipment damage, it first treats 1 to 3 distinct burnt cells, limited by how many exist, then separately rolls to heal 1 to 3 ordinary wounds. Burn treatment turns a burnt cell into an ordinary wound; it is not itself an HP grant. These recovery rolls do not run if you still have HP. Before the ensuing end-turn update it sets recovery targets of 15-25% wellbeing, 5-25% stamina and 10-25% focus, clears enemy targets and refreshes combat. The final displayed meters can differ after the turn resolves. Before the turn update, Crawl also sets current wellbeing, not HP, to 1%.",
         "Autosaves occur on area entry and after successful sleep, except when wellbeing is almost gone. Saving on exit remains available while alive. The death-mode icon is shown alongside the character's name; deleting another save no longer shifts these icons onto the wrong entries."
       ],
       "related_entities": [],

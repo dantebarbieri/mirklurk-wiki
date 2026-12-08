@@ -93,7 +93,7 @@ class FollowupTests(unittest.TestCase):
         # Strip only the known mobile wrappers and float clears for this comparison, never for sync.
         digests = {
             "Items": "5904bc70927f155cecd0ed022c917280ac40b2d386b022c280798a070129f90f",
-            "Wooden Recorder": "530049392f8fadd7d209949fdb1356a6c317d1227e1783b404460fa55d02e5e9",
+            "Wooden Recorder": "608b8417a4aa8bc534937f0d9bdc8e138c3f0260d0a53e747a494236ea4858b7",
         }
         for title, digest in digests.items():
             with self.subTest(title=title):

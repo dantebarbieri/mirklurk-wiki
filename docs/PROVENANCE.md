@@ -1341,11 +1341,11 @@ The amended records and source boundaries are:
   `Pad/StrictMove` load in this build. The 2% contextual-hint roll in `scr_items.item_draw_info` is
   not an item-drop or item-loss probability.
 - `merchant-26-item-110` cites `scr_menu_related.menu_add`: Gurb-Gurb adds
-  Lantern to its existing offers, without removing one. No finite quantity
-  or negotiated price is inferred. Existing merchant rendering automatically
+  Lantern to its existing offers, without removing one. Existing merchant rendering automatically
   supplies both the merchant's wares and Lantern's acquisition view. Its
   unchanged 3.5-silver base value joins the unit-price display and covered
-  offers, without asserting a negotiated transaction price.
+  offers. The later merchant editorial correction below reconciles its
+  standard price and unlimited stock with the complete transaction handler.
 - Death cites `gml_Object_obj_menu_Draw_64` and `scr_basic_useful`.
   The search is bounded to 128 attempts, relaxes the 112-pixel distance at
   attempt 64, and restores original coordinates on reaching 128, even if the
@@ -1374,6 +1374,40 @@ credits and originals are preserved; raw game material remains private.
 The provenance byte cap grows deliberately from 120 to 128 KiB for this
 source ledger, and the catalog-test cap from 96 to 100 KiB for two focused
 regressions, without relaxing content or publication safeguards.
+
+## Merchant and reader-prose correction
+
+The 8 December 2026 editorial pass corrects an unsupported qualification in
+Version 1.0.2.5. Prices are fixed, shared between merchants, and independent
+of negotiation. The full `gml_Object_UI_Draw_64` trade branch uses final item
+price times quantity for purchases and `scr_items.item_get_price` for sales.
+The latter applies the existing durability or fuel factor, not a merchant
+markup. Sale selection uses the same quest-item and Rift Weave story gates
+for every shop. Confirmation creates purchases and change without consuming
+a finite merchant inventory or purse. Merchant-specific item lists and
+story access requirements remain distinct.
+
+The five shared transaction/value rules now cite `game-data-1025`. All 89
+merchant entries lose obsolete uncertainty text in their summary/conditions;
+their offer identities, numeric fields, confidence and original listing
+evidence remain unchanged. The shared unit-price context no longer suggests
+vendor-specific rates. Lantern's existing 3.5-silver value is unchanged.
+Currency rendering keeps real durability, fuel, access and copper-rounding
+rules without duplicating audit instructions or speculative qualifications.
+The regression follows fixed-price/stock rules through merchant and item
+views, rather than treating valid rendering as evidence of correct prose.
+
+The accompanying editorial review enumerated all 695 managed outputs and
+reviewed authored text and shared prose generators. The selected cleanup
+removes generic stat disclaimers and internal implementation narration,
+groups inferred patch links under neutral Version history, and replaces
+19 stale historical-current introductions with a Versions reference.
+Existing guide data also resolves contradictory tree-aging, Sand movement,
+Shaman treasure-placement and fort-planting wording. Four algorithm records
+change explanatory steps only. Specific restrictions, original release
+comparisons, New in annotations, evidence, numbers and artwork remain intact.
+Focused regressions cover merchant consistency, meaningful caveat retention,
+history grouping and the corrected guide wording.
 
 ## Build output
 
