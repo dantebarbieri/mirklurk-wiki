@@ -1,0 +1,34 @@
+'''Version 1.0.2.5''' is the patch released on 8 December 2026, following [[Version 1.0.2.0]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590481 official Steam announcement] was posted at 08:59:23 UTC. This wiki shows 1.0.2.5 values.
+
+== New content ==
+=== Inventory drop shortcut ===
+Hover an item in your carried inventory and hold '''D''', or press '''D-pad Down''' on a controller, to drop the whole hovered stack. The interface briefly throttles further actions after each attempt; the keyboard shortcut can repeat while held. It does not drop the whole inventory or act on arbitrary ground containers or equipment slots.
+
+The destination search can select your own position or an ordinary ground pile; it is not guaranteed to find an empty adjacent tile. If nothing qualifies within two tile rings, the item stays in inventory.
+
+'''Not in the patch notes:''' the new settings rows do not establish reliable persisted rebinding: the keyboard reader uses a different key name from the action, and both new rows lack matching save cases. Use the working defaults for this release.
+
+== Changes ==
+=== Batch burning ===
+In the [[Fire]] menu, hold Highlight, '''Left Shift''' by default, to burn several items from the selected stack. One item's inventory footprint determines the cap: '''1-2 cells: 6 items; 3 cells: 4; 4 cells: 3; 5 or more cells: 2'''. A smaller stack reduces the amount; without Highlight it remains one.
+
+A valid attempt costs '''1 AP plus 0.4 AP for each extra item''', charged before the success roll. Normal successful fuel duration and consumption scale with the chosen amount, including eligible nearby-container stacks. Lighting a player-held torch still exits before normal stack consumption.
+
+=== Lantern seller ===
+[[Gurb-Gurb]] now offers a [[Lantern]]. Its stats, artwork and existing acquisition routes are unchanged. This does not fix a negotiated price or a finite stock quantity.
+
+=== Controls ===
+[[Controls]] lists the new drop defaults and their rebinding caveat. '''Not in the patch notes:''' Strict Move now reads its own controller setting instead of Jump; its default is unchanged.
+
+== Fixes ==
+=== Crawl to Safety ===
+The [[Death|Crawl to Safety]] destination search stops after at most '''128 attempts''', preventing an unbounded search in small areas. The initial seven-tile minimum distance is relaxed from attempt 64. Reaching the attempt limit keeps the original position, rather than guaranteeing relocation to a free tile.
+
+'''Not in the patch notes:''' Crawl sets current wellbeing to 1% before the turn update; this is not 1% HP. Existing recovery targets, separate low-HP burn and wound treatment, and equipment-damage rules remain.
+
+=== Position searches and help ===
+'''Not in the patch notes:''' ordinary nearest-free searches receive an explicit instance and search center, including the outdoor player correction and a story-character placement call. This is not a new world-generation algorithm.
+
+Drop and batch-burning hints are added in all seven supported languages. They are contextual help, not two extra visible Codex categories. Existing menu-lock/save compatibility, weather rules, recipes, loot pools, entity stats and retained artwork remain unchanged from 1.0.2.0.
+
+[[Versions]] | [[Game mechanics]] | [[Main Page]]

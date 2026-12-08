@@ -28,10 +28,10 @@ class TesterDocumentationTests(unittest.TestCase):
         before = copy.deepcopy(self.stable)
         pages = build_pages(ROOT, *self.inputs)
         self.assertEqual(self.stable, before)
-        self.assertEqual(self.stable["game"]["build"], "1.0.2.0")
+        self.assertEqual(self.stable["game"]["build"], "1.0.2.5")
         self.assertLessEqual({row["id"] for row in self.tester["data"]["entities"]},
                              {row["id"] for row in self.stable["entities"]})
-        self.assertIn("'''Current version:''' 1.0.2.0", pages["Main Page"])
+        self.assertIn("'''Current version:''' 1.0.2.5", pages["Main Page"])
         self.assertNotIn("== 0.9.9.7 tester ==", pages["Finish Raft"])
         for entity in self.tester["data"]["entities"]:
             text = pages[entity["name"]]

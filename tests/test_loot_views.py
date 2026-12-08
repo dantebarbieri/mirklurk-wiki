@@ -109,7 +109,7 @@ class LootViewTests(unittest.TestCase):
         for entry in self.data["entries"]:
             if entry["kind"] == "merchant":
                 sellers[entry["details"]["item"]].add(self.locations[entry["details"]["merchant"]])
-        self.assertEqual(len(sellers), 58)
+        self.assertEqual(len(sellers), 59)
         for identity, merchants in sellers.items():
             title = self.locations[identity]
             with self.subTest(item=title):

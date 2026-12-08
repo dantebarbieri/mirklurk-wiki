@@ -1,4 +1,4 @@
-'''Version 1.0.2.0''' is the patch released on 3 December 2026, following [[Version 1.0.1.8]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572089 official Steam announcement] was posted at 08:52:59 UTC. This wiki shows 1.0.2.0 values.
+'''Version 1.0.2.0''' is the patch released on 3 December 2026, following [[Version 1.0.1.8]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572089 official Steam announcement] was posted at 08:52:59 UTC. The wiki now shows values from [[Version 1.0.2.5]]; this page records the earlier patch.
 
 == New content ==
 === Menu locks and saved positions ===

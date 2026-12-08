@@ -3,7 +3,7 @@
   "game": {
     "name": "MirkLurk",
     "developer": null,
-    "build": "1.0.2.0",
+    "build": "1.0.2.5",
     "steam_app_id": 3972980
   },
   "sources": [
@@ -804,6 +804,54 @@
       "path": "Languages\\Russian\\UI.ini",
       "sha256": "f3467082b810af4c9a7533c445321c7a1b96a326a54ea9e0f10d5b1638a07a53",
       "build": "1.0.2.0"
+    },
+    {
+      "id": "game-data-1025",
+      "path": "data.win",
+      "sha256": "f8049a73e598ee0eea3000d0d5858049d07cc48a0904c8c2e451d66100789488",
+      "build": "1.0.2.5"
+    },
+    {
+      "id": "ui-zh-1025",
+      "path": "Languages\\Chinese\\UI.ini",
+      "sha256": "d2c0c3c7dfda3138446fcc750a84504a799149f0d3a8c75726109c060a7e90ae",
+      "build": "1.0.2.5"
+    },
+    {
+      "id": "ui-en-1025",
+      "path": "Languages\\English\\UI.ini",
+      "sha256": "ef77e105438fa0050434f92d70f46d925806bf5fe0324b3a1d3b3b6a31ab49ec",
+      "build": "1.0.2.5"
+    },
+    {
+      "id": "ui-es-1025",
+      "path": "Languages\\Español\\UI.ini",
+      "sha256": "13be312b977ecd3f84e3d6fc67b7ba4c0ecd35fbea459ec22b7384dd9a7fd49a",
+      "build": "1.0.2.5"
+    },
+    {
+      "id": "ui-de-1025",
+      "path": "Languages\\German\\UI.ini",
+      "sha256": "2a43c21bf782f2121c36b0cb5ede22003f8df93ea4abb6dac82a602336991fbc",
+      "build": "1.0.2.5"
+    },
+    {
+      "id": "ui-pl-1025",
+      "path": "Languages\\Polish\\UI.ini",
+      "sha256": "bd60b4a2749c1442201b572fb67ea96b4217fd8680243aa9f424cc3c80e22499",
+      "build": "1.0.2.5"
+    },
+    {
+      "id": "ui-pt-1025",
+      "path": "Languages\\Portuguese (Brazil)\\UI.ini",
+      "sha256": "fc486d65aff01d47144a6347d458b3f624f5fbeca055b795f797d907768d544a",
+      "build": "1.0.2.5"
+    },
+    {
+      "id": "ui-ru-1025",
+      "path": "Languages\\Russian\\UI.ini",
+      "sha256": "4c77169cb56c08023bfa9efd21f3e87f272ea66a072ae65c6cfb35f94ab09542",
+      "build": "1.0.2.5"
     }
   ],
   "entities": [
@@ -18526,6 +18574,11 @@
           "source": "game-data",
           "section": "gml_GlobalScript_scr_basic_useful",
           "key": "player_inventory_get_amount/player_inventory_lose_reqs"
+        },
+        {
+          "source": "game-data-1025",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "fire-menu.startAPcost=1+.4*(amount-1).before-success-roll"
         }
       ],
       "details": {
@@ -18536,7 +18589,7 @@
           "At station IDs 53, 131 and 172, Brewer multiplies crafting AP by one minus 0.08 per rank. The result rounds to 0.2 AP before being clamped to at least zero.",
           "At the same station IDs, each ingredient-consumption check can save one required unit with a threshold of 0.20 per completed three Brewer ranks. The component-saving check also works on the Survivor's Field Kit.",
           "A zero-quantity component is a presence requirement rather than a consumed ingredient. Component ID 10000 instead checks a carried tool's chopping capability.",
-          "Lighting a fire uses a separate one-AP attempt, fuel and ignition checks. Once lit, a Campfire offers fifteen cooking recipes; a Survivor's Field Kit instead offers fifteen alchemy recipes.",
+          "Lighting a fire is a separate attempt costing 1 AP for one item plus 0.4 AP per extra batch item, charged before the success roll. Fuel and ignition checks still apply. Once lit, a Campfire offers fifteen cooking recipes; a Survivor's Field Kit instead offers fifteen alchemy recipes.",
           "The fire-linked recipe menu is available only while the station has positive active fire time, and is closed when its fire expires.",
           "Ingredient checks and consumption use player inventory first, then containers within 24 world pixels (adjacent tiles, including diagonals), excluding corpses."
         ],
@@ -23158,6 +23211,94 @@
           "Locked menus alone no longer prevent Options from opening, but movement, targets, placement or other menus can still need clearing first. This does not guarantee Options on the first press.",
           "Character saves retain position and lock values for seven menus: Equipment, Stats & Skills, Crafting, Fire, Campfire, Journal and Codex/help. Seven saved menu settings do not mean seven lockable menu classes; only the eligible carried inventory, Equipment and Stats & Skills menus expose locks.",
           "The existing equipped-item save path also preserves carried inventory menu positions and their lock state. Each new menu setting is loaded only when present, so older saves without it keep their constructed defaults. These are character-save settings, not new global Options settings or a new saved list of open windows."
+        ],
+        "fact_ids": []
+      }
+    },
+    {
+      "id": "merchant-26-item-110",
+      "kind": "merchant",
+      "title": "Gurb-Gurb: Lantern",
+      "summary": "The trade-menu initialization lists this item for this character. A displayed offer is not evidence of a finite stock count or fixed transaction price.",
+      "conditions": "The character's trading dialogue must be available. Story gating, actual quantity and final price require further verification.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1025",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_add.trade.vendor[26].item[110]"
+        },
+        {
+          "source": "beings-en",
+          "section": "Titles",
+          "key": "26"
+        },
+        {
+          "source": "items-en",
+          "section": "ItemTitles",
+          "key": "110"
+        }
+      ],
+      "details": {
+        "merchant": "being-26",
+        "item": "item-110",
+        "quantity": null,
+        "price": null,
+        "currency": null,
+        "location": null
+      }
+    },
+    {
+      "id": "inventory-drop-shortcut-1025",
+      "kind": "algorithm",
+      "title": "Dropping an inventory stack",
+      "summary": "Drop the hovered carried item or its whole stack with D, or D-pad Down on a controller.",
+      "conditions": "Hover an item in a player-owned inventory bag while the interface accepts another action.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1025",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "inventory.playersBag/UI.canSwitch/keyDrop/item_drop/item_removed"
+        },
+        {
+          "source": "game-data-1025",
+          "section": "gml_GlobalScript_scr_mapcreations",
+          "key": "get_nearest_free_drop.rings[1,2]/free-or-player8/container.status-205"
+        },
+        {
+          "source": "game-data-1025",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "item_drop/item_removed.whole-struct/weight/carry"
+        },
+        {
+          "source": "game-data-1025",
+          "section": "gml_Object_cursor_Step_1",
+          "key": "keyDrop.keyboard-held/controller-pressed"
+        },
+        {
+          "source": "game-data-1025",
+          "section": "gml_GlobalScript_scr_startups",
+          "key": "controls_set_default/cursor_get_keys/keys_from_array.DropItem-vs-DropItems/keys_write_array"
+        },
+        {
+          "source": "game-data-1025",
+          "section": "gml_GlobalScript_scr_gui_general",
+          "key": "UI_switcheroo.alarm[0]=12"
+        },
+        {
+          "source": "ui-en-1025",
+          "section": "TTgen",
+          "key": "50/51"
+        }
+      ],
+      "details": {
+        "page": "Controls",
+        "steps": [
+          "Hover the item in your carried inventory and hold D, or press D-pad Down on a controller. The action drops the entire hovered stack, not one unit or the whole inventory. It is not a shortcut for arbitrary ground containers or equipment slots.",
+          "Keyboard input is held, so it can repeat while you keep hovering an item. Controller input is a press. Each attempt briefly throttles further interface actions; this is not a fixed real-time interval. The drop branch adds no explicit AP charge.",
+          "The game searches up to two tile rings around you and chooses the nearest eligible position in the first successful ring. Your own position and ordinary ground piles can qualify, so this is not a promise of an empty adjacent tile. Other container types are excluded. If no position qualifies, the item stays in inventory.",
+          "Use the default Drop bindings for this release rather than relying on Options to save a rebind. The keyboard settings reader uses a different key name from the action, and neither new settings row has a matching save case."
         ],
         "fact_ids": []
       }

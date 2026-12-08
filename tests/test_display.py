@@ -245,7 +245,7 @@ class DisplayTests(unittest.TestCase):
 
     def test_actual_sources_compose_rows_and_keep_exact_owner_filters(self):
         readers = {title: text for title, text in self.pages.items() if title not in DISPLAY_TITLES}
-        self.assertEqual(sum(text.count("{{Ware row\n") for text in readers.values()), 88)
+        self.assertEqual(sum(text.count("{{Ware row\n") for text in readers.values()), 89)
         recipes = [row for row in self.data["entries"] if row["kind"] == "recipe"]
         self.assertEqual((len(recipes), len(recipe_groups(recipes))), (101, 82))
         self.assertEqual(sum(text.count("{{Recipe row\n") for text in readers.values()), 83)
@@ -253,7 +253,7 @@ class DisplayTests(unittest.TestCase):
                              if f"\n'''{title}''' groups " not in text), 2407)
         self.assertIn("|ap=<nowiki>1.2</nowiki>", self.pages["Grilled Turnip"])
         self.assertIn("in-place completion", self.pages["Finish Raft"])
-        self.assertEqual(sum(text.count("Merchants sell it at its [[#price|Value]].") for text in readers.values()), 58)
+        self.assertEqual(sum(text.count("Merchants sell it at its [[#price|Value]].") for text in readers.values()), 59)
         self.assertEqual(dependencies(self.pages["Template:Ware row"]), {"Template:Item"})
         self.assertEqual(dependencies(self.pages["Template:Item"]), {"Module:Display"})
         self.assertIn("Template:Recipe row", dependencies(self.pages["Simple Burn Remedy"]))
