@@ -7934,16 +7934,16 @@
   "currency": {
     "schema_version": 1,
     "documented_build": {
-      "version": "1.0.2.5",
-      "confirmation": "The official Steam patch announcement of 8 December 2026 and the installed public menu, version check and save writer identify 1.0.2.5.",
+      "version": "1.0.2.6",
+      "confirmation": "The official Steam patch announcement of 9 December 2026 and the installed public menu, version check and save writer identify 1.0.2.6.",
       "evidence": [
         {
-          "source": "game-data-1025",
+          "source": "game-data-1026",
           "section": "gml_Object_obj_menu_Create_0",
           "key": "versionString"
         },
         {
-          "source": "game-data-1025",
+          "source": "game-data-1026",
           "section": "gml_Object_obj_menu_Step_0",
           "key": "manager_area.versionCheck"
         }
@@ -8314,7 +8314,7 @@
       ,
         "The fire menu can draw fuel from ordinary ground-loot or container inventories within 24 world pixels. This does not collect fuel from arbitrary distant tiles. Arrow buttons or the mouse wheel scroll the available fuel instead of widening the menu indefinitely. Merely adding fuel without both spark tools selected no longer takes the cutting-accident branch.",
         "Hold Highlight, Left Shift by default, when burning fuel to use several items from the selected stack. The cap depends on one item's inventory footprint: 1-2 cells allows up to 6 items, 3 cells up to 4, 4 cells up to 3, and 5 or more cells up to 2. A smaller stack limits the amount; without Highlight only one item is used.",
-        "A valid ignition attempt costs 1 AP plus 0.4 AP for each extra item: amounts 1 through 6 cost 1, 1.4, 1.8, 2.2, 2.6 and 3 AP. This is charged before the success roll, not only on success. On normal successful burning, fuel duration and consumption scale with the chosen amount, including eligible nearby-container stacks. Lighting a held torch does not consume the selected batch."
+        "A valid ignition attempt costs 1 AP plus 0.4 AP for each extra item: amounts 1 through 6 cost 1, 1.4, 1.8, 2.2, 2.6 and 3 AP. This is charged before the success roll, not only on success. On normal successful burning, fuel duration and consumption scale with the chosen amount, including eligible nearby-container stacks. Lighting a held torch does not consume the selected batch. Burning carried fuel removes the weight of the whole consumed amount."
       ],
       "related_entities": [
         "Simple Burn Remedy",
@@ -8387,9 +8387,9 @@
         {"source": "game-data-0965", "section": "gml_Object_UI_Draw_64", "key": "type5.searchyGroundy/uiTempScroller/accRisk.subSlots0+1"},
         {"source": "game-data-0965", "section": "gml_GlobalScript_scr_basic_useful", "key": "player_ui_search.arg3.distance24/status-209/type0"},
         {
-          "source": "game-data-1025",
+          "source": "game-data-1026",
           "section": "gml_Object_UI_Draw_64",
-          "key": "fire.C.keyShift/footprint6,4,3,2/AP1+.4*(n-1)/charge-before-chance/torch-early-exit/amount"
+          "key": "fire.C.keyShift/footprint6,4,3,2/AP1+.4*(n-1)/charge-before-chance/torch-early-exit/amount/item_player_weightloss(burnItem,burnAmount)"
         },
         {
           "source": "ui-en-1025",
@@ -9351,7 +9351,8 @@
         "Mirrored canopies"
       ,
         "Release 1.0",
-        "Bag weight"
+        "Bag weight",
+        "Temporary stashes"
       ],
       "paragraphs": [
         "While placing an object, press the Weapon Swap key (Z by default) to flip it horizontally before you confirm.",
@@ -9364,7 +9365,8 @@
         "Mirrored Canopy (2x2 tiles) and Canopy (3x3 tiles) placement now aligns the anchor and shadow with the flipped object. Their deep-shade footprint follows the mirrored direction; other proximity and obstruction checks still apply."
       ,
         "The container-collision check is applied only when the tile being checked is within 8 pixels of the proposed placement point. This is not a general container scan over the whole footprint.",
-        "Equipping or dropping a bag now recalculates its contents' weight, counting each item's inventory anchor once and including nested contents. Clay's Magus Hood retains its special zero-content-weight pocket; this fix does not remove that exception."
+        "Equipping or dropping a bag now recalculates its contents' weight, counting each item's inventory anchor once and including nested contents. Clay's Magus Hood retains its special zero-content-weight pocket; this fix does not remove that exception.",
+        "Taking the last item from a temporary stash and placing it in another inventory closes the empty stash without closing an unrelated open inventory."
       ],
       "related_entities": [
         "Storage Chest",
@@ -9447,6 +9449,11 @@
           "source": "game-data-1018",
           "section": "gml_GlobalScript_scr_items",
           "key": "item_equip/item_drop/container_recalc_weight/index264"
+        },
+        {
+          "source": "game-data-1026",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_close.destroy/PID.closeMenuOnDestroy/activeMenus.ds_list_delete"
         }
       ]
     },
@@ -12489,11 +12496,14 @@
     },
     {
       "entity": "item-264",
-      "paragraphs": ["Its 3 x 3 pocket is magic: items stored inside add no weight to the hood or to your carried load."],
+      "paragraphs": ["Its 3 x 3 pocket is magic: items stored inside add no weight to the hood or to your carried load. Stacking, splitting, transferring or consuming items keeps the pocket's contents weightless."],
       "confidence": "observed",
       "evidence": [
         {"source": "game-data-0899", "section": "gml_GlobalScript_scr_items", "key": "item_added/item_removed.parentIndex264.weight-skip"},
-        {"source": "items-en-0899", "section": "ItemDesc", "key": "264"}
+        {"source": "items-en-0899", "section": "ItemDesc", "key": "264"},
+        {"source": "game-data-1026", "section": "gml_GlobalScript_scr_items", "key": "item_stack/item_player_weightloss/container_recalc_weight.parentIndex264"},
+        {"source": "game-data-1026", "section": "gml_GlobalScript_scr_basic_useful", "key": "player_has_item_where"},
+        {"source": "game-data-1026", "section": "gml_Object_UI_Draw_64", "key": "inventory.partial-transfer/half-stack/cursor-stack.parentIndex264"}
       ]
     },
     {

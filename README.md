@@ -171,7 +171,7 @@ language files. The seven changed UI files add only the lock tooltip.
 Items, recipes, loot, entity artwork and historical tester data are unchanged;
 no File imports are required.
 
-Patch **1.0.2.5**, released on 2026-12-08, is the stable/default reference.
+Patch **1.0.2.5**, released on 2026-12-08, added the next stable reference.
 It adds a whole-stack drop shortcut, footprint-limited batch burning and a
 Lantern offer from Gurb-Gurb, and bounds Crawl to Safety to 128 attempts.
 The drop defaults work, but reliable persisted UI rebinding is not established.
@@ -180,10 +180,18 @@ fingerprints, 17 changed entries and 35 runtime language files; only seven
 UI files add three keys each. Existing stats, recipes, pools, artwork,
 menu/weather save compatibility and tester history are preserved.
 
+Patch **1.0.2.6**, released on 2026-12-09, is the stable/default reference.
+It fixes carried-weight accounting for batch burning and Clay's Magus Hood's
+weightless pocket, and prevents an empty temporary stash from closing another
+inventory. The hood's base weight stays 0.6 kg. [Provenance](docs/PROVENANCE.md#version-1026-update)
+records the new binary fingerprint and nine changed code entries; all 35
+runtime language files, item stats, recipes, loot and artwork are unchanged.
+The merchant and reader-prose corrections remain intact.
+
 The reference now contains **107 numeric facts and 368 structured entries**:
 37 quest/journal notes, 89 merchant offers, 101 station-specific recipe
 variants, 94 conditional loot entries, and 47 original algorithm/skill
-summaries. The encyclopedia presentation generates 559 main-namespace pages:
+summaries. The encyclopedia presentation generates 560 main-namespace pages:
 380 stable individual item, being, nature, skill, and damage-type pages,
 54 item-family
 pages, plus workstation articles, topic guides/indexes, the version pages and

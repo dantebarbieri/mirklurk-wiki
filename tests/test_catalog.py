@@ -155,7 +155,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(locations["item-221"], "Turnip (item)")
         self.assertEqual(locations["nature-18"], "Turnip (nature)")
         self.assertEqual(len(self.catalog["pages"]), 380)
-        self.assertEqual(sum(":" not in t and "''' groups " not in x for t, x in self.pages.items()), 505)
+        self.assertEqual(sum(":" not in t and "''' groups " not in x for t, x in self.pages.items()), 506)
         self.assertEqual(sum(title.startswith("Category:") for title in self.pages), 125)
         self.assertTrue(all(row["title"] in self.pages for row in self.catalog["pages"]))
         self.assertEqual(len({row["entity"] for row in self.catalog["pages"]}), 380)
@@ -700,7 +700,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("10% floor", guide)
         self.assertIn("rounding", guide)
         self.assertIn("Currency and trading", self.pages["Merchants"])
-        self.assertEqual(self.data["game"]["build"], "1.0.2.5")
+        self.assertEqual(self.data["game"]["build"], "1.0.2.6")
         self.assertIn("user report", self.audit)
 
     def test_currency_editorial_qualifications_stay_on_technical_page(self):
@@ -1232,9 +1232,9 @@ class ProfileTests(unittest.TestCase):
         # Release pin, game build blanked.
         self.assertEqual(
             hashlib.sha256((ROOT / "content" / "facts" / "game.json").read_bytes().replace(
-                b'"build": "1.0.2.5"', b'"build": null', 1,
+                b'"build": "1.0.2.6"', b'"build": null', 1,
             )).hexdigest(),
-            "c80eed98ee6ac93fec6b21df1bd93b6d8cc72ce3219f09f08a97b414edba8aa9",
+            "ea740c0a5f396ef6e4b3cee1d19c1810d75a66671d7b61f2df2972f7a07a13e0",
         )
 
 

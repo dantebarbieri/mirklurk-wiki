@@ -1,0 +1,13 @@
+'''Version 1.0.2.6''' is the patch released on 9 December 2026, following [[Version 1.0.2.5]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137109602 official Steam announcement] was posted at 09:17:53 UTC. This wiki shows 1.0.2.6 values.
+
+== Fixes ==
+=== Burning several items ===
+Burning several carried items in the [[Fire]] menu now removes the weight of the whole consumed amount, rather than only one item. Batch limits, AP costs and fuel duration are unchanged.
+
+=== Magic pocket ===
+[[Clay's Magus Hood]] keeps its 3 x 3 pocket's contents weightless when stacking, splitting, transferring or consuming items and when recalculating carried weight. The hood itself still has a base weight of 0.6 kg.
+
+=== Temporary stashes ===
+Taking the last item from a temporary stash and placing it in another inventory no longer closes an unrelated open inventory. Empty temporary stashes still close normally; see [[Placing objects]].
+
+[[Versions]] | [[Game mechanics]] | [[Main Page]]
