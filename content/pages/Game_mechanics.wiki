@@ -1,8 +1,8 @@
 Learn about survival, combat, crafting and progression. See [[Skills]] for bonuses, [[Items]] for equipment stats and [[Bestiary]] for creatures.
 
 == Version ==
-These guides cover '''1.0.2.5''', released on 8 December 2026. See [[Version 1.0.2.5]] for the latest patch and [[Versions]] for earlier versions. The [[Version 1.0.0.0|1.0 release]] ended Early Access. Other versions may differ.
+These guides cover '''1.0.2.6''', released on 9 December 2026. See [[Version 1.0.2.6]] for the latest patch and [[Versions]] for earlier versions. The [[Version 1.0.0.0|1.0 release]] ended Early Access. Other versions may differ.
 
-Default stats and acquisition tables describe public 1.0.2.5; [[Achievements]] explains the unlock conditions and limits. The latest patch adds a whole-stack drop shortcut, batch burning and a Lantern offer from Gurb-Gurb, and bounds the Crawl to Safety search. Previous menu locks, saved positions and weather rules are retained. Item stats, recipes and loot remain unchanged from 1.0.1.8.
+Default stats and acquisition tables describe public 1.0.2.6; [[Achievements]] explains the unlock conditions and limits. The latest patch corrects weight accounting for batch burning and Clay's Magus Hood's magic pocket, and fixes a temporary stash closing another inventory. Item stats, recipes and loot remain unchanged from 1.0.1.8.
 
 [[Skills]] | [[Damage types]] | [[Health and armor]] | [[Action points]] | [[Main Page]]

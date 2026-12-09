@@ -44,6 +44,26 @@ class EditorialTests(unittest.TestCase):
         self.assertFalse(any("silver equivalents" in text for text in self.pages.values()))
         self.assertIn("<td>{{Coins|100}} = {{Coins|100|copper}}</td>", self.pages["Silver Coin"])
 
+    def test_patch_1026_weight_fixes_preserve_costs_pocket_scope_and_menu_limits(self):
+        fire = self.pages["Fire"]
+        self.assertIn("weight of the whole consumed amount", fire)
+        self.assertIn("1, 1.4, 1.8, 2.2, 2.6 and 3 AP", fire)
+        self.assertIn("charged before the success roll", fire)
+        self.assertIn("Lighting a held torch does not consume the selected batch", fire)
+        hood = self.pages["Clay's Magus Hood"]
+        self.assertIn("3 x 3 pocket", hood)
+        self.assertIn("Stacking, splitting, transferring or consuming items keeps the pocket's contents weightless", hood)
+        initializer = next(row for row in self.details["profiles"] if row["id"] == "item-264-initializer")
+        self.assertEqual(initializer["values"]["initial-weight"], 0.6)
+        self.assertIn("without closing an unrelated open inventory", self.pages["Placing objects"])
+        self.assertIn("Empty temporary stashes still close normally", self.pages["Version 1.0.2.6"])
+        self.assertIn("Drop rebinding is unreliable", self.pages["Controls"])
+        for title in ("Fire", "Placing objects"):
+            guide = next(row for row in self.catalog["guides"] if row["title"] == title)
+            self.assertTrue(any(ref["source"] == "game-data-1026" for ref in guide["evidence"]), title)
+        effect = next(row for row in self.catalog["item_effects"] if row["entity"] == "item-264")
+        self.assertTrue(any(ref["source"] == "game-data-1026" for ref in effect["evidence"]))
+
     def test_construction_action_listing_shows_its_world_sprite(self):
         # Finish Raft is never an {{Item}}, but the Items list still shows its reviewed world sprite.
         raft = image_for("item-171", self.data["illustrations"])

@@ -1409,6 +1409,39 @@ comparisons, New in annotations, evidence, numbers and artwork remain intact.
 Focused regressions cover merchant consistency, meaningful caveat retention,
 history grouping and the corrected guide wording.
 
+## Version 1.0.2.6 update
+
+The 9 December 2026 patch announcement was posted at 09:17:53 UTC.
+`game-data-1026` identifies public Steam build 27254498's binary:
+`dd6ac64b264343932484cd2cacf8cee6e2c3c9b2886dc021f0c15928fd45c257`.
+The executable fingerprint is
+`2d2c1a454b789b5345eae5ccdf9f8a65ee55b9edc00a06a5f0887248a54366bc`.
+All 284 code entries were compared; nine changed, none were added or removed.
+All 35 freshly snapshotted language files match 1.0.2.5, so no duplicate
+localization source is added. Menu, version-check and save VERSION markers
+identify 1.0.2.6 without a new save schema.
+
+The Fire guide cites `gml_Object_UI_Draw_64` for passing the full consumed
+`burnAmount` to `item_player_weightloss`. Footprint caps, ignition AP,
+success/accident checks and fuel timing are unchanged. The Hood effect
+cites `scr_items.item_stack`, `item_player_weightloss` and
+`container_recalc_weight`, the equipped-inventory lookup
+`scr_basic_useful.player_has_item_where`, and UI partial-transfer,
+half-stack and cursor-stack guards. They preserve the existing weightless
+contents of item 264's 3 x 3 pocket; its literal base weight remains 0.6.
+The Placing objects guide cites `scr_menu_related.menu_close` and the
+container Create/Destroy events' `closeMenuOnDestroy` guard, with
+`item_placed`/`bag_destroy_temporary` as the caller path. This prevents
+reentrant deletion of the next inventory menu while retaining normal empty
+stash cleanup. Internal mechanics stay in this ledger, not article prose.
+
+All item definitions, scalar profiles, entities, recipes, loot, merchants,
+world generation and artwork are unchanged. The post-PR94 merchant and
+reader-prose corrections remain the baseline; fixed shared prices and
+unlimited wares retain their existing evidence. Drop rebinding is not fixed.
+The provenance byte cap increases deliberately from 128 to 132 KiB for
+this source ledger; publication content checks remain unchanged.
+
 ## Build output
 
 The builder reads exactly the named authored pages and vetted JSON. It sorts

@@ -1,4 +1,4 @@
-'''Version 1.0.2.5''' is the patch released on 8 December 2026, following [[Version 1.0.2.0]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590481 official Steam announcement] was posted at 08:59:23 UTC. This wiki shows 1.0.2.5 values.
+'''Version 1.0.2.5''' is the patch released on 8 December 2026, following [[Version 1.0.2.0]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590481 official Steam announcement] was posted at 08:59:23 UTC. See [[Versions]] for the current release.
 
 == New content ==
 === Inventory drop shortcut ===
