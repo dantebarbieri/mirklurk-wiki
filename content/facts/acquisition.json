@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "build": "1.0.2.6",
+  "build": "1.0.2.7",
   "sources": [
     {
       "id": "starting-equipment",
@@ -2597,7 +2597,7 @@
       "image_entity": "Fern",
       "image_caption": "Ferns provide Plant Fiber; their growth stage affects the amount.",
       "conditions": [
-        "Creepy-Crawlies can add insects through its repeated ground-harvest checks. The conditional insect selection is documented at Harvested insects.",
+        "Green Fingers and Creepy-Crawlies bonuses require a nonempty base plant harvest. Creepy-Crawlies can then add insects through repeated checks; see Harvested insects.",
         "Lilypads supply Water Lily only at their two flower-bearing stages. Young Cranberry stages can be searched but do not produce Cranberries before the berry-bearing stage.",
         "Plants other than Lilypads do not all require full growth before harvesting. Larger plants can give higher yields.",
         "Ash yields Lump of Coal according to its density. Plant-yield and extra-insect bonuses do not apply."
@@ -2723,23 +2723,23 @@
           "id": "harvest-turnip",
           "item": "Turnip (item)",
           "quantity": {
-            "min": 1,
+            "min": 0,
             "max": 2
           },
           "probability": {
             "numerator": 1,
             "denominator": 1,
-            "scope": "The main item is produced when harvesting the specified qualifying plant stage; quantity remains variable."
+            "scope": "The stated growth-stage yield is deterministic, including zero at the first two stages; this is not a chance of a positive harvest."
           },
           "odds_note": null,
-          "condition": "Harvest Turnip. Later growth stages produce two rather than one; before Green Fingers.",
+          "condition": "Both Turnip shapes yield 0, 0, 1, 1 and 2 through their five stages. New growth yields nothing. Green Fingers can add one only to a nonempty base harvest; see Planting.",
           "coverage": "conditional",
           "confidence": "inferred",
           "evidence": [
             {
-              "source": "game-data",
+              "source": "game-data-1027",
               "section": "gml_GlobalScript_scr_items",
-              "key": "loot_generate.case1067.HT[153/154/158/159]"
+              "key": "loot_generate.case1067.HT[150..154/155..159].yields[0,0,1,1,2]/positive-push/plant-nonempty-bonuses"
             }
           ]
         },
@@ -3403,7 +3403,7 @@
       "image_entity": "Bursthopper",
       "image_caption": "Bursthopper is one of the possible extra creatures.",
       "conditions": [
-        "Ground plants use the repeated Creepy-Crawlies checks described on that skill page. Each successful check adds one creature; several checks can succeed during one harvest.",
+        "Ground plants use the repeated Creepy-Crawlies checks only after a nonempty base harvest. This covers Turnips, Calmia Root, Vile Bulbs, Water Lilies, Cranberries, Watercress and Fern Plant Fiber. Each successful check adds one creature; several checks can succeed during one harvest.",
         "Bramble and Elderwort berry pieces instead make one check whose chance is 20%, plus 5 percentage points per skill rank, plus 20 percentage points per completed three-rank milestone, capped at certainty. Thus the berry path can find a bug even at rank zero, and reaches certainty at rank eight.",
         "Rare choices are evaluated in order. Later choices require the earlier rare checks to fail; the percentages below include those preceding failures.",
         "The Baby Firelouse selection check is 3% in the ground-plant path but 2.5% in the berry path, before the preceding Glowing Bug failure is included. Do not substitute one path's odds for the other.",
@@ -3423,14 +3423,14 @@
             "scope": "Conditional on one ground extra-creature check succeeding; not the chance of finding this item per plant."
           },
           "odds_note": null,
-          "condition": "Extra insect from a supported ground-plant harvest.",
+          "condition": "Extra insect from a supported ground-plant harvest with a nonempty base yield.",
           "coverage": "conditional",
           "confidence": "inferred",
           "evidence": [
             {
-              "source": "game-data",
+              "source": "game-data-1027",
               "section": "gml_GlobalScript_scr_items",
-              "key": "plant-extra-bugs"
+              "key": "loot_generate.plant-extra-bugs.nonempty-base/unchanged-sequential-conditional-selection"
             }
           ]
         },
@@ -3447,14 +3447,14 @@
             "scope": "Conditional on one ground extra-creature check succeeding; not the chance of finding this item per plant."
           },
           "odds_note": null,
-          "condition": "Extra insect from a supported ground-plant harvest.",
+          "condition": "Extra insect from a supported ground-plant harvest with a nonempty base yield.",
           "coverage": "conditional",
           "confidence": "inferred",
           "evidence": [
             {
-              "source": "game-data",
+              "source": "game-data-1027",
               "section": "gml_GlobalScript_scr_items",
-              "key": "plant-extra-bugs"
+              "key": "loot_generate.plant-extra-bugs.nonempty-base/unchanged-sequential-conditional-selection"
             }
           ]
         },
@@ -3471,14 +3471,14 @@
             "scope": "Conditional on one ground extra-creature check succeeding; not the chance of finding this item per plant."
           },
           "odds_note": null,
-          "condition": "Extra insect from a supported ground-plant harvest.",
+          "condition": "Extra insect from a supported ground-plant harvest with a nonempty base yield.",
           "coverage": "conditional",
           "confidence": "inferred",
           "evidence": [
             {
-              "source": "game-data",
+              "source": "game-data-1027",
               "section": "gml_GlobalScript_scr_items",
-              "key": "plant-extra-bugs"
+              "key": "loot_generate.plant-extra-bugs.nonempty-base/unchanged-sequential-conditional-selection"
             }
           ]
         },
@@ -3495,14 +3495,14 @@
             "scope": "Conditional on one ground extra-creature check succeeding; not the chance of finding this item per plant."
           },
           "odds_note": null,
-          "condition": "Extra insect from a supported ground-plant harvest.",
+          "condition": "Extra insect from a supported ground-plant harvest with a nonempty base yield.",
           "coverage": "conditional",
           "confidence": "inferred",
           "evidence": [
             {
-              "source": "game-data",
+              "source": "game-data-1027",
               "section": "gml_GlobalScript_scr_items",
-              "key": "plant-extra-bugs"
+              "key": "loot_generate.plant-extra-bugs.nonempty-base/unchanged-sequential-conditional-selection"
             }
           ]
         },
@@ -3519,14 +3519,14 @@
             "scope": "Conditional on one ground extra-creature check succeeding; not the chance of finding this item per plant."
           },
           "odds_note": null,
-          "condition": "Extra insect from a supported ground-plant harvest.",
+          "condition": "Extra insect from a supported ground-plant harvest with a nonempty base yield.",
           "coverage": "conditional",
           "confidence": "inferred",
           "evidence": [
             {
-              "source": "game-data",
+              "source": "game-data-1027",
               "section": "gml_GlobalScript_scr_items",
-              "key": "plant-extra-bugs"
+              "key": "loot_generate.plant-extra-bugs.nonempty-base/unchanged-sequential-conditional-selection"
             }
           ]
         },
@@ -3543,14 +3543,14 @@
             "scope": "Conditional on one ground extra-creature check succeeding; not the chance of finding this item per plant."
           },
           "odds_note": null,
-          "condition": "Extra insect from a supported ground-plant harvest.",
+          "condition": "Extra insect from a supported ground-plant harvest with a nonempty base yield.",
           "coverage": "conditional",
           "confidence": "inferred",
           "evidence": [
             {
-              "source": "game-data",
+              "source": "game-data-1027",
               "section": "gml_GlobalScript_scr_items",
-              "key": "plant-extra-bugs"
+              "key": "loot_generate.plant-extra-bugs.nonempty-base/unchanged-sequential-conditional-selection"
             }
           ]
         },
@@ -3567,14 +3567,14 @@
             "scope": "Conditional on one ground extra-creature check succeeding; not the chance of finding this item per plant."
           },
           "odds_note": null,
-          "condition": "Extra insect from a supported ground-plant harvest.",
+          "condition": "Extra insect from a supported ground-plant harvest with a nonempty base yield.",
           "coverage": "conditional",
           "confidence": "inferred",
           "evidence": [
             {
-              "source": "game-data",
+              "source": "game-data-1027",
               "section": "gml_GlobalScript_scr_items",
-              "key": "plant-extra-bugs"
+              "key": "loot_generate.plant-extra-bugs.nonempty-base/unchanged-sequential-conditional-selection"
             }
           ]
         },
@@ -5344,7 +5344,7 @@
     {
       "item": "item-48",
       "kind": "unreleased",
-      "text": "Not obtainable in 1.0.2.6. The game files name this item but give it no item data, so it has no stats, icon, recipe, seller or drop and cannot appear in play. It may be planned for a later update.",
+      "text": "Not obtainable in 1.0.2.7. The game files name this item but give it no item data, so it has no stats, icon, recipe, seller or drop and cannot appear in play. It may be planned for a later update.",
       "evidence": [
         {
           "source": "game-data-0899",
@@ -5356,7 +5356,7 @@
     {
       "item": "item-49",
       "kind": "unreleased",
-      "text": "Not obtainable in 1.0.2.6. The game files name this item but give it no item data, so it has no stats, icon, recipe, seller or drop and cannot appear in play. It may be planned for a later update.",
+      "text": "Not obtainable in 1.0.2.7. The game files name this item but give it no item data, so it has no stats, icon, recipe, seller or drop and cannot appear in play. It may be planned for a later update.",
       "evidence": [
         {
           "source": "game-data-0899",
@@ -5368,7 +5368,7 @@
     {
       "item": "item-40",
       "kind": "unverified",
-      "text": "Acquisition in 1.0.2.6: Unknown. Ordinary treasure excludes this ignition tool, and its value exceeds the Unwanted and Survivor corpse budgets. Recipes, fixed finds and sellers are not documented.",
+      "text": "Acquisition in 1.0.2.7: Unknown. Ordinary treasure excludes this ignition tool, and its value exceeds the Unwanted and Survivor corpse budgets. Recipes, fixed finds and sellers are not documented.",
       "evidence": [
         {
           "source": "game-data-0899",

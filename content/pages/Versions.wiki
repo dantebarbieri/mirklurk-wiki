@@ -1,8 +1,10 @@
-'''Versions''' lists the MirkLurk releases this wiki documents, newest first. The latest stable reference is [[Version 1.0.2.6|1.0.2.6]]. Each release has its own announcement history. When only a comparison spanning several releases is available, findings keep that range rather than claiming an exact introduction version.
+'''Versions''' lists the MirkLurk releases this wiki documents, newest first. The latest stable reference is [[Version 1.0.2.7|1.0.2.7]]. Each release has its own announcement history. When only a comparison spanning several releases is available, findings keep that range rather than claiming an exact introduction version.
 
 <div class="mirklurk-scroll noresize" role="group" tabindex="0" aria-label="Versions (scroll horizontally)" style="max-width:100%;overflow-x:auto;">
 {| class="wikitable"
 ! Version !! Released !! Summary
+|-
+| [[Version 1.0.2.7|1.0.2.7]] || 10 December 2026 || Search and bramble targeting, Drop Item rebinding, Turnip yields and plant bonus-insect eligibility.
 |-
 | [[Version 1.0.2.6|1.0.2.6]] || 9 December 2026 || Batch-burning weight, magic-pocket accounting and temporary-stash closure fixes.
 |-

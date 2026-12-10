@@ -3,7 +3,7 @@
   "game": {
     "name": "MirkLurk",
     "developer": null,
-    "build": "1.0.2.6",
+    "build": "1.0.2.7",
     "steam_app_id": 3972980
   },
   "sources": [
@@ -858,6 +858,12 @@
       "path": "data.win",
       "sha256": "dd6ac64b264343932484cd2cacf8cee6e2c3c9b2886dc021f0c15928fd45c257",
       "build": "1.0.2.6"
+    },
+    {
+      "id": "game-data-1027",
+      "path": "data.win",
+      "sha256": "0cd7760bcb62167a5fa75c7df7a670ea83c0452dd8214d7e7051032af9b05dab",
+      "build": "1.0.2.7"
     }
   ],
   "entities": [

@@ -45,7 +45,7 @@ class CatalogTests(unittest.TestCase):
         controls = self.pages["Controls"]
         for phrase in ("D (hold)", "D-pad Down", "entire hovered stack", "player-owned inventory bag",
                        "Keyboard input is held", "Controller input is a press", "first successful ring",
-                       "item stays in inventory", "Drop rebinding is unreliable",
+                       "item stays in inventory", "Drop Item can be rebound and saved",
                        "Strict Move uses its configured controller binding independently of Jump"):
             self.assertIn(phrase, controls)
         self.assertNotIn("Every binding can be changed", controls)
@@ -57,7 +57,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("1 AP for a single item, plus 0.4 AP for each extra item", self.pages["Campfire"])
         self.assertNotIn("separate one-AP attempt", self.pages["Campfire"])
         guide = next(row for row in self.catalog["guides"] if row["title"] == "Controls")
-        self.assertTrue(any(ref["source"] == "game-data-1025" and "Pad.StrictMove" in ref["key"]
+        self.assertTrue(any(ref["source"] == "game-data-1027" and "Pad.StrictMove" in ref["key"]
                             for ref in guide["evidence"]))
 
     def test_patch_1025_crawl_is_bounded_and_lantern_offer_reaches_both_readers(self):
@@ -155,7 +155,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(locations["item-221"], "Turnip (item)")
         self.assertEqual(locations["nature-18"], "Turnip (nature)")
         self.assertEqual(len(self.catalog["pages"]), 380)
-        self.assertEqual(sum(":" not in t and "''' groups " not in x for t, x in self.pages.items()), 506)
+        self.assertEqual(sum(":" not in t and "''' groups " not in x for t, x in self.pages.items()), 507)
         self.assertEqual(sum(title.startswith("Category:") for title in self.pages), 125)
         self.assertTrue(all(row["title"] in self.pages for row in self.catalog["pages"]))
         self.assertEqual(len({row["entity"] for row in self.catalog["pages"]}), 380)
@@ -700,7 +700,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("10% floor", guide)
         self.assertIn("rounding", guide)
         self.assertIn("Currency and trading", self.pages["Merchants"])
-        self.assertEqual(self.data["game"]["build"], "1.0.2.6")
+        self.assertEqual(self.data["game"]["build"], "1.0.2.7")
         self.assertIn("user report", self.audit)
 
     def test_currency_editorial_qualifications_stay_on_technical_page(self):
@@ -1232,9 +1232,9 @@ class ProfileTests(unittest.TestCase):
         # Release pin, game build blanked.
         self.assertEqual(
             hashlib.sha256((ROOT / "content" / "facts" / "game.json").read_bytes().replace(
-                b'"build": "1.0.2.6"', b'"build": null', 1,
+                b'"build": "1.0.2.7"', b'"build": null', 1,
             )).hexdigest(),
-            "ea740c0a5f396ef6e4b3cee1d19c1810d75a66671d7b61f2df2972f7a07a13e0",
+            "f03e52fe85cefc7ed8a9e478aaca0c2ffadab3ec4ddccab1c32de4728ccaa24f",
         )
 
 

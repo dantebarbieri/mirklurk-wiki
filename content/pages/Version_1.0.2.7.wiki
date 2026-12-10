@@ -1,0 +1,15 @@
+'''Version 1.0.2.7''' is the patch released on 10 December 2026, following [[Version 1.0.2.6]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114332 official Steam announcement] was posted at 12:35:11 UTC. This wiki shows 1.0.2.7 values.
+
+== Fixes ==
+=== Searching and harvesting ===
+Search mode can target the ground beneath ordinary interactable objects, such as a campfire. The same fix restores harvesting [[Brambles]] when an interactable is in the way. Ordinary search-result stashes still block that selection; harvested-plant stashes do not use that exception. Normal visibility, distance and AP requirements remain; see [[Controls]] and [[Planting]].
+
+=== Drop Item bindings ===
+The [[Controls|Drop Item shortcut]] can now be rebound and saved for both keyboard and controller. The default bindings remain D and D-pad Down.
+
+=== Turnip growth ===
+New [[Turnip (nature)|Turnip]] growth yields nothing when harvested immediately. The five stages now yield 0, 0, 1, 1 and 2 Turnips in either plant shape, rather than 1, 1, 1, 2 and 2. See [[Planting]].
+
+Not in the patch notes: [[Creepy-Crawlies]] bonus-insect rolls now require a nonempty base harvest of Turnips, Calmia Root, Vile Bulbs, Water Lilies, Cranberries, Watercress or Fern Plant Fiber. [[Green Fingers]] already had this requirement. The skill chances and number of rolls are unchanged.
+
+[[Versions]] | [[Game mechanics]] | [[Main Page]]

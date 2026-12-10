@@ -18,7 +18,7 @@ ALLOWED_FILES = {
     ".gitignore": 16 * 1024,
     ".gitattributes": 4 * 1024,
     ".dockerignore": 4 * 1024,
-    "README.md": 32 * 1024,
+    "README.md": 34 * 1024,
     "CONTRIBUTING.md": 32 * 1024,
     "docs/PROVENANCE.md": 132 * 1024,
     "docs/IMPORTING.md": 32 * 1024,

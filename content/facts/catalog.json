@@ -5463,15 +5463,26 @@
       "entry": "skill-4-0-mechanics",
       "title": "Effects",
       "summary": "Harvest plants more efficiently, gaining 8% efficiency per rank. Every third rank also adds a 15% chance of an extra harvest.",
-      "conditions": null,
-      "steps": []
+      "conditions": "The extra-item roll requires a nonempty base plant harvest.",
+      "steps": [],
+      "confidence": "observed",
+      "evidence": [
+        {"source": "ui-en", "section": "SkillsDesc4", "key": "0"},
+        {"source": "game-data-1027", "section": "gml_GlobalScript_scr_items", "key": "loot_generate.plant-group/itemArray-nonempty/foragerSkills[0]/floor-rank-over3*0.15"}
+      ]
     },
     {
       "entry": "skill-4-1-mechanics",
       "title": "Effects",
       "summary": "Find small creatures while examining or harvesting plants. Each search gains 5 percentage points of success chance per rank, and every third rank adds another search.",
-      "conditions": null,
-      "steps": []
+      "conditions": "Repeated ground-plant rolls require a nonempty base harvest of Turnips, Calmia Root, Vile Bulbs, Water Lilies, Cranberries, Watercress or Fern Plant Fiber. Bramble and Elderwort berries use the separate check described below.",
+      "steps": [],
+      "confidence": "observed",
+      "evidence": [
+        {"source": "ui-en", "section": "SkillsDesc4", "key": "1"},
+        {"source": "game-data-1027", "section": "gml_GlobalScript_scr_items", "key": "loot_generate.plant-cases[1067,63,1069,1065,1064,1068,57]/itemArray-nonempty/foragerSkills[1]/chance-rank*0.05/searches-floor-rank-over3+1"},
+        {"source": "game-data", "section": "gml_Object_obj_tree_Step_0", "key": "primary217/223.extra-bugs"}
+      ]
     },
     {
       "entry": "skill-4-2-mechanics",
@@ -6113,7 +6124,27 @@
     {"entry": "corpse-45-284", "summary": "A lootable Mirk Lurker corpse contains 3 Spider Meat.", "conditions": "The spider cave is reachable through entrances in newly generated areas. Harvesting and recovered arrows are additional."},
     {"entry": "corpse-45-286", "summary": "A lootable Mirk Lurker corpse contains 2 to 3 Spider Silk.", "conditions": "The spider cave is reachable through entrances in newly generated areas. Harvesting and recovered arrows are additional."},
     {"entry": "corpse-46-284", "summary": "A lootable Deathlob corpse contains 7 to 11 Spider Meat.", "conditions": "The spider cave is reachable through entrances in newly generated areas. Harvesting and recovered arrows are additional."},
-    {"entry": "corpse-46-286", "summary": "A lootable Deathlob corpse contains 6 to 8 Spider Silk.", "conditions": "The spider cave is reachable through entrances in newly generated areas. Harvesting and recovered arrows are additional."}
+    {"entry": "corpse-46-286", "summary": "A lootable Deathlob corpse contains 6 to 8 Spider Silk.", "conditions": "The spider cave is reachable through entrances in newly generated areas. Harvesting and recovered arrows are additional."},
+    {
+      "entry": "inventory-drop-shortcut-1025",
+      "steps": [
+        "Hover the item in your carried inventory and hold the Drop Item key (D by default), or press its controller button (D-pad Down by default). The action drops the entire hovered stack, not one unit or the whole inventory. It is not a shortcut for arbitrary ground containers or equipment slots.",
+        "Keyboard input is held, so it can repeat while you keep hovering an item. Controller input is a press. Each attempt briefly pauses further interface actions.",
+        "The game searches up to two tile rings around you and chooses the nearest eligible position in the first successful ring. Your own position and ordinary ground piles can qualify, so this is not a promise of an empty adjacent tile. Other container types are excluded. If no position qualifies, the item stays in inventory.",
+        "Change Drop Item in Options > Controls or the Controller options. Both bindings are saved and used immediately."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {"source": "game-data-1025", "section": "gml_Object_UI_Draw_64", "key": "inventory.playersBag/UI.canSwitch/keyDrop/item_drop/item_removed"},
+        {"source": "game-data-1025", "section": "gml_GlobalScript_scr_mapcreations", "key": "get_nearest_free_drop.rings[1,2]/free-or-player8/container.status-205"},
+        {"source": "game-data-1025", "section": "gml_GlobalScript_scr_items", "key": "item_drop/item_removed.whole-struct/weight/carry"},
+        {"source": "game-data-1025", "section": "gml_Object_cursor_Step_1", "key": "keyDrop.keyboard-held/controller-pressed"},
+        {"source": "game-data-1027", "section": "gml_GlobalScript_scr_startups", "key": "controls_set_default/cursor_get_keys/keys_from_array.Keys[25].DropItem/keys_write_array.Keys[25].Pad[28].DropItem"},
+        {"source": "game-data-1027", "section": "gml_Object_obj_menu_Step_0", "key": "subMenuControls/subMenuPad.keys_write_array/cursor_get_keys/Alarm9/conflict-removal"},
+        {"source": "game-data-1025", "section": "gml_GlobalScript_scr_gui_general", "key": "UI_switcheroo.alarm[0]=12"},
+        {"source": "ui-en-1025", "section": "TTgen", "key": "50/51"}
+      ]
+    }
   ],
   "stations": [
     {
@@ -7934,16 +7965,16 @@
   "currency": {
     "schema_version": 1,
     "documented_build": {
-      "version": "1.0.2.6",
-      "confirmation": "The official Steam patch announcement of 9 December 2026 and the installed public menu, version check and save writer identify 1.0.2.6.",
+      "version": "1.0.2.7",
+      "confirmation": "The official Steam patch announcement of 10 December 2026 and the installed public menu, version check and save writer identify 1.0.2.7.",
       "evidence": [
         {
-          "source": "game-data-1026",
+          "source": "game-data-1027",
           "section": "gml_Object_obj_menu_Create_0",
           "key": "versionString"
         },
         {
-          "source": "game-data-1026",
+          "source": "game-data-1027",
           "section": "gml_Object_obj_menu_Step_0",
           "key": "manager_area.versionCheck"
         }
@@ -9514,7 +9545,9 @@
       "Growing while you are away",
       null,
       "Shrinking and dying back",
-      "Spreading"
+      "Spreading",
+      "Harvesting Turnips",
+      "Bonus insects"
     ],
     "paragraphs": [
       "Seeds are planted the same way you place an object: choose the seed in your inventory, then pick a tile within three tiles of you. Planting costs 6 AP and uses up one seed. Any grass on the tile is cleared and a seedling appears.",
@@ -9525,9 +9558,11 @@
       "Each seed grows only within its own range of depths and heights, from deep water up to the high plateau; see Terrain for the bands. Watercress Seeds go deepest and are the only seeds for medium and deep water. Cranberry Seeds need grassy shallow water. Trollgnarl Seed Pods only take raised ground.",
       "Apart from Watercress Seeds and Cranberry Seeds, every seed refuses stone, and only Elderberry Seeds accept sand. No seed takes a slope. Mud is fine for every land seed. Each ground kind's page lists the seeds that can grow on it.",
       "Planted seeds grow only while you are away from an area. When you return, the area catches up on the time you missed, up to ten days. Each tile gets a few growth chances per day, so results vary from plant to plant.",
-      "Turnip, Cranberry and watercress crops pass through four growth stages and usually need around four to five days away to ripen. Seedlings of Willow, Cypress, Trollgnarl, Elderwort Shrub and Brambles become full-grown plants after about three days away on average, after which they follow the rules in Tree health and chopping.",
+      "Turnip, Cranberry and watercress crops advance through four growth steps and usually need around four to five days away to ripen. Seedlings of Willow, Cypress, Trollgnarl, Elderwort Shrub and Brambles become full-grown plants after about three days away on average, after which they follow the rules in Tree health and chopping.",
       "Crops shrink and eventually disappear on Rift Grass or in deep shade. In Rift-Thorn Mire after the rift has opened, crops stop partway and never fully ripen.",
-      "Established crops can seed neighboring tiles that suit them. Cranberries spread readily through suitable shallows, while Turnip and watercress plants spread only now and then."
+      "Established crops can seed neighboring tiles that suit them. Cranberries spread readily through suitable shallows, while Turnip and watercress plants spread only now and then.",
+      "Turnip harvests depend on growth stage. Both plant shapes follow the same five-stage sequence: 0, 0, 1, 1 and 2 Turnips. Newly planted or newly spread growth yields nothing if harvested immediately. Green Fingers can add one only when the base harvest already contains an item.",
+      "Creepy-Crawlies bonus-insect rolls also require a nonempty base harvest. This applies to Turnips, Calmia Root, Vile Bulbs, Water Lilies, Cranberries, Watercress and Plant Fiber from Ferns. Each roll has a 5% chance per skill rank, with one roll plus another for every three ranks."
     ],
     "related_entities": ["Bramble Seeds", "Elderberry Seeds", "Cranberry Seeds", "Turnip Seeds", "Watercress Seeds", "Willow Seeds", "Cypress Seed Pods", "Trollgnarl Seed Pods", "Willow", "Brambles", "Cypress", "Trollgnarl", "Turnip (nature)", "Cranberry", "Elderwort Shrub", "Simple Shelter"],
     "related_pages": ["Terrain", "Areas", "Placing objects", "Tree health and chopping", "Fort Solid Shorehold", "Withered Mire", "Rift-Thorn Mire"],
@@ -9545,7 +9580,10 @@
         {"source": "game-data-0900", "section": "gml_GlobalScript_scr_nature", "key": "nature_spread.case18-chance0.15.case19.case21-chance0.2"},
         {"source": "game-data-0900", "section": "gml_Object_databank_Create_0", "key": "deepTresh.waterTresh.darkestTresh.shallowTresh.dryTresh.mountainTresh.dryestTresh"},
         {"source": "game-data-0955", "section": "gml_GlobalScript_scr_nature", "key": "nature_can_grow.placement/fort164.MAINQUESTSTAGE<=22/natural-chance0.9"},
-        {"source": "game-data-0955", "section": "gml_Object_cursor_Draw_73", "key": "seed-placement.nature_can_grow[true]/Hinderance==0"}
+        {"source": "game-data-0955", "section": "gml_Object_cursor_Draw_73", "key": "seed-placement.nature_can_grow[true]/Hinderance==0"},
+        {"source": "game-data-1027", "section": "gml_GlobalScript_scr_items", "key": "loot_generate.1067.Hinderance150-159.yields[0,0,1,1,2]/positive-push/plant-cases[1067,63,1069,1065,1064,1068,57].nonempty.GreenFingers.CreepyCrawlies"},
+        {"source": "game-data-1027", "section": "gml_GlobalScript_scr_nature", "key": "nature_spread.case18.Hinderance150-or155/nature_grow.case18.modulo5"},
+        {"source": "game-data-1027", "section": "gml_GlobalScript_scr_smartones", "key": "player_interact.obj_search_target.nature18-to1067/generatedHere-empty.loottile_reset.SearchNope"}
       ],
     "tables": [
       {
@@ -9562,6 +9600,18 @@
           [{"entity": "Trollgnarl Seed Pods"}, "The upper half of the first plateau and the high plateau", "Stone, sand, slopes", {"entity": "Trollgnarl"}]
         ],
         "caption": "Every seed is also refused under solid objects, on goo or spikes, on planted or cluttered tiles, in deep shade and near the fort until the story restriction is lifted."
+      },
+      {
+        "after": 11,
+        "columns": ["Turnip growth stage (both shapes)", "Base yield in 1.0.2.6", "Base yield from 1.0.2.7"],
+        "rows": [
+          ["New growth", "1", "0"],
+          ["Second stage", "1", "0"],
+          ["Third stage", "1", "1"],
+          ["Fourth stage", "2", "1"],
+          ["Fully grown", "2", "2"]
+        ],
+        "caption": "Base Turnip quantities before Green Fingers. Growth progresses while you are away; the patch does not change growth timing."
       }
     ]
     },
@@ -11543,8 +11593,8 @@
       "title": "Controls",
       "paragraphs": [
         "MirkLurk is played mainly with the mouse. Point at a tile and left-click to walk there; while you hover, each step shows its action point cost. Left click moves, selects and attacks. Right click cancels and rotates things such as your attack pattern. The mouse wheel zooms the camera. With Balanced Zoom, an option that is on by default, the standard view has the same scale across screen resolutions, with a correction for displays wider than 16:9. The minimum zoom is still half the maximum. With it off, the view is a fixed share of your screen, so a 4K screen shows twice as wide an area as a 1080p one. Scout slides the view toward the cursor so you can look ahead; the further the cursor is from you, the further it looks. When you name a new character, the button beside the name field opens an on-screen keyboard. There are no WASD movement keys.",
-        "Every other action has a keyboard shortcut. The table lists the defaults, using the names shown in Options > Controls. Tooltips generally show the active binding; the new Drop action has a rebinding limitation described below.",
-        "To change an existing binding, click its entry in Options > Controls, then press a key or mouse button. Drop rebinding is unreliable in 1.0.2.5; use the default bindings. If another action already used that key, it becomes unbound and is highlighted as a conflict. Reset restores the defaults. Even if Close is left unbound, Esc still runs Close/Cancel, subject to menu locks and the normal close checks.",
+        "Every other action has a keyboard shortcut. The table lists the defaults, using the names shown in Options > Controls. Tooltips generally show the active binding.",
+        "To change an existing binding, click its entry in Options > Controls, then press a key or mouse button. Drop Item can be rebound and saved for both keyboard and controller. If another action already used that key, it becomes unbound and is highlighted as a conflict. Reset restores the defaults. Even if Close is left unbound, Esc still runs Close/Cancel, subject to menu locks and the normal close checks.",
         "A controller is also supported, with its own Controller page in the options. You can swap the sticks and set their sensitivity (default 1) and dead zone (default 0.1). Stats, Crafting, Draw Weapon, Rest, Hitpoints, Auto-walk, Jump, Loot All, Journal, Swap, Scout, Codex, Show UI and Screenshot have no controller button by default. Strict Move uses its configured controller binding independently of Jump; its default is unchanged.",
         "Early in the tutorial, Draw Weapon, Jump, Rest, Examine and End Turn stay locked until the story moves on.",
         "Quick-looting, stacking and inventory sorting can turn an item to fit if its current orientation has no room. A failed placement restores the original orientation. Automatic ground-pile resizing and preparation for trading or crafting do not use this rotation.",
@@ -11553,7 +11603,8 @@
         "Mouse-button labels use the selected language. The second side-button label currently repeats the first side-button label, so do not rely on that text alone to distinguish them."
       ,
         "Options adds a 2560 x 1440 preset and a Borderless toggle. Borderless uses a borderless window rather than fullscreen. Balanced Zoom now uses the window's actual width and height in windowed mode.",
-        "Menus can be grabbed nearer their right edge when partly offscreen. Automatic inventory linking now requires both menus to belong to the same parent; it does not join unrelated ground piles and carried inventories."
+        "Menus can be grabbed nearer their right edge when partly offscreen. Automatic inventory linking now requires both menus to belong to the same parent; it does not join unrelated ground piles and carried inventories.",
+        "Use Search / Examine / Harvest to select ground beneath ordinary interactable objects, including campfires, or harvest Brambles when an interactable is in the way. Ordinary search-result stashes still block that selection; harvested-plant stashes do not use that exception. Normal visibility, distance and AP requirements remain."
       ],
       "section_titles": [
         "Mouse",
@@ -11566,7 +11617,8 @@
         "Splitting stacks",
         "Localized mouse labels",
         "Window options",
-        "Moving and linking menus"
+        "Moving and linking menus",
+        "Searching beneath objects"
       ],
       "related_entities": [],
       "related_pages": [
@@ -11757,14 +11809,14 @@
       "confidence": "observed",
       "evidence": [
         {
-          "source": "game-data-1025",
+          "source": "game-data-1027",
           "section": "gml_GlobalScript_scr_startups",
-          "key": "controls_set_default/cursor_get_keys.Pad.StrictMove-not-Jump/keys_write_array.DropItem-missing"
+          "key": "controls_set_default/cursor_get_keys.Pad.StrictMove-not-Jump/keys_from_array.Keys[25].DropItem/keys_write_array.Keys[25].Pad[28].DropItem"
         },
         {
-          "source": "game-data-0900",
+          "source": "game-data-1027",
           "section": "gml_Object_obj_menu_Step_0",
-          "key": "conflictOne"
+          "key": "subMenuControls/subMenuPad.keys_write_array/cursor_get_keys/Alarm9/conflictOne"
         },
         {
           "source": "game-data-0900",
@@ -11787,9 +11839,9 @@
           "key": "BalancedZoom;PressEnter"
         },
         {
-          "source": "game-data-0900",
+          "source": "game-data-1027",
           "section": "gml_Object_obj_player_Step_0",
-          "key": "leftRelease"
+          "key": "leftRelease/search-mode1.collision.PAR_interactable/obj_container.status-208-exception/INThere=-4/visibility-or-distance/being-gate/targetAction6"
         },
         {
           "source": "ui-en",
