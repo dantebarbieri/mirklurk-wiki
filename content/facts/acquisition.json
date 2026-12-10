@@ -2726,8 +2726,12 @@
             "min": 0,
             "max": 2
           },
-          "probability": null,
-          "odds_note": "Yield depends on growth stage, not a random quantity roll.",
+          "probability": {
+            "numerator": 1,
+            "denominator": 1,
+            "scope": "The stated growth-stage yield is deterministic, including zero at the first two stages; this is not a chance of a positive harvest."
+          },
+          "odds_note": null,
           "condition": "Both Turnip shapes yield 0, 0, 1, 1 and 2 through their five stages. New growth yields nothing. Green Fingers can add one only to a nonempty base harvest; see Planting.",
           "coverage": "conditional",
           "confidence": "inferred",
