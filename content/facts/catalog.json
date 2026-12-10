@@ -5475,12 +5475,13 @@
       "entry": "skill-4-1-mechanics",
       "title": "Effects",
       "summary": "Find small creatures while examining or harvesting plants. Each search gains 5 percentage points of success chance per rank, and every third rank adds another search.",
-      "conditions": "Bonus-insect rolls require a nonempty base harvest of Turnips, Calmia Root, Vile Bulbs, Water Lilies, Cranberries, Watercress or Fern Plant Fiber.",
+      "conditions": "Repeated ground-plant rolls require a nonempty base harvest of Turnips, Calmia Root, Vile Bulbs, Water Lilies, Cranberries, Watercress or Fern Plant Fiber. Bramble and Elderwort berries use the separate check described below.",
       "steps": [],
       "confidence": "observed",
       "evidence": [
         {"source": "ui-en", "section": "SkillsDesc4", "key": "1"},
-        {"source": "game-data-1027", "section": "gml_GlobalScript_scr_items", "key": "loot_generate.plant-cases[1067,63,1069,1065,1064,1068,57]/itemArray-nonempty/foragerSkills[1]/chance-rank*0.05/searches-floor-rank-over3+1"}
+        {"source": "game-data-1027", "section": "gml_GlobalScript_scr_items", "key": "loot_generate.plant-cases[1067,63,1069,1065,1064,1068,57]/itemArray-nonempty/foragerSkills[1]/chance-rank*0.05/searches-floor-rank-over3+1"},
+        {"source": "game-data", "section": "gml_Object_obj_tree_Step_0", "key": "primary217/223.extra-bugs"}
       ]
     },
     {

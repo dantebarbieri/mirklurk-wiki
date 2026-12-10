@@ -77,6 +77,8 @@ class EditorialTests(unittest.TestCase):
         self.assertIn("Green Fingers can add one only when the base harvest already contains an item", self.pages["Planting"])
         for title in ("Creepy-Crawlies", "Green Fingers"):
             self.assertIn("nonempty base", self.pages[title], title)
+        self.assertIn("Repeated ground-plant rolls require", self.pages["Creepy-Crawlies"])
+        self.assertIn("Bramble and Elderwort berries use the separate check", self.pages["Creepy-Crawlies"])
         self.assertIn("one roll plus another for every three ranks", self.pages["Planting"])
         self.assertIn("Not in the patch notes:", self.pages["Version 1.0.2.7"])
         for title in ("Controls", "Planting"):
