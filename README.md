@@ -180,7 +180,7 @@ fingerprints, 17 changed entries and 35 runtime language files; only seven
 UI files add three keys each. Existing stats, recipes, pools, artwork,
 menu/weather save compatibility and tester history are preserved.
 
-Patch **1.0.2.6**, released on 2026-12-09, is the stable/default reference.
+Patch **1.0.2.6**, released on 2026-12-09, followed 1.0.2.5.
 It fixes carried-weight accounting for batch burning and Clay's Magus Hood's
 weightless pocket, and prevents an empty temporary stash from closing another
 inventory. The hood's base weight stays 0.6 kg. [Provenance](docs/PROVENANCE.md#version-1026-update)
@@ -188,10 +188,20 @@ records the new binary fingerprint and nine changed code entries; all 35
 runtime language files, item stats, recipes, loot and artwork are unchanged.
 The merchant and reader-prose corrections remain intact.
 
+Patch **1.0.2.7**, released on 2026-12-10, is the stable/default reference.
+It fixes searching and bramble harvesting beneath interactables, connects
+keyboard and controller Drop Item rebinding, and changes both Turnip shapes'
+five-stage harvests to 0, 0, 1, 1 and 2. Shared plant bonus-insect rolls now
+require a nonempty base harvest. [Provenance](docs/PROVENANCE.md#version-1027-update)
+records six changed code entries and the new binary fingerprint; all 35
+language files, entity definitions, numeric item profiles, recipes, treasure
+tables, merchant rules and artwork remain unchanged. The earlier Drop
+rebinding limitation no longer applies.
+
 The reference now contains **107 numeric facts and 368 structured entries**:
 37 quest/journal notes, 89 merchant offers, 101 station-specific recipe
 variants, 94 conditional loot entries, and 47 original algorithm/skill
-summaries. The encyclopedia presentation generates 560 main-namespace pages:
+summaries. The encyclopedia presentation generates 561 main-namespace pages:
 380 stable individual item, being, nature, skill, and damage-type pages,
 54 item-family
 pages, plus workstation articles, topic guides/indexes, the version pages and

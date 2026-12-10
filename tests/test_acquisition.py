@@ -168,7 +168,7 @@ class AcquisitionTests(unittest.TestCase):
         # Prose carries prerequisites too: retain condition, odds_note and probability.scope.
         snapshot = json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n"
         self.assertEqual(hashlib.sha256(snapshot.encode()).hexdigest(),
-                         "4f426e9648e19c46404370be4ee40a20ff5a33ab20d51f0f8275a0a892c3300e")
+                         "320d78261cf7211ef6b4d4c2fcd94ad7004e427dca1d18e7500387ba612d587e")
 
     def test_gathering_quantities_and_insect_distributions_remain_exact(self):
         sources = {source["id"]: source for source in self.catalog["acquisition"]["sources"]}
@@ -177,7 +177,7 @@ class AcquisitionTests(unittest.TestCase):
         rows = [row for source in self.catalog["acquisition"]["sources"] if source["id"] in identities for row in source["rows"]]
         from test_editorial import gameplay_record
         self.assertEqual(hashlib.sha256((json.dumps([gameplay_record(row) for row in rows], sort_keys=True, separators=(",", ":")) + "\n").encode()).hexdigest(),
-                         "ca3989c85242bae95b6f3fee84550bfb95762cb455f4533e2e193ab4bd66475d")
+                         "e3ad853e291d213dcfc66c3c38834273062d72a5b8a2c16643c6bb58b30e4181")
         for path in ("ground", "berries"):
             insects = [row for row in sources["harvested-insects"]["rows"] if row["id"].startswith("extra-bug-" + path + "-")]
             self.assertEqual(len(insects), 7)
@@ -185,7 +185,7 @@ class AcquisitionTests(unittest.TestCase):
             self.assertTrue(all("check succeeding" in row["probability"]["scope"] for row in insects))
         by_id = {row["id"]: row for row in rows}
         for identity, minimum, maximum in (("harvest-fern-fiber", 1, 10), ("harvest-cranberries", 2, 8),
-                                           ("harvest-watercress", 1, 8), ("harvest-turnip", 1, 2),
+                                           ("harvest-watercress", 1, 8), ("harvest-turnip", 0, 2),
                                            ("harvest-calmia-root", 1, 3), ("harvest-water-lily", 1, 2),
                                            ("beehive-honey", 1, 4), ("beehive-beeswax", 1, 4)):
             self.assertEqual(by_id[identity]["quantity"], {"min": minimum, "max": maximum})
@@ -197,6 +197,12 @@ class AcquisitionTests(unittest.TestCase):
         self.assertIn("one extra-insect check instead of the repeated", self.pages["Creepy-Crawlies"])
         self.assertIn("[[Green Fingers", self.pages["Plant harvesting"])
         self.assertIn("[[Creepy-Crawlies", self.pages["Harvested insects"])
+        self.assertIsNone(by_id["harvest-turnip"]["probability"])
+        self.assertIn("0, 0, 1, 1 and 2", by_id["harvest-turnip"]["condition"])
+        self.assertIn("nonempty base harvest", by_id["harvest-turnip"]["condition"])
+        self.assertIn("nonempty base harvest", self.pages["Harvested insects"])
+        self.assertTrue(all("nonempty base yield" in row["condition"] for row in rows
+                            if row["id"].startswith("extra-bug-ground-")))
 
     def test_calmia_world_harvest_keeps_yield_separate_from_plant_placement(self):
         source = next(row for row in self.catalog["acquisition"]["sources"] if row["id"] == "plant-harvesting")

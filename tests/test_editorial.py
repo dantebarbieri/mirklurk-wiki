@@ -57,12 +57,33 @@ class EditorialTests(unittest.TestCase):
         self.assertEqual(initializer["values"]["initial-weight"], 0.6)
         self.assertIn("without closing an unrelated open inventory", self.pages["Placing objects"])
         self.assertIn("Empty temporary stashes still close normally", self.pages["Version 1.0.2.6"])
-        self.assertIn("Drop rebinding is unreliable", self.pages["Controls"])
+        self.assertIn("Drop Item can be rebound and saved for both keyboard and controller", self.pages["Controls"])
         for title in ("Fire", "Placing objects"):
             guide = next(row for row in self.catalog["guides"] if row["title"] == title)
             self.assertTrue(any(ref["source"] == "game-data-1026" for ref in guide["evidence"]), title)
         effect = next(row for row in self.catalog["item_effects"] if row["entity"] == "item-264")
         self.assertTrue(any(ref["source"] == "game-data-1026" for ref in effect["evidence"]))
+
+    def test_patch_1027_harvest_stages_bonus_gate_and_rebinding(self):
+        controls = self.pages["Controls"]
+        self.assertIn("Drop Item can be rebound and saved for both keyboard and controller", controls)
+        self.assertNotIn("Drop rebinding is unreliable", controls)
+        self.assertNotIn("rebinding limitation", controls)
+        self.assertIn("Ordinary search-result stashes still block that selection", controls)
+        planting = next(row for row in self.catalog["guides"] if row["title"] == "Planting")
+        harvest = next(row for row in planting["tables"] if row["after"] == 11)
+        self.assertEqual([row[1:] for row in harvest["rows"]],
+                         [["1", "0"], ["1", "0"], ["1", "1"], ["2", "1"], ["2", "2"]])
+        self.assertIn("Green Fingers can add one only when the base harvest already contains an item", self.pages["Planting"])
+        for title in ("Creepy-Crawlies", "Green Fingers"):
+            self.assertIn("nonempty base", self.pages[title], title)
+        self.assertIn("one roll plus another for every three ranks", self.pages["Planting"])
+        self.assertIn("Not in the patch notes:", self.pages["Version 1.0.2.7"])
+        for title in ("Controls", "Planting"):
+            guide = next(row for row in self.catalog["guides"] if row["title"] == title)
+            self.assertTrue(any(ref["source"] == "game-data-1027" for ref in guide["evidence"]), title)
+        self.assertIn("Crawl to Safety", self.pages["Death"])
+        self.assertIn("same fixed price", self.pages["Currency and trading"])
 
     def test_construction_action_listing_shows_its_world_sprite(self):
         # Finish Raft is never an {{Item}}, but the Items list still shows its reviewed world sprite.

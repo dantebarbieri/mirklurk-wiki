@@ -1442,6 +1442,61 @@ unlimited wares retain their existing evidence. Drop rebinding is not fixed.
 The provenance byte cap increases deliberately from 128 to 132 KiB for
 this source ledger; publication content checks remain unchanged.
 
+## Version 1.0.2.7 update
+
+The 10 December 2026 announcement was posted at 12:35:11 UTC.
+`game-data-1027` identifies public Steam build 27287517:
+`0cd7760bcb62167a5fa75c7df7a670ea83c0452dd8214d7e7051032af9b05dab`.
+The executable fingerprint is
+`0754abe54a5bb8bff857132e2dd27cefa458ce9a960137887a1000d9ab3adcff`.
+Six of 284 code entries changed, with none added or removed: `scr_items`,
+`scr_startups`, `obj_player_Step_0`, and version-only `scr_saveload`,
+`obj_menu_Create_0` and `obj_menu_Step_0`. All 35 language files match the
+previous release, so their original source fingerprints remain.
+
+Controls cites the complete search-mode collision branch in
+`obj_player_Step_0`: ordinary interactables no longer block a search target,
+but `obj_container.status=-208` remains the exact exception. The retained
+`scr_smartones.player_interact` caller checks search AP and dispatches
+NatureData 1/3 to Brambles/Rift Vine harvesting. Visibility-or-distance,
+occupied-being, menu, quest and world-action gates remain. No collision or
+AP bypass is inferred outside this branch.
+
+`scr_startups.keys_from_array` now reads singular `Keys/DropItem` at
+keyboard index 25. `keys_write_array` now persists that index and controller
+index 28 to `Pad/DropItem`. Full default/read/write helpers and both
+`obj_menu_Step_0` edit/conflict/refresh paths were read together. Current
+Controls prose and an additive display override supersede the old
+Drop-rebinding caveat; immutable 1.0.2.5 source records and release history
+remain. Default bindings, whole-stack semantics and drop eligibility stay
+unchanged.
+
+Planting cites the full `scr_items.loot_generate` branch and
+`scr_nature.nature_spread/nature_grow`. Turnip Hinderance tiles 150-154
+and 155-159 each yield 0, 0, 1, 1, 2, formerly 1, 1, 1, 2, 2.
+All ten cases were checked; tiles 153/158 fall from two to one as well.
+The existing growth timing is not changed or newly measured.
+The entire Creepy-Crawlies block now shares the existing nonempty-array
+guard with Green Fingers for loot cases 1067, 63, 1069, 1065, 1064, 1068
+and 57: Turnips, Calmia Root, Watercress, Water Lilies, Vile Bulbs,
+Cranberries and Fern Plant Fiber. Skill display overrides cite that
+prerequisite without rewriting the original localization records.
+For nonempty harvests, chance is rank times 0.05 and searches are
+floor(rank/3)+1. The 1%, 3%, 5% and 20% insect replacement checks remain
+sequential conditional rolls, not unconditional final probabilities.
+Plant harvesting and its Turnip acquisition row now show the 0-2 base
+range and exact stage sequence, not the old guaranteed positive yield.
+Harvested insects and all seven ground-insect acquisition rows cite the
+new prerequisite; their exact conditional species fractions are retained.
+
+All entity definitions, scalar profiles, recipes, merchant offers/rules,
+treasure tables, world generation, sprites and audio are unchanged.
+Prior Hood contents/base-weight and batch-burning fixes remain intact.
+No new entity, recipe, language source, image import or runtime change is
+needed. Technical source details stay here and in metadata, not articles.
+The README publication cap increases deliberately from 32 to 34 KiB for
+the release ledger; all content-policy checks remain unchanged.
+
 ## Build output
 
 The builder reads exactly the named authored pages and vetted JSON. It sorts
