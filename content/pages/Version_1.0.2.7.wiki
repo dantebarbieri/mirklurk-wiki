@@ -1,4 +1,4 @@
-'''Version 1.0.2.7''' is the patch released on 10 December 2026, following [[Version 1.0.2.6]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114332 official Steam announcement] was posted at 12:35:11 UTC. This wiki shows 1.0.2.7 values.
+'''Version 1.0.2.7''' is the patch released on 10 December 2026, following [[Version 1.0.2.6]]. The [https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114332 official Steam announcement] was posted at 12:35:11 UTC. See [[Versions]] for the current release.
 
 == Fixes ==
 === Searching and harvesting ===

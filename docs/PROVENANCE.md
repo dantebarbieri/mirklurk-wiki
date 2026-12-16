@@ -1497,6 +1497,61 @@ needed. Technical source details stay here and in metadata, not articles.
 The README publication cap increases deliberately from 32 to 34 KiB for
 the release ledger; all content-policy checks remain unchanged.
 
+## Version 1.0.2.8 update
+
+The public menu, version check and save writer identify **1.0.2.8**.
+The installed build is compared directly with 1.0.2.7. No Steam news item
+naming 1.0.2.8 was found in the 100-item API response checked on
+16 December 2026; its release date remains **unconfirmed**. That check date
+and filesystem timestamps are not release dates.
+
+The binary adds `game-data-1028`. Seven code entries differ:
+`gml_GlobalScript_scr_items`, `gml_GlobalScript_scr_tiles_autotiling`,
+`gml_Object_obj_menu_Draw_64`, `gml_RoomCC_rm_int_0_Create`,
+`gml_GlobalScript_scr_saveload`, `gml_Object_obj_menu_Create_0` and
+`gml_Object_obj_menu_Step_0`. The last three changes are version literals.
+
+- `loot_generate`, case 1067, gives both Turnip shapes five-stage base
+  yields **0, 1, 1, 2, 2**, replacing 1.0.2.7's **0, 0, 1, 1, 2**.
+  The positive-only push and shared nonempty-harvest gates for Green Fingers
+  and Creepy-Crawlies remain unchanged. The Planting comparison retains
+  both older sequences; its current prose and `harvest-turnip` acquisition
+  row cite the new binary.
+- `tile_is_harvestable` ordinarily rejects first-stage tiles 150 and 155.
+  Its earlier NatureData 1/3 overrides still return true before that test.
+  This is ordinary harvestability, not a global prohibition; the loot
+  quantity and whether a tile can be selected are distinct rules.
+  Complete `nature_grow`, the relevant `nature_spread` case and
+  `player_interact`'s search-target branch confirm growth and caller scope.
+- Turkish joins the menu; flag selection and language-preview spacing
+  change, and the default font gains six Turkish glyphs. All five Turkish
+  INIs receive source identities: `items-tr-1028`, `ui-tr-1028`,
+  `beings-tr-1028`, `nature-tr-1028` and `keys-tr-1028`.
+  Independent key comparison finds Items 417/417, Nature 16/16, Keys 11/11,
+  UI 545/548 and Bestiary 156/199. The 43 missing Bestiary keys are creature
+  titles; the three UI omissions are `DEMO/End`, `InGame/Proceed` and
+  `TTtitles/40`. Coverage does not establish translation quality.
+  `textf_get_text` returns literal `unknown` for a missing selected-language
+  lookup; it does not fall back to English. Other direct UI reads can use
+  their own defaults.
+- English Bestiary changes only `Clay/216`, correcting a dialogue pronoun.
+  Its fingerprint is `beings-en-1028`; 216 is a dialogue key, not an item or
+  new quest stage. The version article summarizes the edit in original
+  prose without reproducing the dialogue. The other 34 old language files,
+  all 283 item, 46 being and 19 nature definitions, recipes and numeric
+  profiles are unchanged. Flags are reassigned, not new wiki item artwork.
+
+The source register grows from 143 to 150 without altering old records.
+There are no new entities, recipes, renamed titles or illustration changes;
+the only new article is `Version 1.0.2.8`. Main Page, Game mechanics,
+World generation, Versions and current-build acquisition notes advance
+without changing earlier release dates or merchant prices and stock rules.
+
+The human-edited Strider article and its uploaded screenshot are outside
+this patch. Normal publisher ownership checks must continue to skip that
+article, without adoption or overwrite. Any later source reconciliation
+requires independent fact verification; this release does not perform it.
+
 ## Build output
 
 The builder reads exactly the named authored pages and vetted JSON. It sorts

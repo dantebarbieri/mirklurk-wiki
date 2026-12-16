@@ -72,7 +72,7 @@ class EditorialTests(unittest.TestCase):
         self.assertIn("Ordinary search-result stashes still block that selection", controls)
         planting = next(row for row in self.catalog["guides"] if row["title"] == "Planting")
         harvest = next(row for row in planting["tables"] if row["after"] == 11)
-        self.assertEqual([row[1:] for row in harvest["rows"]],
+        self.assertEqual([row[1:3] for row in harvest["rows"]],
                          [["1", "0"], ["1", "0"], ["1", "1"], ["2", "1"], ["2", "2"]])
         self.assertIn("Green Fingers can add one only when the base harvest already contains an item", self.pages["Planting"])
         for title in ("Creepy-Crawlies", "Green Fingers"):
@@ -86,6 +86,25 @@ class EditorialTests(unittest.TestCase):
             self.assertTrue(any(ref["source"] == "game-data-1027" for ref in guide["evidence"]), title)
         self.assertIn("Crawl to Safety", self.pages["Death"])
         self.assertIn("same fixed price", self.pages["Currency and trading"])
+
+    def test_patch_1028_scopes_turnip_harvesting_languages_and_unknown_date(self):
+        planting = next(row for row in self.catalog["guides"] if row["title"] == "Planting")
+        harvest = next(row for row in planting["tables"] if row["after"] == 11)
+        self.assertEqual([row[3] for row in harvest["rows"]], ["0", "1", "1", "2", "2"])
+        self.assertIn("Ordinary harvesting is unavailable at the first stage", self.pages["Planting"])
+        self.assertIn("special tile-state overrides remain", self.pages["Planting"])
+        source = next(row for row in self.catalog["acquisition"]["sources"] if row["id"] == "plant-harvesting")
+        turnip = next(row for row in source["rows"] if row["id"] == "harvest-turnip")
+        self.assertIn("zero at the first stage", turnip["probability"]["scope"])
+        self.assertEqual(turnip["quantity"], {"min": 0, "max": 2})
+        self.assertEqual({ref["source"] for ref in turnip["evidence"]}, {"game-data-1028"})
+        self.assertIn("NatureData1-or3-override", turnip["evidence"][1]["key"])
+        self.assertIn("UI file lacks three keys", self.pages["Game mechanics"])
+        self.assertIn("Bestiary file lacks 43 creature-title keys", self.pages["Game mechanics"])
+        self.assertIn("literal word <code>unknown</code>", self.pages["Game mechanics"])
+        self.assertIn("release date is unconfirmed", self.pages["Version 1.0.2.8"])
+        self.assertNotIn("released on", self.pages["Version 1.0.2.8"])
+        self.assertIn("third-person address", self.pages["Version 1.0.2.8"])
 
     def test_construction_action_listing_shows_its_world_sprite(self):
         # Finish Raft is never an {{Item}}, but the Items list still shows its reviewed world sprite.

@@ -7965,16 +7965,16 @@
   "currency": {
     "schema_version": 1,
     "documented_build": {
-      "version": "1.0.2.7",
-      "confirmation": "The official Steam patch announcement of 10 December 2026 and the installed public menu, version check and save writer identify 1.0.2.7.",
+      "version": "1.0.2.8",
+      "confirmation": "The installed public menu, version check and save writer identify 1.0.2.8. No Steam announcement naming this build has been identified; its release date is unconfirmed.",
       "evidence": [
         {
-          "source": "game-data-1027",
+          "source": "game-data-1028",
           "section": "gml_Object_obj_menu_Create_0",
           "key": "versionString"
         },
         {
-          "source": "game-data-1027",
+          "source": "game-data-1028",
           "section": "gml_Object_obj_menu_Step_0",
           "key": "manager_area.versionCheck"
         }
@@ -9561,7 +9561,7 @@
       "Turnip, Cranberry and watercress crops advance through four growth steps and usually need around four to five days away to ripen. Seedlings of Willow, Cypress, Trollgnarl, Elderwort Shrub and Brambles become full-grown plants after about three days away on average, after which they follow the rules in Tree health and chopping.",
       "Crops shrink and eventually disappear on Rift Grass or in deep shade. In Rift-Thorn Mire after the rift has opened, crops stop partway and never fully ripen.",
       "Established crops can seed neighboring tiles that suit them. Cranberries spread readily through suitable shallows, while Turnip and watercress plants spread only now and then.",
-      "Turnip harvests depend on growth stage. Both plant shapes follow the same five-stage sequence: 0, 0, 1, 1 and 2 Turnips. Newly planted or newly spread growth yields nothing if harvested immediately. Green Fingers can add one only when the base harvest already contains an item.",
+      "Turnip harvests depend on growth stage. Both plant shapes follow the same five-stage sequence: 0, 1, 1, 2 and 2 Turnips. Ordinary harvesting is unavailable at the first stage, although the existing special tile-state overrides remain. Newly planted or newly spread growth has no base yield. Green Fingers can add one only when the base harvest already contains an item.",
       "Creepy-Crawlies bonus-insect rolls also require a nonempty base harvest. This applies to Turnips, Calmia Root, Vile Bulbs, Water Lilies, Cranberries, Watercress and Plant Fiber from Ferns. Each roll has a 5% chance per skill rank, with one roll plus another for every three ranks."
     ],
     "related_entities": ["Bramble Seeds", "Elderberry Seeds", "Cranberry Seeds", "Turnip Seeds", "Watercress Seeds", "Willow Seeds", "Cypress Seed Pods", "Trollgnarl Seed Pods", "Willow", "Brambles", "Cypress", "Trollgnarl", "Turnip (nature)", "Cranberry", "Elderwort Shrub", "Simple Shelter"],
@@ -9575,15 +9575,15 @@
         {"source": "game-data-0900", "section": "gml_Object_obj_station_Step_0", "key": "shelter-canopy.Data5.chance0.01"},
         {"source": "game-data-0900", "section": "gml_Object_obj_screenfader_Step_0", "key": "passedHours-cap240.growTick960-per-hour"},
         {"source": "game-data-0900", "section": "gml_GlobalScript_scr_nature", "key": "mgmt_nature_ticker.random-tile-samples.spread-irandom2"},
-        {"source": "game-data-0900", "section": "gml_GlobalScript_scr_nature", "key": "nature_grow.crop-stage4.Hinderance-tree-chance0.35.rift-grass-shrink.Data5-shrink"},
-        {"source": "game-data-0900", "section": "gml_GlobalScript_scr_nature", "key": "nature_get_maxtile.areaType23-stage29-crop-max2-watercress3.mud-cap4"},
+        {"source": "game-data-0900", "section": "gml_GlobalScript_scr_nature", "key": "nature_grow.crop-stage4.Hinderance-tree-chance0.35.rift-grass-shrink.Data5-shrink/nature_get_maxtile.areaType23-stage29-crop-max2-watercress3.mud-cap4"},
+        {"source": "game-data-1027", "section": "gml_GlobalScript_scr_items", "key": "loot_generate.1067.Hinderance150-159.yields[0,0,1,1,2]"},
         {"source": "game-data-0900", "section": "gml_GlobalScript_scr_nature", "key": "nature_spread.case18-chance0.15.case19.case21-chance0.2"},
         {"source": "game-data-0900", "section": "gml_Object_databank_Create_0", "key": "deepTresh.waterTresh.darkestTresh.shallowTresh.dryTresh.mountainTresh.dryestTresh"},
         {"source": "game-data-0955", "section": "gml_GlobalScript_scr_nature", "key": "nature_can_grow.placement/fort164.MAINQUESTSTAGE<=22/natural-chance0.9"},
         {"source": "game-data-0955", "section": "gml_Object_cursor_Draw_73", "key": "seed-placement.nature_can_grow[true]/Hinderance==0"},
-        {"source": "game-data-1027", "section": "gml_GlobalScript_scr_items", "key": "loot_generate.1067.Hinderance150-159.yields[0,0,1,1,2]/positive-push/plant-cases[1067,63,1069,1065,1064,1068,57].nonempty.GreenFingers.CreepyCrawlies"},
-        {"source": "game-data-1027", "section": "gml_GlobalScript_scr_nature", "key": "nature_spread.case18.Hinderance150-or155/nature_grow.case18.modulo5"},
-        {"source": "game-data-1027", "section": "gml_GlobalScript_scr_smartones", "key": "player_interact.obj_search_target.nature18-to1067/generatedHere-empty.loottile_reset.SearchNope"}
+        {"source": "game-data-1028", "section": "gml_GlobalScript_scr_items", "key": "loot_generate.1067.Hinderance150-159.yields[0,1,1,2,2]/positive-push/plant-cases[1067,63,1069,1065,1064,1068,57].nonempty.GreenFingers.CreepyCrawlies"},
+        {"source": "game-data-1028", "section": "gml_GlobalScript_scr_nature", "key": "nature_spread.case18.Hinderance150-or155/nature_grow.case18.modulo5"},
+        {"source": "game-data-1028", "section": "gml_GlobalScript_scr_tiles_autotiling", "key": "tile_is_harvestable.NatureData1-or3-override/nature18.reject150-and155"}
       ],
     "tables": [
       {
@@ -9603,13 +9603,13 @@
       },
       {
         "after": 11,
-        "columns": ["Turnip growth stage (both shapes)", "Base yield in 1.0.2.6", "Base yield from 1.0.2.7"],
+        "columns": ["Turnip growth stage (both shapes)", "Base yield in 1.0.2.6", "Base yield in 1.0.2.7", "Base yield in 1.0.2.8"],
         "rows": [
-          ["New growth", "1", "0"],
-          ["Second stage", "1", "0"],
-          ["Third stage", "1", "1"],
-          ["Fourth stage", "2", "1"],
-          ["Fully grown", "2", "2"]
+          ["New growth", "1", "0", "0"],
+          ["Second stage", "1", "0", "1"],
+          ["Third stage", "1", "1", "1"],
+          ["Fourth stage", "2", "1", "2"],
+          ["Fully grown", "2", "2", "2"]
         ],
         "caption": "Base Turnip quantities before Green Fingers. Growth progresses while you are away; the patch does not change growth timing."
       }

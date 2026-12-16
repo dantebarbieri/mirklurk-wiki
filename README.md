@@ -188,7 +188,7 @@ records the new binary fingerprint and nine changed code entries; all 35
 runtime language files, item stats, recipes, loot and artwork are unchanged.
 The merchant and reader-prose corrections remain intact.
 
-Patch **1.0.2.7**, released on 2026-12-10, is the stable/default reference.
+Patch **1.0.2.7** was released on 2026-12-10.
 It fixes searching and bramble harvesting beneath interactables, connects
 keyboard and controller Drop Item rebinding, and changes both Turnip shapes'
 five-stage harvests to 0, 0, 1, 1 and 2. Shared plant bonus-insect rolls now
@@ -198,10 +198,23 @@ language files, entity definitions, numeric item profiles, recipes, treasure
 tables, merchant rules and artwork remain unchanged. The earlier Drop
 rebinding limitation no longer applies.
 
+Patch **1.0.2.8** is the stable/default reference; its release date is
+unconfirmed because no Steam announcement naming it has been identified.
+Both Turnip shapes now yield 0, 1, 1, 2 and 2 through their five stages;
+ordinary harvesting excludes the first stage, with special tile-state
+overrides preserved. Turkish is available but has UI and creature-title
+coverage gaps; missing shared lookups return `unknown`. One English Clay
+dialogue line changes pronouns. [Provenance](docs/PROVENANCE.md#version-1028-update)
+records seven changed code entries, the binary and English Bestiary
+fingerprints, and five Turkish files. No entities, recipes or art were added.
+The community's Strider page and screenshot remain untouched; the publisher
+continues to skip that human-edited page until a separately verified source
+reconciliation is appropriate.
+
 The reference now contains **107 numeric facts and 368 structured entries**:
 37 quest/journal notes, 89 merchant offers, 101 station-specific recipe
 variants, 94 conditional loot entries, and 47 original algorithm/skill
-summaries. The encyclopedia presentation generates 561 main-namespace pages:
+summaries. The encyclopedia presentation generates 562 main-namespace pages:
 380 stable individual item, being, nature, skill, and damage-type pages,
 54 item-family
 pages, plus workstation articles, topic guides/indexes, the version pages and

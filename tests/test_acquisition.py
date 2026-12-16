@@ -168,7 +168,7 @@ class AcquisitionTests(unittest.TestCase):
         # Prose carries prerequisites too: retain condition, odds_note and probability.scope.
         snapshot = json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n"
         self.assertEqual(hashlib.sha256(snapshot.encode()).hexdigest(),
-                         "0849e43d3e2b41fc6397320cd77c59b78d88a8896cc8c8c5ec41add1433d8e6c")
+                         "f4846e63985a3711e36169440f1311e022984cf17da4a5dc31cc74ecf09787f0")
 
     def test_gathering_quantities_and_insect_distributions_remain_exact(self):
         sources = {source["id"]: source for source in self.catalog["acquisition"]["sources"]}
@@ -177,7 +177,7 @@ class AcquisitionTests(unittest.TestCase):
         rows = [row for source in self.catalog["acquisition"]["sources"] if source["id"] in identities for row in source["rows"]]
         from test_editorial import gameplay_record
         self.assertEqual(hashlib.sha256((json.dumps([gameplay_record(row) for row in rows], sort_keys=True, separators=(",", ":")) + "\n").encode()).hexdigest(),
-                         "252b7b1807fbce59b4545a445ed4d3e29e841e16a829555405c63c44e1f03f64")
+                         "2ae11a6cbf16bf73dae685a4345eed204bb1409999aa374ee87dad45c3332e59")
         for path in ("ground", "berries"):
             insects = [row for row in sources["harvested-insects"]["rows"] if row["id"].startswith("extra-bug-" + path + "-")]
             self.assertEqual(len(insects), 7)
@@ -197,8 +197,8 @@ class AcquisitionTests(unittest.TestCase):
         self.assertIn("one extra-insect check instead of the repeated", self.pages["Creepy-Crawlies"])
         self.assertIn("[[Green Fingers", self.pages["Plant harvesting"])
         self.assertIn("[[Creepy-Crawlies", self.pages["Harvested insects"])
-        self.assertIn("including zero at the first two stages", by_id["harvest-turnip"]["probability"]["scope"])
-        self.assertIn("0, 0, 1, 1 and 2", by_id["harvest-turnip"]["condition"])
+        self.assertIn("including zero at the first stage", by_id["harvest-turnip"]["probability"]["scope"])
+        self.assertIn("0, 1, 1, 2 and 2", by_id["harvest-turnip"]["condition"])
         self.assertIn("nonempty base harvest", by_id["harvest-turnip"]["condition"])
         self.assertIn("nonempty base harvest", self.pages["Harvested insects"])
         self.assertTrue(all("nonempty base yield" in row["condition"] for row in rows

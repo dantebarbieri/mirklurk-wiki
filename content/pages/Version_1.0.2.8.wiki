@@ -1,0 +1,17 @@
+'''Version 1.0.2.8''' follows [[Version 1.0.2.7]]. Its release date is unconfirmed; no Steam announcement naming this version has been identified. This wiki shows 1.0.2.8 values.
+
+== Changes ==
+=== Turnip harvesting ===
+Both [[Turnip (nature)|Turnip]] shapes now yield '''0, 1, 1, 2 and 2''' Turnips through their five growth stages, instead of 0, 0, 1, 1 and 2. Ordinary harvesting is unavailable at the first stage of either shape. Existing special tile-state overrides remain, so this is not an unconditional ban on harvesting every newly grown Turnip. [[Planting]] compares the stages; [[Green Fingers]] and [[Creepy-Crawlies]] still require a nonempty base harvest for their shared plant bonuses.
+
+=== Turkish ===
+Turkish is available in the language menu, with matching menu flags and additional font characters. Coverage is incomplete: its UI file lacks three English keys, and its Bestiary file lacks 43 creature-title keys. The shared text lookup returns the literal word <code>unknown</code> for a missing selected-language key, rather than falling back to English. See [[Game mechanics#Languages|Languages]].
+
+== Fixes ==
+=== Dialogue ===
+A line of [[Magus Clay]]'s English dialogue now uses his customary third-person address for the player.
+
+== Sources ==
+These changes come from a direct comparison with 1.0.2.7, not published patch notes. Item and creature definitions, recipes and item artwork are unchanged.
+
+[[Versions]] | [[Game mechanics]] | [[Main Page]]
