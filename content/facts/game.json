@@ -3,7 +3,7 @@
   "game": {
     "name": "MirkLurk",
     "developer": null,
-    "build": "1.0.2.7",
+    "build": "1.0.2.8",
     "steam_app_id": 3972980
   },
   "sources": [
@@ -864,6 +864,48 @@
       "path": "data.win",
       "sha256": "0cd7760bcb62167a5fa75c7df7a670ea83c0452dd8214d7e7051032af9b05dab",
       "build": "1.0.2.7"
+    },
+    {
+      "id": "game-data-1028",
+      "path": "data.win",
+      "sha256": "22c5f6fb661f9562b02ef569f9b97fad820f11a418567676ee3d9601bea5730a",
+      "build": "1.0.2.8"
+    },
+    {
+      "id": "beings-en-1028",
+      "path": "Languages\\English\\Bestiary.ini",
+      "sha256": "3451d069f9f37b7bad884a79b03748fab7f4adbcabb029305cb9ef72477b3334",
+      "build": "1.0.2.8"
+    },
+    {
+      "id": "beings-tr-1028",
+      "path": "Languages\\Turkish\\Bestiary.ini",
+      "sha256": "f33336d6870b759733e88299a84c326a45e0853e16bc6e480ff6405f9e676264",
+      "build": "1.0.2.8"
+    },
+    {
+      "id": "items-tr-1028",
+      "path": "Languages\\Turkish\\Items.ini",
+      "sha256": "d0d13fe131db4db0f509da15e62460431a706a47273d6b614aea3eefbbeff382",
+      "build": "1.0.2.8"
+    },
+    {
+      "id": "nature-tr-1028",
+      "path": "Languages\\Turkish\\Nature.ini",
+      "sha256": "4182ac9da9faa0ae59d316c36ba478ba05b9b5012b684a4fde124e214470eac7",
+      "build": "1.0.2.8"
+    },
+    {
+      "id": "keys-tr-1028",
+      "path": "Languages\\Turkish\\Keys.ini",
+      "sha256": "55246ace598760a719303f7cadb18d038823fffcc26d199b186e46e59eee9b18",
+      "build": "1.0.2.8"
+    },
+    {
+      "id": "ui-tr-1028",
+      "path": "Languages\\Turkish\\UI.ini",
+      "sha256": "f82fe96784b4f20fd685f7be470fb5264a13d317482fe0da766f4fdc08d0bb5f",
+      "build": "1.0.2.8"
     }
   ],
   "entities": [

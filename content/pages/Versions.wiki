@@ -1,8 +1,10 @@
-'''Versions''' lists the MirkLurk releases this wiki documents, newest first. The latest stable reference is [[Version 1.0.2.7|1.0.2.7]]. Each release has its own announcement history. When only a comparison spanning several releases is available, findings keep that range rather than claiming an exact introduction version.
+'''Versions''' lists the MirkLurk releases this wiki documents, newest first. The latest stable reference is [[Version 1.0.2.8|1.0.2.8]]. Release dates without a supporting announcement remain unconfirmed. When only a comparison spanning several releases is available, findings keep that range rather than claiming an exact introduction version.
 
 <div class="mirklurk-scroll noresize" role="group" tabindex="0" aria-label="Versions (scroll horizontally)" style="max-width:100%;overflow-x:auto;">
 {| class="wikitable"
 ! Version !! Released !! Summary
+|-
+| [[Version 1.0.2.8|1.0.2.8]] || Unconfirmed || Turnip yields and ordinary harvestability, Turkish localization with coverage gaps, and an English dialogue correction.
 |-
 | [[Version 1.0.2.7|1.0.2.7]] || 10 December 2026 || Search and bramble targeting, Drop Item rebinding, Turnip yields and plant bonus-insect eligibility.
 |-
