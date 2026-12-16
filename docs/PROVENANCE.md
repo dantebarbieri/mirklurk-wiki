@@ -1507,7 +1507,7 @@ and filesystem timestamps are not release dates.
 
 The binary adds `game-data-1028`. Seven code entries differ:
 `gml_GlobalScript_scr_items`, `gml_GlobalScript_scr_tiles_autotiling`,
-`gml_Object_obj_menu_Draw_64`, `gml_RoomCC_rm_int_0_Create`,
+`gml_Object_obj_menu_Draw_64`, `gml_Room_rm_int_Create`,
 `gml_GlobalScript_scr_saveload`, `gml_Object_obj_menu_Create_0` and
 `gml_Object_obj_menu_Step_0`. The last three changes are version literals.
 
