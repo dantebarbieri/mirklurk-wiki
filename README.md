@@ -198,8 +198,8 @@ language files, entity definitions, numeric item profiles, recipes, treasure
 tables, merchant rules and artwork remain unchanged. The earlier Drop
 rebinding limitation no longer applies.
 
-Patch **1.0.2.8** is the stable/default reference; its release date is
-unconfirmed because no Steam announcement naming it has been identified.
+Patch **1.0.2.8** has an unconfirmed release date,
+because no Steam announcement naming it has been identified.
 Both Turnip shapes now yield 0, 1, 1, 2 and 2 through their five stages;
 ordinary harvesting excludes the first stage, with special tile-state
 overrides preserved. Turkish is available but has UI and creature-title
@@ -211,18 +211,26 @@ The community's Strider page and screenshot remain untouched; the publisher
 continues to skip that human-edited page until a separately verified source
 reconciliation is appropriate.
 
-The reference now contains **107 numeric facts and 368 structured entries**:
-37 quest/journal notes, 89 merchant offers, 101 station-specific recipe
-variants, 94 conditional loot entries, and 47 original algorithm/skill
-summaries. The encyclopedia presentation generates 562 main-namespace pages:
-380 stable individual item, being, nature, skill, and damage-type pages,
-54 item-family
+Patch **1.0.5.0**, released on 21 December 2026, is the stable/default reference.
+It adds eleven items, cairn map markers, an Ancient Brewery with eight recipes,
+Dark Vision, bat-eye loot and an Ihar shield offer. Controller inventories and
+interior recovery change; Flask of Fire's effective weight becomes 0.35.
+Turkish Bestiary coverage is complete, with three UI keys still missing.
+[Provenance](docs/PROVENANCE.md#version-1050-update) records the source comparison,
+nearest-even price calculation and original-file-preserving artwork additions.
+
+The reference now contains **107 numeric facts and 385 structured entries**:
+37 quest/journal notes, 90 merchant offers, 111 station-specific recipe
+variants, 96 conditional loot entries, and 51 original algorithm/skill
+summaries. The encyclopedia presentation generates 578 main-namespace pages:
+391 stable individual item, being, nature, skill, and damage-type pages,
+56 item-family
 pages, plus workstation articles, topic guides/indexes, the version pages and
 compatibility redirects. Another 125 ordinary MediaWiki category pages support hierarchical
 browsing; the retired Miscellaneous items category redirects to Items.
 
-Supplemental source-scoped profiles preserve **3,182 scalar values**
-in 634 profiles across 345 entities: 283 items, 46 beings, and 16 nature records.
+Supplemental source-scoped profiles preserve **3,259 scalar values**
+in 648 profiles across 356 entities: 294 items, 46 beings, and 16 nature records.
 Their 55 shared property definitions distinguish literal initializer values,
 computed attack-pattern totals, and unresolved runtime effects. Flax and Linen
 have localized names but no reviewed initializer profile; no stats are invented
@@ -253,10 +261,10 @@ image-sizing policy as other artwork. See [author syntax and limits](docs/TEMPLA
 [separate runtime deployment prerequisite](docs/DEPLOYMENT.md). Publication
 fails closed before page edits if the target wiki lacks working Scribunto.
 
-The metadata-only artwork register covers 423 reviewed selections for items,
+The metadata-only artwork register covers 435 reviewed selections for items,
 beings, skills, nature, workstation variants, and ground and area guides.
 Three supplementary NPC-location exteriors and ten overworld sprites
-preserve the existing portraits. 343 records now embed transparent-margin crops
+preserve the existing portraits. 355 records now embed transparent-margin crops
 under `(cropped)` File titles; the original Files are kept. All File titles
 use readable [page-title names](docs/IMAGES.md#file-titles)
 ([details](docs/IMAGES.md#transparent-margin-crops)).

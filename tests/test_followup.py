@@ -70,7 +70,7 @@ class FollowupTests(unittest.TestCase):
     def test_item_pages_open_with_a_generated_one_line_lead(self):
         leads = {
             "Calmia Root": "a crafting material that can be collected or found as random treasure"
-                           " and is used to make <nowiki>Simple Burn Remedy</nowiki>.",
+                           " and is used to make <nowiki>Salve of Wonders</nowiki> and <nowiki>Simple Burn Remedy</nowiki>.",
             "Cranberries": "a consumable that can be collected and is used to make <nowiki>Cranberry Seeds</nowiki>,"
                            " <nowiki>Pleasant Vegetable Soup</nowiki> and <nowiki>Tasty Crab Soup</nowiki>.",
             "Iron Hand Axe": "a weapon that can be bought or found as random treasure.",
@@ -92,7 +92,7 @@ class FollowupTests(unittest.TestCase):
         # Both are re-pinned for readable anchors and title selectors replacing source-ID anchors.
         # Strip only the known mobile wrappers and float clears for this comparison, never for sync.
         digests = {
-            "Items": "5904bc70927f155cecd0ed022c917280ac40b2d386b022c280798a070129f90f",
+            "Items": "4d49aabb664b51b4d561d879014d020a914982210ce27a614843e4df31d2b343",
             "Wooden Recorder": "608b8417a4aa8bc534937f0d9bdc8e138c3f0260d0a53e747a494236ea4858b7",
         }
         for title, digest in digests.items():

@@ -36,7 +36,7 @@ Optional `illustrations` records associate an item, being, nature record, or
 skill with a local title that follows the [File title convention](#file-titles),
 such as `File:Wooden Buckler icon.png`. The encyclopedia
 stores new records in the exact allowlisted `content/facts/illustrations.json`
-with root `{"schema_version": 1, "illustrations": [...]}` and a 512 KiB cap.
+with root `{"schema_version": 1, "illustrations": [...]}` and a 560 KiB cap.
 Non-item workstation illustrations use `station` instead of `entity`, with an
 optional reviewed `variant` ID. The target must exist in the station registry;
 item workstations reuse their entity images. Legacy `game.json` illustration
@@ -561,6 +561,33 @@ The two-file operator import must follow the guarded workflow below,
 including immediate paired pre/post snapshots, shared lock, web freeze,
 dry-run review and exact served-byte/WikiAdmin/credit/history acceptance
 before publication. Prepared metadata does not assert an import occurred.
+
+## Version 1.0.5.0 items, brewery and Campfire
+
+The eleven new inventory icons use their declared frames: 16x48 frames
+32-34, 16x32 frames 38-44 and 16x16 frame 56. Ancient Brewery uses the placed
+workstation's taller frame 17, not a nonexistent portable item icon.
+Campfire's changed 32x32 inventory frame 5 receives new titles
+`File:Campfire icon (1.0.5.0).png` and
+`File:Campfire icon (1.0.5.0, cropped).png`; the earlier originals and their
+history remain untouched. This is not an overwrite or File move.
+
+All thirteen selections are enlarged by min(8, floor(256 / longest native
+side)) using nearest-neighbor after fully transparent pixels are zeroed.
+Alpha-bound crops snap to native pixel boundaries. Independent Pillow and
+System.Drawing decoding checks every uploaded pixel against its native
+source and crop, and a private contact sheet provides visual review.
+Twenty-six individually named PNGs and Summary/Credit sidecars stay outside
+Git. Only those exact manifest entries may be staged for guarded operator
+import; private manifests and contact sheets are not upload candidates.
+
+The active register becomes **435 illustrations and 355 crops**: twelve
+additions plus the amended Campfire selection. The remaining 422 prior
+records are preserved. Edym Pixels attribution and the established
+public-wiki-display permission remain unchanged; no repository asset
+redistribution license is inferred. Import and exact served-byte, credit,
+uploader and history acceptance are prerequisites to content publication,
+not claims established by prepared metadata.
 
 ## Transparent-margin crops
 

@@ -28,19 +28,20 @@ class TesterDocumentationTests(unittest.TestCase):
         before = copy.deepcopy(self.stable)
         pages = build_pages(ROOT, *self.inputs)
         self.assertEqual(self.stable, before)
-        self.assertEqual(self.stable["game"]["build"], "1.0.2.8")
+        self.assertEqual(self.stable["game"]["build"], "1.0.5.0")
         self.assertLessEqual({row["id"] for row in self.tester["data"]["entities"]},
                              {row["id"] for row in self.stable["entities"]})
-        self.assertIn("'''Current version:''' 1.0.2.8", pages["Main Page"])
+        self.assertIn("'''Current version:''' 1.0.5.0", pages["Main Page"])
         self.assertNotIn("== 0.9.9.7 tester ==", pages["Finish Raft"])
         for entity in self.tester["data"]["entities"]:
             text = pages[entity["name"]]
             self.assertNotIn("tester only (next_version_tester)", text)
-            self.assertIn("does not establish merchant stock", text)
-            self.assertNotIn("can be bought", text)
-            self.assertNotIn("crafted, bought", text)
-            self.assertNotIn("Merchants sell", text)
-            self.assertNotIn("New in [[Version 0.9.9.7", text)
+            if entity["id"] == "item-282":
+                self.assertIn("{{:Ihar|view=offers|item=Steel Buckler}}", text)
+            else:
+                self.assertIn("does not establish merchant stock", text)
+                for phrase in ("can be bought", "crafted, bought", "Merchants sell"):
+                    self.assertNotIn(phrase, text)
             self.assertNotIn("0.9.9.7", text)
         self.assertIn("[[Inventory crafting]]", pages["Sturdy Shortbow"])
         self.assertIn("{{Item|Twine|quantity=2}}", pages["Sturdy Shortbow"])

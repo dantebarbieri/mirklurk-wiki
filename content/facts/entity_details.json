@@ -16779,6 +16779,358 @@
       "values": {
         "tile-range": 1.5
       }
+    },
+    {
+      "id": "item-298-initializer",
+      "entity": "item-298",
+      "context": "Literal initializer values. Recipe postprocessing may recalculate item weight and value; skills, condition and runtime actions can further change effective values.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[298].weight/price/stackLimit/apCost/craftCost/craftReturn"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "298"
+        }
+      ],
+      "values": {
+        "initial-weight": 3.0,
+        "initial-price": 0.01,
+        "stack-limit": 1.0,
+        "item-ap-cost": 4.0,
+        "craft-ap-cost": 4.0,
+        "craft-yield": 1.0
+      }
+    },
+    {
+      "id": "item-298-value",
+      "entity": "item-298",
+      "context": "Value after recipe postprocessing, before condition adjustments.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[298].components/price;numeric-ID-order.recipe-postprocessing"
+        }
+      ],
+      "values": {
+        "value": 0.008
+      }
+    },
+    {
+      "id": "item-299-initializer",
+      "entity": "item-299",
+      "context": "Literal initializer values. Recipe postprocessing may recalculate item weight and value; skills, condition and runtime actions can further change effective values.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[299].weight/price/stackLimit/apCost/craftCost/craftReturn"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "299"
+        }
+      ],
+      "values": {
+        "initial-weight": 3.0,
+        "initial-price": 0.01,
+        "stack-limit": 1.0,
+        "item-ap-cost": 4.0,
+        "craft-ap-cost": 4.0,
+        "craft-yield": 1.0
+      }
+    },
+    {
+      "id": "item-299-value",
+      "entity": "item-299",
+      "context": "Value after recipe postprocessing, before condition adjustments.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[299].components/price;numeric-ID-order.recipe-postprocessing"
+        }
+      ],
+      "values": {
+        "value": 0.256
+      }
+    },
+    {
+      "id": "item-300-initializer",
+      "entity": "item-300",
+      "context": "Literal initializer values. Recipe postprocessing may recalculate item weight and value; skills, condition and runtime actions can further change effective values.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[300].weight/price/stackLimit/durabilityMax/apCost/craftCost/craftReturn"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "300"
+        }
+      ],
+      "values": {
+        "initial-weight": 0.2,
+        "initial-price": 7.0,
+        "stack-limit": 3.0,
+        "durability-max": 1.0,
+        "item-ap-cost": 1.4,
+        "craft-ap-cost": 4.0,
+        "craft-yield": 1.0
+      }
+    },
+    {
+      "id": "item-302-initializer",
+      "entity": "item-302",
+      "context": "Literal initializer values. Recipe postprocessing may recalculate item weight and value; skills, condition and runtime actions can further change effective values.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[302].weight/price/stackLimit/durabilityMax/apCost/craftCost/craftReturn"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "302"
+        }
+      ],
+      "values": {
+        "initial-weight": 0.4,
+        "initial-price": 4.5,
+        "stack-limit": 3.0,
+        "durability-max": 1.0,
+        "item-ap-cost": 5.0,
+        "craft-ap-cost": 8.0,
+        "craft-yield": 1.0
+      }
+    },
+    {
+      "id": "item-303-initializer",
+      "entity": "item-303",
+      "context": "Literal initializer values. Recipe postprocessing may recalculate item weight and value; skills, condition and runtime actions can further change effective values.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[303].weight/price/stackLimit/durabilityMax/apCost/craftCost/craftReturn"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "303"
+        }
+      ],
+      "values": {
+        "initial-weight": 0.45,
+        "initial-price": 20.0,
+        "stack-limit": 3.0,
+        "durability-max": 1.0,
+        "item-ap-cost": 0.0,
+        "craft-ap-cost": 4.0,
+        "craft-yield": 1.0
+      }
+    },
+    {
+      "id": "item-304-initializer",
+      "entity": "item-304",
+      "context": "Literal initializer values. Recipe postprocessing may recalculate item weight and value; skills, condition and runtime actions can further change effective values.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[304].weight/price/stackLimit/durabilityMax/apCost/craftCost/craftReturn"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "304"
+        }
+      ],
+      "values": {
+        "initial-weight": 0.2,
+        "initial-price": 2.0,
+        "stack-limit": 3.0,
+        "durability-max": 1.0,
+        "item-ap-cost": 1.0,
+        "craft-ap-cost": 4.0,
+        "craft-yield": 1.0
+      }
+    },
+    {
+      "id": "item-305-initializer",
+      "entity": "item-305",
+      "context": "Literal initializer values. Recipe postprocessing may recalculate item weight and value; skills, condition and runtime actions can further change effective values.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[305].weight/price/stackLimit/durabilityMax/apCost/craftCost/craftReturn"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "305"
+        }
+      ],
+      "values": {
+        "initial-weight": 0.2,
+        "initial-price": 2.0,
+        "stack-limit": 3.0,
+        "durability-max": 1.0,
+        "item-ap-cost": 1.6,
+        "craft-ap-cost": 4.0,
+        "craft-yield": 1.0
+      }
+    },
+    {
+      "id": "item-306-initializer",
+      "entity": "item-306",
+      "context": "Literal initializer values. Recipe postprocessing may recalculate item weight and value; skills, condition and runtime actions can further change effective values.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[306].weight/price/stackLimit/craftCost/craftReturn/extraDamage"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "306"
+        }
+      ],
+      "values": {
+        "initial-weight": 0.1,
+        "initial-price": 0.6,
+        "stack-limit": 20.0,
+        "craft-ap-cost": 7.0,
+        "craft-yield": 4.0,
+        "extra-damage": 3.4
+      }
+    },
+    {
+      "id": "item-307-initializer",
+      "entity": "item-307",
+      "context": "Literal initializer values. Recipe postprocessing may recalculate item weight and value; skills, condition and runtime actions can further change effective values.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[307].weight/price/stackLimit/durabilityMax/apCost/craftCost/craftReturn"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "307"
+        }
+      ],
+      "values": {
+        "initial-weight": 0.25,
+        "initial-price": 10.0,
+        "stack-limit": 3.0,
+        "durability-max": 1.0,
+        "item-ap-cost": 1.6,
+        "craft-ap-cost": 2.0,
+        "craft-yield": 1.0
+      }
+    },
+    {
+      "id": "item-308-initializer",
+      "entity": "item-308",
+      "context": "Literal initializer values. Recipe postprocessing may recalculate item weight and value; skills, condition and runtime actions can further change effective values.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[308].weight/price/stackLimit/durabilityMax/apCost/hungerGain/sicknessRisk"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "308"
+        }
+      ],
+      "values": {
+        "initial-weight": 0.08,
+        "initial-price": 1.0,
+        "stack-limit": 4.0,
+        "durability-max": 1.0,
+        "item-ap-cost": 1.4,
+        "satiation-gain": 0.05,
+        "sickness-risk": 0.75
+      }
+    },
+    {
+      "id": "item-309-initializer",
+      "entity": "item-309",
+      "context": "Literal initializer values. Recipe postprocessing may recalculate item weight and value; skills, condition and runtime actions can further change effective values.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[309].weight/price/stackLimit/durabilityMax/apCost/craftCost/craftReturn"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "309"
+        }
+      ],
+      "values": {
+        "initial-weight": 0.4,
+        "initial-price": 2.5,
+        "stack-limit": 3.0,
+        "durability-max": 1.0,
+        "item-ap-cost": 1.6,
+        "craft-ap-cost": 2.0,
+        "craft-yield": 1.0
+      }
+    },
+    {
+      "id": "item-306-equip-cost",
+      "entity": "item-306",
+      "context": "Base equip action cost after item initialization. The inventory footprint, not the current attack cost, determines this value.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[306].sprite/type;postprocessing.width/height/equipCost"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "item_is_equippable"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "spr_ui_items16x48",
+          "key": "width/height"
+        }
+      ],
+      "values": {
+        "equip-ap-cost": 1.2
+      }
     }
   ],
   "grids": [

@@ -43,6 +43,7 @@ PAGE_FILES = {
     "Version 1.0.2.6": "Version_1.0.2.6.wiki",
     "Version 1.0.2.7": "Version_1.0.2.7.wiki",
     "Version 1.0.2.8": "Version_1.0.2.8.wiki",
+    "Version 1.0.5.0": "Version_1.0.5.0.wiki",
     "Achievements": "Achievements.wiki",
     "Versions": "Versions.wiki",
 }
@@ -66,7 +67,7 @@ ENTRY_PAGES = {
     "loot": "Loot tables",
 }
 ALGORITHM_PAGES = {"Weather", "Level progression", "World generation", *RESEARCH_PAGE_REDIRECTS, "Skills", "Crafting", "Loot tables",
-                   "Achievements", "Controls", "Finish Raft", "Fern", "Willow", "Cypress", "Trollgnarl", "Elderwort Shrub"}
+                   "Achievements", "Controls", "Placing objects", "Areas", "Finish Raft", "Fern", "Willow", "Cypress", "Trollgnarl", "Elderwort Shrub"}
 CATEGORY_PAGES = {
     "item": "Items",
     "being": "Bestiary",
@@ -85,7 +86,7 @@ MECHANIC_GUIDE_TITLES = {
     "Planting", "Terrain", "Soil", "Grassy ground", "Sand", "Mud", "Stone ground", "Goo", "Dock planks",
     "Slopes", "Shallow water", "Medium water", "Deep water", "Interior floors", "Areas", "Fort Solid Shorehold", "Common Bog", "Withered Mire",
     "Drowned Fen", "Broken Fen", "Savage Mirk", "Sunken Ancient Ruins", "Rift-Thorn Mire", "Vast Waters",
-    "Controls", "Difficulty", "Death", "Combat basics",
+    "Controls", "Difficulty", "Death", "Combat basics", "Dark Vision",
 }
 HEALTH_ARMOR_ICONS = {
     1: ("File:Armor shield (bronze).png", "Bronze"),
@@ -95,7 +96,7 @@ HEALTH_ARMOR_ICONS = {
 # Reader-visible names (File titles, anchors, view parameters) use page titles, never source IDs.
 SOURCE_ID = re.compile(r"\b(?:being|item|nature|skill|skill-group|damage-class)-\d", re.IGNORECASE)
 FILE_TITLE = r"File:[A-Z][A-Za-z0-9 _.,'()-]{0,119}"
-MAX_FACTS_BYTES = 672 * 1024
+MAX_FACTS_BYTES = 704 * 1024
 IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9_.-]{0,79}\Z")
 
 

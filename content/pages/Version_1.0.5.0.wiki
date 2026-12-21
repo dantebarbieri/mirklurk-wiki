@@ -1,0 +1,34 @@
+'''Version 1.0.5.0''' is the patch released on 21 December 2026, following [[Version 1.0.2.8]]. This wiki shows 1.0.5.0 values.
+
+'''Location and story spoilers follow.'''
+
+== New content ==
+=== Cairns ===
+[[Simple Cairn]] and [[Distinct Cairn]] can mark an existing local map. Simple Cairn needs high ground, described as two slopes up; Distinct Cairn has no additional height test. Both still follow normal object-placement restrictions. Dismantling returns their ingredients.
+
+=== Ancient brewing ===
+An [[Ancient Brewery]] can appear in eligible, newly generated ruin interiors. It is not added to an already generated area. Its eight recipes make [[Ancient Energy]], [[Flask of Ancient Flames]], [[Time Bender's Brew]], [[Ancient Antidote]], [[Potion of Silt Blood]], [[Poison Arrow IV]], [[Sight of the Scaalmyr]] and [[Salve of Wonders]].
+
+[[Dark Vision]] increases the minimum viewing radius in darkness. Sight of the Scaalmyr supplies 30 turns; eating an [[Intact Bat Eye]] supplies 8-16 turns.
+
+== Changes ==
+=== Trading, loot and item weight ===
+Not in the patch notes: [[Ihar]] now sells the [[Steel Buckler]]. [[Mirkfang]] and [[Giant Mirkfang]] can leave Intact Bat Eyes. Eyes can also occur in the less-restricted corpse treasure pools described on [[Random treasure]].
+
+Not in the patch notes: [[Flask of Fire]] now weighs 0.35 per full item instead of the previous effective 0.17. Its listed base weight has not changed; thrown items are now exempt from the crafting-weight calculation. The [[Campfire]] inventory icon has changed.
+
+=== Controls and sound ===
+[[Controls|Controller inventory navigation]] now snaps toward inventory cell centers. Removing bleeding has its own sound; new brewing and effect sounds accompany the additions.
+
+=== Turkish ===
+Not in the patch notes: Turkish Bestiary coverage is complete against the English keys, including the missing creature titles and two corrected placeholders. Its UI file still lacks three English keys. See [[Game mechanics#Languages|Languages]].
+
+== Fixes ==
+The controller search and examine prompt now displays the assigned controller binding. Interior path handling and recovery of some saved positions inside walls have changed; see [[Areas]]. The camera also has a recovery check for invalid coordinates.
+
+The official notes report a quick-key save fix and a fix for a black screen after minimizing during a transition. The comparison with 1.0.2.8 does not identify a new quick-key persistence change, and the camera check alone does not establish recovery from every transition failure.
+
+== Sources ==
+[https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463746759 Official Steam announcement], posted at 08:06 UTC on 21 December 2026, and a direct comparison of the public 1.0.2.8 and 1.0.5.0 builds. The announcement names eleven new items; Ancient Brewery is a station, not a twelfth portable item.
+
+[[Versions]] | [[Game mechanics]] | [[Main Page]]

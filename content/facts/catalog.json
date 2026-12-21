@@ -55,6 +55,44 @@
         {"source": "game-data", "section": "gml_Object_obj_projectile_Destroy_0", "key": "thrown[253].attack_from_nature[5,18,true]/impact-radius[32]"},
         {"source": "game-data", "section": "gml_GlobalScript_scr_basic_useful", "key": "attack_from_nature.arg3/hpgrid[1]/attack_lands"}
       ]
+    },
+    {
+      "entity": "item-306",
+      "damage_type": "Poison",
+      "delivery": "ammunition",
+      "summary": "Changes the bow attack to Poison.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_obj_projectile_Step_0",
+          "key": "ammoIndex[306].dmgClass/ammoDat.extraDamage/minD/maxD/extraDmg"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_ai_related",
+          "key": "being_attacks_target.extraDmg-per-positive-pattern-cell"
+        }
+      ]
+    },
+    {
+      "entity": "item-302",
+      "damage_type": "Fire",
+      "delivery": "thrown",
+      "summary": "The flask's impact delivers 10 fire damage to beings within a 2-tile radius. This thrown effect bypasses armor on its selected healthy cell, unlike an ordinary direct fire weapon hit.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_obj_projectile_Destroy_0",
+          "key": "thrown[302].attack_from_nature[10,18,true]/impact-radius[32]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "attack_from_nature.arg3/hpgrid[1]/attack_lands"
+        }
+      ]
     }
   ],
   "taxonomy": {
@@ -197,7 +235,8 @@
           "War Mace",
           "Hand Sickle",
           "Sturdy Shortbow",
-          "Flint Axe"
+          "Flint Axe",
+          "Flask of Ancient Flames"
         ]
       },
       {
@@ -292,7 +331,14 @@
           "Grilled Bat Meat"
         ,
           "Spider Meat",
-          "Grilled Spider Meat"
+          "Grilled Spider Meat",
+          "Ancient Energy",
+          "Time Bender's Brew",
+          "Ancient Antidote",
+          "Potion of Silt Blood",
+          "Sight of the Scaalmyr",
+          "Intact Bat Eye",
+          "Salve of Wonders"
         ]
       },
       {
@@ -380,7 +426,9 @@
           "Canopy (3x3 tiles)",
           "Furhide Bedroll",
           "Improvised Bedroll",
-          "Storage Chest"
+          "Storage Chest",
+          "Simple Cairn",
+          "Distinct Cairn"
         ],
         "summary": "Camp equipment, workstations and building supplies."
       },
@@ -394,7 +442,8 @@
           "Flinthead Arrow",
           "Poison Arrow",
           "Poison Arrow II",
-          "Poison Arrow III"
+          "Poison Arrow III",
+          "Poison Arrow IV"
         ]
       },
       {
@@ -635,7 +684,10 @@
           "Minor Wound Salve",
           "Simple Burn Remedy",
           "Improvised Bandage",
-          "Bandage"
+          "Bandage",
+          "Ancient Antidote",
+          "Potion of Silt Blood",
+          "Salve of Wonders"
         ]
       },
       {
@@ -688,7 +740,8 @@
           "Grilled Bat Meat"
         ,
           "Spider Meat",
-          "Grilled Spider Meat"
+          "Grilled Spider Meat",
+          "Intact Bat Eye"
         ]
       },
       {
@@ -733,7 +786,8 @@
                                                                                                                                                                                                                                                                                                                 ,
                                                                                                                                                                                                                                                                                                                   "Iron Shield",
                                                                                                                                                                                                                                                                                                                   "Steel Buckler",
-                                                                                                                                                                                                                                                                                                                  "Wooden Shield"
+                                                                                                                                                                                                                                                                                                                  "Wooden Shield",
+          "Poison Arrow IV"
                                                                                                                                                                                                                                                                                                                 ],
         "confidence": "inferred",
         "evidence": [
@@ -957,9 +1011,15 @@
         "index": "Items",
         "parents": ["Weapons", "Consumables"],
         "summary": "Poison and fire flasks with effects on impact.",
-        "members": ["Gurb's Flask of Vileness", "Flask of Fire"],
+        "members": ["Gurb's Flask of Vileness", "Flask of Fire",
+          "Flask of Ancient Flames"],
         "confidence": "inferred",
-        "evidence": [{"source": "game-data", "section": "gml_Object_obj_projectile_Destroy_0", "key": "thrown[251,253].impact-effects"}]
+        "evidence": [{"source": "game-data", "section": "gml_Object_obj_projectile_Destroy_0", "key": "thrown[251,253].impact-effects"},
+          {
+            "source": "game-data-1050",
+            "section": "gml_GlobalScript_scr_basic_useful",
+            "key": "player_item_consume.index300/303/304/305/307/308/309"
+          }]
       },
       {
         "title": "Poison weapons",
@@ -979,7 +1039,8 @@
         "parents": ["Food and drink"],
         "summary": "Raw meat, eggs and edible small creatures, including live insects. Some cause sickness.",
         "members": ["Large Maggot", "Large Beetle", "Frog", "Crab Meat", "Bug Meat", "Snake Meat", "Egg", "Strange Glowing Bug", "Vile Meat", "Toadkin Meat", "Cave Creeper", "Wakebug", "Baby Firelouse", "Bursthopper", "Firefly", "Bat Meat",
-                                                                                                                                                                                                                                                 "Spider Meat"
+                                                                                                                                                                                                                                                 "Spider Meat",
+          "Intact Bat Eye"
                                                                                                                                                                                                                                                ]
       },
       {
@@ -1032,10 +1093,18 @@
         "title": "Restorative tonics",
         "index": "Items",
         "parents": ["Consumables"],
-        "summary": "Tonics such as Wayfarer's Vigor that restore survival meters.",
-        "members": ["Wayfarer's Vigor"],
+        "summary": "Tonics and brews with temporary effects or resource restoration.",
+        "members": ["Wayfarer's Vigor",
+          "Ancient Energy",
+          "Time Bender's Brew",
+          "Sight of the Scaalmyr"],
         "confidence": "inferred",
-        "evidence": [{"source": "game-data", "section": "gml_GlobalScript_scr_basic_useful", "key": "player_item_consume[176]"}]
+        "evidence": [{"source": "game-data", "section": "gml_GlobalScript_scr_basic_useful", "key": "player_item_consume[176]"},
+          {
+            "source": "game-data-1050",
+            "section": "gml_GlobalScript_scr_basic_useful",
+            "key": "player_item_consume.index300/303/304/305/307/308/309"
+          }]
       },
       {
         "title": "Wood and bark",
@@ -1106,7 +1175,8 @@
           "Firefly",
           "Bat Meat"
         ,
-          "Spider Meat"
+          "Spider Meat",
+          "Strange Glowing Bug"
         ]
       },
       {
@@ -3159,6 +3229,61 @@
     {
       "entity": "item-297",
       "title": "Flint Axe",
+      "aliases": []
+    },
+    {
+      "entity": "item-298",
+      "title": "Simple Cairn",
+      "aliases": []
+    },
+    {
+      "entity": "item-299",
+      "title": "Distinct Cairn",
+      "aliases": []
+    },
+    {
+      "entity": "item-300",
+      "title": "Ancient Energy",
+      "aliases": []
+    },
+    {
+      "entity": "item-302",
+      "title": "Flask of Ancient Flames",
+      "aliases": []
+    },
+    {
+      "entity": "item-303",
+      "title": "Time Bender's Brew",
+      "aliases": []
+    },
+    {
+      "entity": "item-304",
+      "title": "Ancient Antidote",
+      "aliases": []
+    },
+    {
+      "entity": "item-305",
+      "title": "Potion of Silt Blood",
+      "aliases": []
+    },
+    {
+      "entity": "item-306",
+      "title": "Poison Arrow IV",
+      "aliases": []
+    },
+    {
+      "entity": "item-307",
+      "title": "Sight of the Scaalmyr",
+      "aliases": []
+    },
+    {
+      "entity": "item-308",
+      "title": "Intact Bat Eye",
+      "aliases": []
+    },
+    {
+      "entity": "item-309",
+      "title": "Salve of Wonders",
       "aliases": []
     }
   ],
@@ -6472,6 +6597,48 @@
           "key": "CRAFTINDEX171.mutate-existing-station-to171/image1/clear-menu/exit-before-item-receive"
         }
       ]
+    },
+    {
+      "id": "ancient-brewery",
+      "title": "Ancient Brewery",
+      "entity": null,
+      "methods": [
+        "Ancient Brewery"
+      ],
+      "summary": "A permanent station offering eight advanced recipes in eligible, newly generated ruin interiors.",
+      "acquisition": "Explore newly generated ruin interiors. Outside the active stage-eight quest branch, either ordinary ruin-interior type has a 37.5% brewery roll. Already generated areas are not retrofitted.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_mapcreations",
+          "key": "dungeonlike_areas.area20/21.quest/chance0.375/station301"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_manager_area_Alarm_2",
+          "key": "saved-Ygrid.early-exit"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_obj_station_Alarm_0",
+          "key": "station301.localMenu"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_psynch.station301.activeTurns/CM.item[300,302,303,304,305,306,307,309]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_smartones",
+          "key": "station_turnpass.activeTurns<infiniteFlame"
+        }
+      ],
+      "notes": [
+        "The station stays active without ordinary fuel depletion. Its recipes still require ingredients and crafting AP.",
+        "It is a discovered workstation, not an item that can be carried or crafted."
+      ]
     }
   ],
   "merchant_profiles": [
@@ -7867,7 +8034,115 @@
       {"entity": "item-294", "value": 3.5, "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[294].price;postprocessing.price"}]},
       {"entity": "item-295", "value": 4, "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[295].price;postprocessing.price"}]},
       {"entity": "item-296", "value": 4.25, "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[296].price;postprocessing.price"}]},
-      {"entity": "item-110", "value": 3.5, "confidence": "inferred", "evidence": [{"source": "game-data-1025", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[110].price;postprocessing.price"}]}
+      {"entity": "item-110", "value": 3.5, "confidence": "inferred", "evidence": [{"source": "game-data-1025", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[110].price;postprocessing.price"}]},
+      {
+        "entity": "item-300",
+        "value": 7.0,
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "source": "game-data-1050",
+            "section": "gml_Object_databank_Alarm_1",
+            "key": "itemDB[300].price;numeric-ID-order.recipe-postprocessing"
+          }
+        ]
+      },
+      {
+        "entity": "item-302",
+        "value": 4.5,
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "source": "game-data-1050",
+            "section": "gml_Object_databank_Alarm_1",
+            "key": "itemDB[302].price;numeric-ID-order.recipe-postprocessing"
+          }
+        ]
+      },
+      {
+        "entity": "item-303",
+        "value": 20.0,
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "source": "game-data-1050",
+            "section": "gml_Object_databank_Alarm_1",
+            "key": "itemDB[303].price;numeric-ID-order.recipe-postprocessing"
+          }
+        ]
+      },
+      {
+        "entity": "item-304",
+        "value": 2.0,
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "source": "game-data-1050",
+            "section": "gml_Object_databank_Alarm_1",
+            "key": "itemDB[304].price;numeric-ID-order.recipe-postprocessing"
+          }
+        ]
+      },
+      {
+        "entity": "item-305",
+        "value": 2.0,
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "source": "game-data-1050",
+            "section": "gml_Object_databank_Alarm_1",
+            "key": "itemDB[305].price;numeric-ID-order.recipe-postprocessing"
+          }
+        ]
+      },
+      {
+        "entity": "item-306",
+        "value": 0.6,
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "source": "game-data-1050",
+            "section": "gml_Object_databank_Alarm_1",
+            "key": "itemDB[306].price;numeric-ID-order.recipe-postprocessing"
+          }
+        ]
+      },
+      {
+        "entity": "item-307",
+        "value": 10.0,
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "source": "game-data-1050",
+            "section": "gml_Object_databank_Alarm_1",
+            "key": "itemDB[307].price;numeric-ID-order.recipe-postprocessing"
+          }
+        ]
+      },
+      {
+        "entity": "item-308",
+        "value": 1.0,
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "source": "game-data-1050",
+            "section": "gml_Object_databank_Alarm_1",
+            "key": "itemDB[308].price;numeric-ID-order.recipe-postprocessing"
+          }
+        ]
+      },
+      {
+        "entity": "item-309",
+        "value": 2.5,
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "source": "game-data-1050",
+            "section": "gml_Object_databank_Alarm_1",
+            "key": "itemDB[309].price;numeric-ID-order.recipe-postprocessing"
+          }
+        ]
+      }
     ],
     "covered_offers": [
       "merchant-8-item-85",
@@ -7958,23 +8233,24 @@
       "merchant-36-item-267",
       "merchant-36-item-274",
       "merchant-36-item-273",
-      "merchant-36-item-262"
+      "merchant-36-item-262",
+      "merchant-33-item-282"
     ],
     "unresolved_offers": []
   },
   "currency": {
     "schema_version": 1,
     "documented_build": {
-      "version": "1.0.2.8",
-      "confirmation": "The installed public menu, version check and save writer identify 1.0.2.8. No Steam announcement naming this build has been identified; its release date is unconfirmed.",
+      "version": "1.0.5.0",
+      "confirmation": "The official Steam announcement of 21 December 2026 and the installed public menu and version check identify 1.0.5.0.",
       "evidence": [
         {
-          "source": "game-data-1028",
+          "source": "game-data-1050",
           "section": "gml_Object_obj_menu_Create_0",
           "key": "versionString"
         },
         {
-          "source": "game-data-1028",
+          "source": "game-data-1050",
           "section": "gml_Object_obj_menu_Step_0",
           "key": "manager_area.versionCheck"
         }
@@ -12249,6 +12525,43 @@
         },
         {"source": "game-data-1010", "section": "gml_GlobalScript_scr_items", "key": "item_is_shield[280,282,283]"}
       ]
+    },
+    {
+      "title": "Dark Vision",
+      "section_titles": [
+        "Sources",
+        "Duration and visibility"
+      ],
+      "paragraphs": [
+        "Sight of the Scaalmyr grants 30 turns of Dark Vision. Eating an Intact Bat Eye grants a uniformly chosen 8-16 turns, even if the food causes sickness.",
+        "Durations add to the existing timer, which decreases by one per turn and is saved with the player. In darkness the effect sets a minimum viewing radius of 72 coordinate units, or 4.5 tiles; stronger ambient or carried light can increase the actual radius."
+      ],
+      "related_entities": [
+        "Sight of the Scaalmyr",
+        "Intact Bat Eye"
+      ],
+      "related_pages": [
+        "Health and armor",
+        "Foods"
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_item_consume.index307/308;player_endturn.darksightTime;player_get_viewradius.max72"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_saveload",
+          "key": "saveplayer/loadplayer.darksightTime.guarded"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "AE32.ceil-darksightTime"
+        }
+      ]
     }
   ],
   "item_effects": [
@@ -12892,7 +13205,12 @@
   ,
     {"entity": "item-280", "paragraphs": ["This item has no crafting recipe in its definition. Its declared value alone does not establish merchant stock; random treasure still applies its usual eligibility checks and value budgets.", "Equip it in your active off hand for its 12% base block chance. Shield Savant adds 2.5 percentage points per rank; blocking is a chance, not a guarantee.", "Version 1.0.1.0 fixes this shield's recognition for blocking. Its base chance was already defined in 1.0.0.0, but it was omitted from the shield check and could not provide player blocking through that check. The patch does not increase its stats. A successful block stops the whole attack and uses the existing shield durability-loss rules."], "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[280].type/weight/price/durabilityMax/stackLimit/blockChance/armor/sparkChance/equipCost"}, {"source": "items-en-1000", "section": "ItemTitles", "key": "280"}, {"source": "game-data-1000", "section": "gml_GlobalScript_scr_items", "key": "treasure_get_lootarray.irandom(296)/NONLOOTABLE/type/price"}, {"source": "game-data-1010", "section": "gml_GlobalScript_scr_items", "key": "item_is_shield[280]"}, {"source": "game-data-1010", "section": "gml_GlobalScript_scr_basic_useful", "key": "player_get_block.equipped21/dat.blockChance/fighterSkills[4]*0.025"}, {"source": "game-data-1010", "section": "gml_GlobalScript_scr_ai_related", "key": "being_blocks_attack.player/durability"}]},
     {"entity": "item-281", "paragraphs": ["This item has no crafting recipe in its definition. Its declared value alone does not establish merchant stock; random treasure still applies its usual eligibility checks and value budgets."], "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[281].type/weight/price/durabilityMax/stackLimit/armor/insulation/waterproof/sparkChance/equipCost"}, {"source": "items-en-1000", "section": "ItemTitles", "key": "281"}, {"source": "game-data-1000", "section": "gml_GlobalScript_scr_items", "key": "treasure_get_lootarray.irandom(296)/NONLOOTABLE/type/price"}]},
-    {"entity": "item-282", "paragraphs": ["This item has no crafting recipe in its definition. Its declared value alone does not establish merchant stock; random treasure still applies its usual eligibility checks and value budgets.", "Equip it in your active off hand for its 8% base block chance. Shield Savant adds 2.5 percentage points per rank; blocking is a chance, not a guarantee.", "Version 1.0.1.0 fixes this shield's recognition for blocking. Its base chance was already defined in 1.0.0.0, but it was omitted from the shield check and could not provide player blocking through that check. The patch does not increase its stats. A successful block stops the whole attack and uses the existing shield durability-loss rules."], "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[282].type/weight/price/durabilityMax/stackLimit/blockChance/armor/sparkChance/equipCost"}, {"source": "items-en-1000", "section": "ItemTitles", "key": "282"}, {"source": "game-data-1000", "section": "gml_GlobalScript_scr_items", "key": "treasure_get_lootarray.irandom(296)/NONLOOTABLE/type/price"}, {"source": "game-data-1010", "section": "gml_GlobalScript_scr_items", "key": "item_is_shield[282]"}, {"source": "game-data-1010", "section": "gml_GlobalScript_scr_basic_useful", "key": "player_get_block.equipped21/dat.blockChance/fighterSkills[4]*0.025"}, {"source": "game-data-1010", "section": "gml_GlobalScript_scr_ai_related", "key": "being_blocks_attack.player/durability"}]},
+    {"entity": "item-282", "paragraphs": ["Sold by Ihar and also eligible for random treasure rolls under the usual value-budget rules. It has no crafting recipe.", "Equip it in your active off hand for its 8% base block chance. Shield Savant adds 2.5 percentage points per rank; blocking is a chance, not a guarantee.", "Version 1.0.1.0 fixes this shield's recognition for blocking. Its base chance was already defined in 1.0.0.0, but it was omitted from the shield check and could not provide player blocking through that check. The patch does not increase its stats. A successful block stops the whole attack and uses the existing shield durability-loss rules."], "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[282].type/weight/price/durabilityMax/stackLimit/blockChance/armor/sparkChance/equipCost"}, {"source": "items-en-1000", "section": "ItemTitles", "key": "282"}, {"source": "game-data-1000", "section": "gml_GlobalScript_scr_items", "key": "treasure_get_lootarray.irandom(296)/NONLOOTABLE/type/price"}, {"source": "game-data-1010", "section": "gml_GlobalScript_scr_items", "key": "item_is_shield[282]"}, {"source": "game-data-1010", "section": "gml_GlobalScript_scr_basic_useful", "key": "player_get_block.equipped21/dat.blockChance/fighterSkills[4]*0.025"}, {"source": "game-data-1010", "section": "gml_GlobalScript_scr_ai_related", "key": "being_blocks_attack.player/durability"},
+      {
+        "source": "game-data-1050",
+        "section": "gml_GlobalScript_scr_menu_related",
+        "key": "menu_add.trade.vendor[33].item[282]"
+      }]},
     {"entity": "item-283", "paragraphs": ["This item has no crafting recipe in its definition. Its declared value alone does not establish merchant stock; random treasure still applies its usual eligibility checks and value budgets.", "Equip it in your active off hand for its 12% base block chance. Shield Savant adds 2.5 percentage points per rank; blocking is a chance, not a guarantee.", "Version 1.0.1.0 fixes this shield's recognition for blocking. Its base chance was already defined in 1.0.0.0, but it was omitted from the shield check and could not provide player blocking through that check. The patch does not increase its stats. A successful block stops the whole attack and uses the existing shield durability-loss rules."], "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[283].type/weight/price/durabilityMax/stackLimit/blockChance/armor/equipCost"}, {"source": "items-en-1000", "section": "ItemTitles", "key": "283"}, {"source": "game-data-1000", "section": "gml_GlobalScript_scr_items", "key": "treasure_get_lootarray.irandom(296)/NONLOOTABLE/type/price"}, {"source": "game-data-1010", "section": "gml_GlobalScript_scr_items", "key": "item_is_shield[283]"}, {"source": "game-data-1010", "section": "gml_GlobalScript_scr_basic_useful", "key": "player_get_block.equipped21/dat.blockChance/fighterSkills[4]*0.025"}, {"source": "game-data-1010", "section": "gml_GlobalScript_scr_ai_related", "key": "being_blocks_attack.player/durability"}]},
     {"entity": "item-288", "paragraphs": ["This item has no crafting recipe in its definition. Its declared value alone does not establish merchant stock; random treasure still applies its usual eligibility checks and value budgets.", "Its base attack uses Blunt damage. The pattern shows potential per-cell damage, not guaranteed damage to a target."], "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[288].type/weight/price/durabilityMax/stackLimit/damageClass/apCost/attackPattern/tileRange/sparkChance/equipCost"}, {"source": "items-en-1000", "section": "ItemTitles", "key": "288"}, {"source": "game-data-1000", "section": "gml_GlobalScript_scr_items", "key": "treasure_get_lootarray.irandom(296)/NONLOOTABLE/type/price"}]},
     {"entity": "item-289", "paragraphs": ["This item has no crafting recipe in its definition. Its declared value alone does not establish merchant stock; random treasure still applies its usual eligibility checks and value budgets.", "Its base attack uses Force damage. The pattern shows potential per-cell damage, not guaranteed damage to a target."], "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[289].type/weight/price/durabilityMax/stackLimit/damageClass/apCost/attackPattern/tileRange/chopMod/cutMod/sparkChance/equipCost"}, {"source": "items-en-1000", "section": "ItemTitles", "key": "289"}, {"source": "game-data-1000", "section": "gml_GlobalScript_scr_items", "key": "treasure_get_lootarray.irandom(296)/NONLOOTABLE/type/price"}]},
@@ -12964,6 +13282,247 @@
           "source": "game-data-1018",
           "section": "gml_Object_obj_station_Step_0",
           "key": "index240.chance0.01/Data0-or-2-to5"
+        }
+      ]
+    },
+    {
+      "entity": "item-298",
+      "paragraphs": [
+        "Marks an already created local map in pale ivory when placed high enough: the description calls this two slopes up. Ordinary placement restrictions still apply.",
+        "Dismantling returns eight Rocks. Placement has a 4 AP base cost; the dismantle menu displays 4 AP but the direct dismantle branch does not charge it.",
+        "Recipe postprocessing gives a full item's weight as 1.12, rather than the listed base weight of 3."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_smartones",
+          "key": "area_map_add_special.currMap/index298/299/dryestTresh"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_cursor_Draw_73",
+          "key": "placement.canPlace/distance56/player_ap_lose"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "dismantle.cairn.refunds/no-AP-call"
+        }
+      ]
+    },
+    {
+      "entity": "item-299",
+      "paragraphs": [
+        "Marks an already created local map in orange, without Simple Cairn's additional height requirement. Normal placement restrictions still apply.",
+        "Dismantling returns seven Rocks and one Drake Jasper. Placement has a 4 AP base cost; the dismantle menu displays 4 AP but the direct dismantle branch does not charge it.",
+        "Recipe postprocessing gives a full item's weight as 1.12 and value as 0.256 silver. The value calculation uses the game's nearest-even rounding."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_smartones",
+          "key": "area_map_add_special.currMap/index298/299/dryestTresh"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_cursor_Draw_73",
+          "key": "placement.canPlace/distance56/player_ap_lose"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "dismantle.cairn.refunds/no-AP-call"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[299].components;recipe-postprocessing.round"
+        }
+      ]
+    },
+    {
+      "entity": "item-300",
+      "paragraphs": [
+        "Drinking Ancient Energy adds 40 turns to the same stamina-restoring effect used by Wayfarer's Vigor. It restores 12 percentage points of stamina each turn while active; repeated doses extend the timer.",
+        "Recipe postprocessing gives a full item's weight as 0.92, rather than the listed base weight of 0.2."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_item_consume.index300/staminaBoostTime;player_endturn.AE29"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[300].components;recipe-postprocessing"
+        }
+      ]
+    },
+    {
+      "entity": "item-302",
+      "paragraphs": [
+        "Throwing the flask delivers 10 fire damage to beings within a 2-tile impact radius, compared with Flask of Fire's 5. The ordinary throw targeting and action requirements still apply."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_obj_projectile_Destroy_0",
+          "key": "thrown[302].dmg10/radius32/attack_from_nature"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_cursor_Draw_73",
+          "key": "throwing.canPlace/range120/player_ap_or_combat"
+        }
+      ]
+    },
+    {
+      "entity": "item-303",
+      "paragraphs": [
+        "Restores 8 AP through the ordinary AP-gain helper, capped at the normal 8 AP maximum. Drinking it costs no base AP but lowers Wellbeing by 12 percentage points.",
+        "AP is restored only while the displayed AP is below its maximum; drinking does not raise that maximum."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_item_consume.index303/player_ap_gain[8]/player_wellbeing_dmg[0.12]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_ap_gain.actionPointsUI<actionPointsMax/clamp"
+        }
+      ]
+    },
+    {
+      "entity": "item-304",
+      "paragraphs": [
+        "Removes poison from every poisoned health cell. It treats the poison status rather than restoring every lost health point."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_item_consume.index304.hpgrid.status2/remove/addAE20"
+        }
+      ]
+    },
+    {
+      "entity": "item-305",
+      "paragraphs": [
+        "Stops bleeding in every bleeding health cell. It removes the bleeding status rather than immediately healing all damage."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_item_consume.index305.hpgrid.status14/remove/addAE26"
+        }
+      ]
+    },
+    {
+      "entity": "item-306",
+      "paragraphs": [
+        "Changes a bow attack to Poison and adds a 3-4 damage range to its positive damage-pattern cells, following the other poison arrows. This is a range, not a flat 3.4 damage.",
+        "The recipe makes four arrows from four Iron Arrows, two Riftvine Berries and two Rift Weave. Recipe postprocessing gives each arrow a weight of 0.17."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_obj_projectile_Step_0",
+          "key": "ammoIndex306.dmgClass2/extraDamage/minD/maxD"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_ai_related",
+          "key": "being_attacks_target.extraDmg-per-positive-pattern-cell"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[306].components/craftReturn4/extraDamage3.4;recipe-postprocessing"
+        }
+      ]
+    },
+    {
+      "entity": "item-307",
+      "paragraphs": [
+        "Adds 30 turns of Dark Vision. Repeated doses extend the timer. The effect raises the dark viewing-radius floor to 4.5 tiles; stronger ambient or carried light may give a larger radius."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_item_consume.index307/darksightTime;player_get_viewradius.max72"
+        }
+      ]
+    },
+    {
+      "entity": "item-308",
+      "paragraphs": [
+        "Eating the eye adds a uniformly chosen 8-16 turns of Dark Vision, even if its ordinary food check makes you sick. Its base satiation gain is 5 percentage points and its base sickness risk is 75%.",
+        "Mirkfang and Giant Mirkfang can each leave zero, one or two eyes. The chances are 11/18, 5/18 and 1/9 respectively; this is not a uniform roll."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[308].hungerGain/sicknessRisk"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_item_consume.food/index308/darksightTime"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_obj_being_Alarm_0",
+          "key": "corpse38/39.loot_amountchances[0,2]/positive-only"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "loot_amountchances"
+        }
+      ]
+    },
+    {
+      "entity": "item-309",
+      "paragraphs": [
+        "Restores each burned-out health cell from its burn sentinel to zero. This removes that burn damage state; it does not fill every wounded or missing health cell to full health."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_item_consume.index309.hpgrid[-1]=0/addAE25"
+        }
+      ]
+    },
+    {
+      "entity": "item-253",
+      "paragraphs": [
+        "In 1.0.5.0, thrown-item weights are exempt from the recipe-weight pass. Flask of Fire therefore weighs 0.35 per full item, up from the previous effective 0.17; its listed base weight is unchanged."
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[253].weight;recipe-postprocessing.type29-weight-exemption"
         }
       ]
     }

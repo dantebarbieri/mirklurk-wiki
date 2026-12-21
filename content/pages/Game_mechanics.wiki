@@ -1,11 +1,11 @@
 Learn about survival, combat, crafting and progression. See [[Skills]] for bonuses, [[Items]] for equipment stats and [[Bestiary]] for creatures.
 
 == Version ==
-These guides cover '''1.0.2.8''', whose release date is unconfirmed. See [[Version 1.0.2.8]] for the latest patch and [[Versions]] for earlier versions. The [[Version 1.0.0.0|1.0 release]] ended Early Access. Other versions may differ.
+These guides cover '''1.0.5.0''', released on 21 December 2026. See [[Version 1.0.5.0]] for the latest patch and [[Versions]] for earlier versions. The [[Version 1.0.0.0|1.0 release]] ended Early Access. Other versions may differ.
 
-Default stats and acquisition tables describe public 1.0.2.8; [[Achievements]] explains the unlock conditions and limits. The latest patch changes Turnip stage yields and ordinary first-stage harvestability, adds Turkish and corrects an English dialogue line. Plant bonus-insect rolls still require a nonempty base harvest. Item stats, recipes and treasure tables are unchanged.
+Default stats and acquisition tables describe public 1.0.5.0; [[Achievements]] explains the unlock conditions and limits. The latest patch adds cairns, the [[Ancient Brewery]], advanced consumables and [[Dark Vision]]. It also changes controller inventory navigation and some interior path and saved-position handling.
 
 == Languages ==
-Turkish is available from the language menu. Its item, nature and key files cover every corresponding English key, but its UI file lacks three keys and its Bestiary file lacks 43 creature-title keys. A missing selected-language key returns the literal word <code>unknown</code> through the shared text lookup; there is no English fallback for that lookup. See [[Version 1.0.2.8]].
+Turkish is available from the language menu. Its item, nature, key and Bestiary files now cover every corresponding English key; the Bestiary's missing creature titles and two placeholder titles have been filled in. Its UI file still lacks three keys. Key coverage alone does not establish translation quality. A missing selected-language key returns the literal word <code>unknown</code> through the shared text lookup; there is no English fallback for that lookup. See [[Version 1.0.5.0]].
 
 [[Skills]] | [[Damage types]] | [[Health and armor]] | [[Action points]] | [[Main Page]]
