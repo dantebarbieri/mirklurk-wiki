@@ -3,7 +3,7 @@
   "game": {
     "name": "MirkLurk",
     "developer": null,
-    "build": "1.0.5.0",
+    "build": "1.0.5.1",
     "steam_app_id": 3972980
   },
   "sources": [
@@ -1014,6 +1014,60 @@
       "path": "Languages\\Turkish\\UI.ini",
       "sha256": "eacb1aa2d45f70f5bb74610dd6bd96112e16503fe315ec81c49ff4bc98c27334",
       "build": "1.0.5.0"
+    },
+    {
+      "id": "game-data-1051",
+      "path": "data.win",
+      "sha256": "2bd48042216356b70da6882a9c640fabe82347c1b3222e925f37308ce9086f57",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-zh-1051",
+      "path": "Languages\\Chinese\\UI.ini",
+      "sha256": "5c85fff41901f841262f910a05bd34579ded3ed8a985b5a9427a108ffb7e3ca6",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-en-1051",
+      "path": "Languages\\English\\UI.ini",
+      "sha256": "910e56654b90d632964595fa66ae5fe852d5bdd1030bd587ad1f7e761b70c8d4",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-es-1051",
+      "path": "Languages\\Español\\UI.ini",
+      "sha256": "fd241674c5da84a9cc304438869cfe17e9acfbcc2df3f31384ed14f208171c03",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-de-1051",
+      "path": "Languages\\German\\UI.ini",
+      "sha256": "038b2824663701368b586cc52f6db83b65fad143e83006bb32d3af97085505db",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-pl-1051",
+      "path": "Languages\\Polish\\UI.ini",
+      "sha256": "d21c17922d3253f584a3031769cd69a139387bb112553eb808dda00f30c4c447",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-pt-1051",
+      "path": "Languages\\Portuguese (Brazil)\\UI.ini",
+      "sha256": "a4ff00e96309d7545d09b086c91b898f1103377fd0599b29d33fe867e8a8eee8",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-ru-1051",
+      "path": "Languages\\Russian\\UI.ini",
+      "sha256": "68051432c76e16d0f663f7807ddc327096785a59b5ddae0cb325fcdf3fd63b68",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-tr-1051",
+      "path": "Languages\\Turkish\\UI.ini",
+      "sha256": "dcec34d8d51633201c02a246e22ddb20a8a23f5e527ab53249b08adc03d22710",
+      "build": "1.0.5.1"
     }
   ],
   "entities": [
@@ -18829,6 +18883,16 @@
           "source": "game-data",
           "section": "gml_GlobalScript_scr_items",
           "key": "loot_amountchances/treasure_get_lootarray"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "treasure_get_lootarray.item112.i_r[5,round[durabilityMax*0.55]]"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[110].price5/itemDB[112].price5/durabilityMax220"
         }
       ],
       "details": {
@@ -18837,7 +18901,8 @@
           "The amount helper builds progressively wider inclusive integer draws from the minimum up to the stated maximum, then chooses one of those draws uniformly. Low quantities therefore occur more frequently.",
           "The treasure helper repeatedly samples an item ID from zero through 309, rejecting undefined or nonlootable entries and entries that fail budget, minimum-value, type, size or story conditions.",
           "Accepted items reduce the remaining value budget. Defined-item attempts increment a counter capped at 500; undefined-item draws and the early story-gated rejection are not counted.",
-          "Durability and stack size can be randomized after selection. Listed shared bonus checks are additive rather than mutually exclusive weights."
+          "Durability and stack size can be randomized after selection. Listed shared bonus checks are additive rather than mutually exclusive weights.",
+          "A selected Lamp Oil bottle contains 5-121 units. The new 220-unit capacity raises the old 5-82-unit treasure range; it does not change how likely an item is to be selected. Candidate prices and the remaining budget still decide eligibility."
         ],
         "fact_ids": []
       }
@@ -24432,26 +24497,52 @@
       "id": "controller-inventory-snap-1050",
       "kind": "algorithm",
       "title": "Controller inventory snapping",
-      "summary": "Controller inventory navigation and its search prompt have been adjusted.",
-      "conditions": "Public 1.0.5.0; the conditions below apply.",
+      "summary": "Inventory snapping is an optional controller setting, off by default.",
+      "conditions": "Public 1.0.5.1. The setting affects controller navigation in ordinary inventory menus.",
       "confidence": "inferred",
       "evidence": [
         {
-          "source": "game-data-1050",
+          "source": "game-data-1051",
           "section": "gml_Object_UI_Draw_64",
-          "key": "inventory-menu.type0/invSnapper%6/deadzone/cell-center"
+          "key": "inventory-menu.type0/GRIDSNAP/invSnapper%6/deadzone/cell-center"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_Object_cursor_Step_1",
+          "key": "inMenu-and-GRIDSNAP/inventorySnap/free-cursor-movement"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_Room_rm_int_Create",
+          "key": "GRIDSNAP=false/Settings.GridSnap.false-default"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_Object_obj_menu_Draw_64",
+          "key": "subMenuPad.snap-checkbox/menuPos10001/leftRelease"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_Object_obj_menu_Alarm_10",
+          "key": "Settings.GridSnap"
         },
         {
           "source": "game-data-1050",
           "section": "gml_Object_UI_Draw_64",
           "key": "inputExaminePad.search-prompt"
+        },
+        {
+          "source": "ui-en-1051",
+          "section": "Menus",
+          "key": "InventorySnap"
         }
       ],
       "details": {
         "page": "Controls",
         "steps": [
-          "With a controller, the cursor now snaps to cell centers in ordinary inventory menus. The adjustment uses a short repeating interval and a stick deadzone; it is not a new snap mode for every menu.",
-          "The search and examine prompt now displays the assigned controller examine binding."
+          "Controller options include a Snap to inventory grid checkbox. It is off by default when no preference has been saved. When enabled, the controller cursor snaps to inventory cell centers using the existing repeating interval and stick deadzone. With it off, ordinary free cursor movement applies; mouse control is unchanged.",
+          "The search and examine prompt now displays the assigned controller examine binding.",
+          "The choice is saved with the other settings and restored on startup. It is a preference, not part of a character's saved world."
         ],
         "fact_ids": []
       }

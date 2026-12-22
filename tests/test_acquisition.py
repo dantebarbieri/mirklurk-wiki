@@ -168,7 +168,7 @@ class AcquisitionTests(unittest.TestCase):
         # Prose carries prerequisites too: retain condition, odds_note and probability.scope.
         snapshot = json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n"
         self.assertEqual(hashlib.sha256(snapshot.encode()).hexdigest(),
-                         "de498f6b0964e79b8cd3c96b7e29e5517f4c7974c6102b775cfe11b77a421786")
+                         "410a0e4d215393ba456be48246b15af73ed4681e3210ec4768c97465d77d6bba")
 
     def test_gathering_quantities_and_insect_distributions_remain_exact(self):
         sources = {source["id"]: source for source in self.catalog["acquisition"]["sources"]}
@@ -350,9 +350,9 @@ class AcquisitionTests(unittest.TestCase):
         from test_editorial import gameplay_record
         unchanged = [gameplay_record(pool) for pool in document["pools"]]
         self.assertEqual(hashlib.sha256((json.dumps(unchanged, sort_keys=True, separators=(",", ":")) + "\n").encode()).hexdigest(),
-                         "90ef0306cb027ad3275f2cbb54574411e35c3caa8efb887eb259daad9afb83c2")
+                         "198653b2f36794053906cad40ce8a42c10fb1a4d603c32260e9d982991bcb297")
         self.assertEqual({identity: len(pool["eligible_item_ids"]) for identity, pool in pools.items()}, {
-            "skeleton-outdoors": 101, "skeleton-indoors": 78, "chest-common": 110, "chest-middle": 107,
+                "skeleton-outdoors": 100, "skeleton-indoors": 79, "chest-common": 110, "chest-middle": 107,
             "chest-rich": 89, "ruins-large": 21, "ruins-small": 10, "nest-tiny": 7,
             "cracks-tiny": 6, "unwanted-remains": 77, "survivor-remains": 72, "shaman-remains": 6,
             "webbed-treasure": 98,

@@ -130,6 +130,29 @@ class EditorialTests(unittest.TestCase):
         self.assertEqual(image["file_title"], "File:Campfire icon (1.0.5.0, cropped).png")
         self.assertEqual(image["cropped_from"]["file_title"], "File:Campfire icon (1.0.5.0).png")
 
+    def test_patch_1051_prices_capacity_saved_contents_and_optional_controls(self):
+        oil = self.pages["Lamp Oil"]
+        for phrase in ("220 oil units", "up to 10 units", "keeps its saved amount",
+                       "full bottle still weighs 1.6 kg", "5-121 units"):
+            self.assertIn(phrase, oil)
+        self.assertIn("100 and 120 fuel units", oil)
+        for entity in ("item-110", "item-112"):
+            row = next(r for r in self.catalog["unit_prices"]["prices"] if r["entity"] == entity)
+            self.assertEqual(row["value"], 5)
+            self.assertEqual(row["evidence"][0]["source"], "game-data-1051")
+        pools = {row["id"]: row for row in self.catalog["acquisition"]["pools"]}
+        self.assertNotIn("item-110", pools["skeleton-outdoors"]["eligible_item_ids"])
+        self.assertIn("item-112", pools["skeleton-indoors"]["eligible_item_ids"])
+        controls = self.pages["Controls"]
+        self.assertIn("off by default when no preference has been saved", controls)
+        self.assertIn("choice is saved between sessions", controls)
+        self.assertIn("Mouse control is unchanged".lower(), controls.lower())
+        self.assertNotIn("the cursor now snaps", controls)
+        version = self.pages["Version 1.0.5.1"]
+        self.assertIn("5-82", version)
+        self.assertIn("22 December 2026", version)
+        self.assertNotIn("This wiki shows 1.0.5.0 values", self.pages["Version 1.0.5.0"])
+
     def test_construction_action_listing_shows_its_world_sprite(self):
         # Finish Raft is never an {{Item}}, but the Items list still shows its reviewed world sprite.
         raft = image_for("item-171", self.data["illustrations"])

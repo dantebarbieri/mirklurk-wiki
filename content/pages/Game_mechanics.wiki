@@ -1,9 +1,9 @@
 Learn about survival, combat, crafting and progression. See [[Skills]] for bonuses, [[Items]] for equipment stats and [[Bestiary]] for creatures.
 
 == Version ==
-These guides cover '''1.0.5.0''', released on 21 December 2026. See [[Version 1.0.5.0]] for the latest patch and [[Versions]] for earlier versions. The [[Version 1.0.0.0|1.0 release]] ended Early Access. Other versions may differ.
+These guides cover '''1.0.5.1''', released on 22 December 2026. See [[Version 1.0.5.1]] for the latest patch and [[Versions]] for earlier versions. The [[Version 1.0.0.0|1.0 release]] ended Early Access. Other versions may differ.
 
-Default stats and acquisition tables describe public 1.0.5.0; [[Achievements]] explains the unlock conditions and limits. The latest patch adds cairns, the [[Ancient Brewery]], advanced consumables and [[Dark Vision]]. It also changes controller inventory navigation and some interior path and saved-position handling.
+Default stats and acquisition tables describe public 1.0.5.1; [[Achievements]] explains the unlock conditions and limits. The latest patch changes [[Lamp Oil]] and [[Lantern]] prices, enlarges oil bottles and makes controller inventory snapping optional. The preceding patch introduced cairns, the [[Ancient Brewery]], advanced consumables and [[Dark Vision]].
 
 == Languages ==
 Turkish is available from the language menu. Its item, nature, key and Bestiary files now cover every corresponding English key; the Bestiary's missing creature titles and two placeholder titles have been filled in. Its UI file still lacks three keys. Key coverage alone does not establish translation quality. A missing selected-language key returns the literal word <code>unknown</code> through the shared text lookup; there is no English fallback for that lookup. See [[Version 1.0.5.0]].

@@ -211,7 +211,7 @@ The community's Strider page and screenshot remain untouched; the publisher
 continues to skip that human-edited page until a separately verified source
 reconciliation is appropriate.
 
-Patch **1.0.5.0**, released on 21 December 2026, is the stable/default reference.
+Patch **1.0.5.0**, released on 21 December 2026, adds the preceding content update.
 It adds eleven items, cairn map markers, an Ancient Brewery with eight recipes,
 Dark Vision, bat-eye loot and an Ihar shield offer. Controller inventories and
 interior recovery change; Flask of Fire's effective weight becomes 0.35.
@@ -219,10 +219,17 @@ Turkish Bestiary coverage is complete, with three UI keys still missing.
 [Provenance](docs/PROVENANCE.md#version-1050-update) records the source comparison,
 nearest-even price calculation and original-file-preserving artwork additions.
 
+Patch **1.0.5.1**, released on 22 December 2026, is the stable/default reference.
+Lamp Oil and Lantern now each cost 5 silver. New oil bottles hold 220 units,
+with unchanged full weight and transfer size, and controller inventory snapping
+is an optional saved preference, off by default.
+[Provenance](docs/PROVENANCE.md#version-1051-update) records all nine changed
+code entries, eight changed interface files and the two changed treasure pools.
+
 The reference now contains **107 numeric facts and 385 structured entries**:
 37 quest/journal notes, 90 merchant offers, 111 station-specific recipe
 variants, 96 conditional loot entries, and 51 original algorithm/skill
-summaries. The encyclopedia presentation generates 578 main-namespace pages:
+summaries. The encyclopedia presentation generates 579 main-namespace pages:
 391 stable individual item, being, nature, skill, and damage-type pages,
 56 item-family
 pages, plus workstation articles, topic guides/indexes, the version pages and

@@ -7116,11 +7116,11 @@
       },
       {
         "entity": "item-112",
-        "value": 10,
+        "value": 5,
         "confidence": "inferred",
         "evidence": [
           {
-            "source": "game-data",
+            "source": "game-data-1051",
             "section": "gml_Object_databank_Alarm_1",
             "key": "itemDB[112].price/recipe-postprocessing-eligibility"
           },
@@ -8034,7 +8034,7 @@
       {"entity": "item-294", "value": 3.5, "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[294].price;postprocessing.price"}]},
       {"entity": "item-295", "value": 4, "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[295].price;postprocessing.price"}]},
       {"entity": "item-296", "value": 4.25, "confidence": "inferred", "evidence": [{"source": "game-data-1000", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[296].price;postprocessing.price"}]},
-      {"entity": "item-110", "value": 3.5, "confidence": "inferred", "evidence": [{"source": "game-data-1025", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[110].price;postprocessing.price"}]},
+      {"entity": "item-110", "value": 5, "confidence": "inferred", "evidence": [{"source": "game-data-1051", "section": "gml_Object_databank_Alarm_1", "key": "itemDB[110].price/recipe-postprocessing-eligibility"}]},
       {
         "entity": "item-300",
         "value": 7.0,
@@ -8241,16 +8241,16 @@
   "currency": {
     "schema_version": 1,
     "documented_build": {
-      "version": "1.0.5.0",
-      "confirmation": "The official Steam announcement of 21 December 2026 and the installed public menu and version check identify 1.0.5.0.",
+      "version": "1.0.5.1",
+      "confirmation": "The official Steam announcement of 22 December 2026 and the installed public menu and version check identify 1.0.5.1.",
       "evidence": [
         {
-          "source": "game-data-1050",
+          "source": "game-data-1051",
           "section": "gml_Object_obj_menu_Create_0",
           "key": "versionString"
         },
         {
-          "source": "game-data-1050",
+          "source": "game-data-1051",
           "section": "gml_Object_obj_menu_Step_0",
           "key": "manager_area.versionCheck"
         }
@@ -11871,7 +11871,7 @@
         "MirkLurk is played mainly with the mouse. Point at a tile and left-click to walk there; while you hover, each step shows its action point cost. Left click moves, selects and attacks. Right click cancels and rotates things such as your attack pattern. The mouse wheel zooms the camera. With Balanced Zoom, an option that is on by default, the standard view has the same scale across screen resolutions, with a correction for displays wider than 16:9. The minimum zoom is still half the maximum. With it off, the view is a fixed share of your screen, so a 4K screen shows twice as wide an area as a 1080p one. Scout slides the view toward the cursor so you can look ahead; the further the cursor is from you, the further it looks. When you name a new character, the button beside the name field opens an on-screen keyboard. There are no WASD movement keys.",
         "Every other action has a keyboard shortcut. The table lists the defaults, using the names shown in Options > Controls. Tooltips generally show the active binding.",
         "To change an existing binding, click its entry in Options > Controls, then press a key or mouse button. Drop Item can be rebound and saved for both keyboard and controller. If another action already used that key, it becomes unbound and is highlighted as a conflict. Reset restores the defaults. Even if Close is left unbound, Esc still runs Close/Cancel, subject to menu locks and the normal close checks.",
-        "A controller is also supported, with its own Controller page in the options. You can swap the sticks and set their sensitivity (default 1) and dead zone (default 0.1). Stats, Crafting, Draw Weapon, Rest, Hitpoints, Auto-walk, Jump, Loot All, Journal, Swap, Scout, Codex, Show UI and Screenshot have no controller button by default. Strict Move uses its configured controller binding independently of Jump; its default is unchanged.",
+        "A controller is also supported, with its own Controller page in the options. You can swap the sticks and set their sensitivity (default 1) and dead zone (default 0.1). Stats, Crafting, Draw Weapon, Rest, Hitpoints, Auto-walk, Jump, Loot All, Journal, Swap, Scout, Codex, Show UI and Screenshot have no controller button by default. Strict Move uses its configured controller binding independently of Jump; its default is unchanged. Snap to inventory grid is an optional controller checkbox, off by default when no preference has been saved. Enable it for cell-by-cell inventory navigation; otherwise the cursor moves freely. The choice is saved between sessions.",
         "Early in the tutorial, Draw Weapon, Jump, Rest, Examine and End Turn stay locked until the story moves on.",
         "Quick-looting, stacking and inventory sorting can turn an item to fit if its current orientation has no room. A failed placement restores the original orientation. Automatic ground-pile resizing and preparation for trading or crafting do not use this rotation.",
         "You can replace nonstackable equipment with another of the same kind, including an Improvised Shield, from inventory or the equipment slot. Normal equip AP checks still apply; this does not change stack limits. The equip-cost AP icon scales with its tooltip text at larger UI sizes.",
@@ -13523,6 +13523,36 @@
           "source": "game-data-1050",
           "section": "gml_Object_databank_Alarm_1",
           "key": "itemDB[253].weight;recipe-postprocessing.type29-weight-exemption"
+        }
+      ]
+    },
+    {
+      "entity": "item-112",
+      "confidence": "inferred",
+      "paragraphs": [
+        "A new full bottle holds 220 oil units. Applying it transfers up to 10 units at a time, limited by the oil left and the target's free capacity. Lantern and Masterwork Lantern still hold 100 and 120 fuel units. An existing bottle keeps its saved amount; the larger capacity does not top it up.",
+        "The empty bottle weighs 0.4 kg, plus 1.2 kg multiplied by its current oil divided by 220. A full bottle still weighs 1.6 kg. Random treasure supplies 5-121 units, not a full bottle; this range is not a drop probability."
+      ],
+      "evidence": [
+        {
+          "source": "game-data-1051",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[112].weight/durabilityMax220/itemDB[110/111].burnTime"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "item.constructor.durability/items_bonus_compatible/items_bonus_apply.min[10,source,deficit]"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "item_get_realweight[112]/treasure_get_lootarray[112].round[220*0.55]"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_GlobalScript_scr_saveload",
+          "key": "save_player/load_player.serialized-items/no-oil-top-up"
         }
       ]
     }

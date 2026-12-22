@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "build": "1.0.5.0",
+  "build": "1.0.5.1",
   "sources": [
     {
       "id": "starting-equipment",
@@ -4186,7 +4186,6 @@
         "item-99",
         "item-100",
         "item-101",
-        "item-110",
         "item-113",
         "item-114",
         "item-115",
@@ -4233,10 +4232,8 @@
         "item-251",
         "item-253",
         "item-257",
-        "item-277"
-      ,
-        "item-279"
-      ,
+        "item-277",
+        "item-279",
         "item-282",
         "item-283",
         "item-291",
@@ -4286,6 +4283,11 @@
           "source": "game-data-1050",
           "section": "gml_GlobalScript_scr_items",
           "key": "treasure_get_lootarray.irandom309/NONLOOTABLE/type/cells/budget/minimumValue"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[110/112].price5"
         }
       ]
     },
@@ -4329,6 +4331,7 @@
         "item-101",
         "item-105",
         "item-110",
+        "item-112",
         "item-113",
         "item-115",
         "item-116",
@@ -4363,11 +4366,11 @@
         "item-208",
         "item-209",
         "item-251",
-        "item-253",
+        "item-253"
+      ,
         "item-257"
       ,
-        "item-279"
-      ,
+        "item-279",
         "item-282",
         "item-283",
         "item-291",
@@ -4406,6 +4409,11 @@
           "source": "game-data-1050",
           "section": "gml_GlobalScript_scr_items",
           "key": "treasure_get_lootarray.irandom309/NONLOOTABLE/type/cells/budget/minimumValue"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[110/112].price5"
         }
       ]
     },
@@ -5426,7 +5434,7 @@
     {
       "item": "item-48",
       "kind": "unreleased",
-      "text": "Not obtainable in 1.0.5.0. The game files name this item but give it no item data, so it has no stats, icon, recipe, seller or drop and cannot appear in play. It may be planned for a later update.",
+      "text": "Not obtainable in 1.0.5.1. The game files name this item but give it no item data, so it has no stats, icon, recipe, seller or drop and cannot appear in play. It may be planned for a later update.",
       "evidence": [
         {
           "source": "game-data-0899",
@@ -5438,7 +5446,7 @@
     {
       "item": "item-49",
       "kind": "unreleased",
-      "text": "Not obtainable in 1.0.5.0. The game files name this item but give it no item data, so it has no stats, icon, recipe, seller or drop and cannot appear in play. It may be planned for a later update.",
+      "text": "Not obtainable in 1.0.5.1. The game files name this item but give it no item data, so it has no stats, icon, recipe, seller or drop and cannot appear in play. It may be planned for a later update.",
       "evidence": [
         {
           "source": "game-data-0899",
@@ -5450,7 +5458,7 @@
     {
       "item": "item-40",
       "kind": "unverified",
-      "text": "Acquisition in 1.0.5.0: Unknown. Ordinary treasure excludes this ignition tool, and its value exceeds the Unwanted and Survivor corpse budgets. Recipes, fixed finds and sellers are not documented.",
+      "text": "Acquisition in 1.0.5.1: Unknown. Ordinary treasure excludes this ignition tool, and its value exceeds the Unwanted and Survivor corpse budgets. Recipes, fixed finds and sellers are not documented.",
       "evidence": [
         {
           "source": "game-data-0899",

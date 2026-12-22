@@ -96,8 +96,8 @@ class CatalogTests(unittest.TestCase):
                 self.assertIn("{{:" + self.locations[entry["details"]["item"]] + "}}", self.pages[merchant])
         self.assertNotIn("negotiated", self.pages["Version 1.0.2.5"])
         lantern = next(row for row in self.catalog["unit_prices"]["prices"] if row["entity"] == "item-110")
-        self.assertEqual(lantern["value"], Decimal("3.5"))
-        self.assertIn("{{Coins|350}}", self.pages["Lantern"])
+        self.assertEqual(lantern["value"], Decimal("5"))
+        self.assertIn("{{Coins|500}}", self.pages["Lantern"])
 
     def test_armor_points_guide_explains_and_lists_equipment_armor(self):
         page = self.pages["Armor points"]
@@ -155,7 +155,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(locations["item-221"], "Turnip (item)")
         self.assertEqual(locations["nature-18"], "Turnip (nature)")
         self.assertEqual(len(self.catalog["pages"]), 391)
-        self.assertEqual(sum(":" not in t and "''' groups " not in x for t, x in self.pages.items()), 522)
+        self.assertEqual(sum(":" not in t and "''' groups " not in x for t, x in self.pages.items()), 523)
         self.assertEqual(sum(title.startswith("Category:") for title in self.pages), 125)
         self.assertTrue(all(row["title"] in self.pages for row in self.catalog["pages"]))
         self.assertEqual(len({row["entity"] for row in self.catalog["pages"]}), 391)
@@ -210,7 +210,7 @@ class CatalogTests(unittest.TestCase):
                     "equip-ap-cost", "inventory-slots-added", "storage-grid-width", "storage-grid-height"}],
                 "profiles": [r for r in self.details["profiles"] if not r["id"].endswith(("-equip-cost", "-capacity"))],
             }, ensure_ascii=False, indent=2) + "\n").encode()).hexdigest(),
-            "13bf13b083e107cf8101c1c3bbfb21934159c722da0de039a7b342c7dff9949c",
+            "48cc35318f6841563bc2e956dd7f792a09706d2414e385307bcad4ea11b76751",
         )
         self.assertEqual(len(self.details["properties"]), 55)
         self.assertEqual(len(self.details["profiles"]), 648)
@@ -608,9 +608,9 @@ class CatalogTests(unittest.TestCase):
         # 42 prices plus 16 from 0.8.9.9.
         original_prices = [row for row in raw_prices["prices"][:42] if row["entity"] not in resolved]
         self.assertEqual(hashlib.sha256((json.dumps(original_prices, ensure_ascii=False, indent=2) + "\n").encode()).hexdigest(),
-                         "cacc81734f11f214e0bf28c0115050d129fe497112d0e415ba70e8aff4e1dc4e")
+                         "2854f5cdeb3bc5c5608dfcb5c80eee884b7226a683c936a79a9a7e2223977c26")
         self.assertEqual(hashlib.sha256((json.dumps(raw_prices["prices"][42:], ensure_ascii=False, indent=2) + "\n").encode()).hexdigest(),
-                         "9ddfcbadbdb691c3613c491439afa0d001cf3fa840b49d291708fde9527c6857")
+                         "f68be678f6b724461720af1e23acdbbb554087966a7de2e9beae376e998f16ab")
         self.assertEqual(len(prices["prices"]), 84)
         self.assertEqual(len(prices["covered_offers"]), 90)
         self.assertEqual(prices["unresolved_offers"], [])
@@ -703,7 +703,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("10% floor", guide)
         self.assertIn("rounding", guide)
         self.assertIn("Currency and trading", self.pages["Merchants"])
-        self.assertEqual(self.data["game"]["build"], "1.0.5.0")
+        self.assertEqual(self.data["game"]["build"], "1.0.5.1")
         self.assertIn("user report", self.audit)
 
     def test_currency_editorial_qualifications_stay_on_technical_page(self):
@@ -1235,9 +1235,9 @@ class ProfileTests(unittest.TestCase):
         # Release pin, game build blanked.
         self.assertEqual(
             hashlib.sha256((ROOT / "content" / "facts" / "game.json").read_bytes().replace(
-                b'"build": "1.0.5.0"', b'"build": null', 1,
+                b'"build": "1.0.5.1"', b'"build": null', 1,
             )).hexdigest(),
-            "35ae393b91de863caa57a2463550246017d9aa6748c51a8375fe412bd2cd5e8a",
+            "bd23ab049e93f6fa22699a7eddf8851162d47bbdc2baee6644850e8e87730454",
         )
 
 

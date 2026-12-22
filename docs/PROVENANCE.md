@@ -1648,6 +1648,58 @@ from 44 to 46 KiB, and the directly affected follow-up test from 20 to 21 KiB.
 No game assets, raw text, decompiled source or private analysis
 paths enter the repository.
 
+## Version 1.0.5.1 update
+
+The Steam announcement was posted at 08:36:35 UTC on 22 December 2026.
+The installed public menu and version check identify 1.0.5.1. Compared with
+1.0.5.0, nine of 284 code entries changed. All 294 processed item definitions
+were recalculated in numeric ID order with nearest-even rounding: only Lantern
+110 and Lamp Oil 112 change price, both to 5 silver. Lamp Oil's literal
+maximum durability, used as oil capacity, changes from 150 to 220.
+Distinct Cairn 299 remains 0.256 silver; no other processed price or weight
+changes. No new item, recipe, sprite, sound or world-generation change belongs
+to this patch.
+
+Nine sources are added: `game-data-1051` and the English, Chinese, Spanish,
+German, Polish, Brazilian Portuguese, Russian and Turkish UI fingerprints.
+All eight UI files gain `Menus.InventorySnap`; the other 32 language files
+are unchanged. The new key is present in all eight languages, not missing
+from the seven non-English interfaces. Turkish's three older UI gaps remain.
+
+The two item profiles and purchase/base-value rows are amended in place and
+cited to `gml_Object_databank_Alarm_1`. `gml_GlobalScript_scr_items` establishes
+the constructor's full-new-bottle capacity and preserved saved quantity,
+`items_bonus_compatible` and `items_bonus_apply` retain the up-to-ten-unit
+refill, and `item_get_realweight` retains 0.4 plus 1.2 times the current fill
+fraction. A full bottle remains 1.6 kg. The unchanged treasure expression
+uses the new capacity: nearest-even rounding gives the old upper bound 82
+from 150 times 0.55 and the new upper bound 121 from 220 times 0.55.
+Neither capacity change refills an existing saved bottle nor changes a
+lantern's own 100/120-unit fuel capacity.
+
+The independent treasure model reproduces all thirteen previous pool sets
+before applying the two price changes. Only outdoor skeletons lose Lantern
+and indoor skeletons gain Lamp Oil. These candidate changes do not imply
+equal probabilities or guaranteed drops. Pool evidence and the existing
+loot-distribution algorithm are amended; no other membership changes.
+
+The existing controller-inventory algorithm now describes an optional
+default-off checkbox, backed by `gml_Room_rm_int_Create`,
+`gml_Object_obj_menu_Draw_64`, `gml_Object_obj_menu_Alarm_10`,
+`gml_Object_cursor_Step_1` and `gml_Object_UI_Draw_64`. The menu's existing
+Destroy and Alarm 4 paths call the settings writer. The existing deadzone,
+six-tick repeat and inventory bounds remain; mouse navigation is unchanged.
+Reset layout/hover and stick-swap hover changes stay on the Version page.
+The Controls guide carries the setting's visible behavior; the adjacent
+algorithm carries its source references without exceeding the guide's
+sixteen-reference limit.
+
+The combined publication retains every 1.0.5.0 item, recipe and artwork
+addition. It adds no further image imports and does not change the protected
+human Strider article or screenshot. Version 1.0.5.0 remains historical;
+the current build, latest-version links and acquisition caveats advance
+to 1.0.5.1.
+
 ## Build output
 
 The builder reads exactly the named authored pages and vetted JSON. It sorts

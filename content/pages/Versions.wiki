@@ -1,8 +1,10 @@
-'''Versions''' lists the MirkLurk releases this wiki documents, newest first. The latest stable reference is [[Version 1.0.5.0|1.0.5.0]]. Release dates without a supporting announcement remain unconfirmed. When only a comparison spanning several releases is available, findings keep that range rather than claiming an exact introduction version.
+'''Versions''' lists the MirkLurk releases this wiki documents, newest first. The latest stable reference is [[Version 1.0.5.1|1.0.5.1]]. Release dates without a supporting announcement remain unconfirmed. When only a comparison spanning several releases is available, findings keep that range rather than claiming an exact introduction version.
 
 <div class="mirklurk-scroll noresize" role="group" tabindex="0" aria-label="Versions (scroll horizontally)" style="max-width:100%;overflow-x:auto;">
 {| class="wikitable"
 ! Version !! Released !! Summary
+|-
+| [[Version 1.0.5.1|1.0.5.1]] || 22 December 2026 || Oil and lantern prices, larger oil bottles, and optional saved controller inventory snapping.
 |-
 | [[Version 1.0.5.0|1.0.5.0]] || 21 December 2026 || Cairn map markers, an Ancient Brewery with eight recipes, Dark Vision, and controller and interior fixes.
 |-

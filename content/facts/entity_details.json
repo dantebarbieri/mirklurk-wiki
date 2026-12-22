@@ -3656,7 +3656,7 @@
       "confidence": "inferred",
       "evidence": [
         {
-          "source": "game-data",
+          "source": "game-data-1051",
           "section": "gml_Object_databank_Alarm_1",
           "key": "itemDB[110].weight/price/stackLimit/durabilityMax/apCost/burnTime/lightRadius"
         },
@@ -3668,7 +3668,7 @@
       ],
       "values": {
         "initial-weight": 1.5,
-        "initial-price": 3.5,
+        "initial-price": 5,
         "stack-limit": 1,
         "durability-max": 50,
         "item-ap-cost": 1,
@@ -3710,7 +3710,7 @@
       "confidence": "inferred",
       "evidence": [
         {
-          "source": "game-data",
+          "source": "game-data-1051",
           "section": "gml_Object_databank_Alarm_1",
           "key": "itemDB[112].weight/price/stackLimit/durabilityMax/craftCost/craftReturn"
         },
@@ -3722,9 +3722,9 @@
       ],
       "values": {
         "initial-weight": 0.4,
-        "initial-price": 10,
+        "initial-price": 5,
         "stack-limit": 1,
-        "durability-max": 150,
+        "durability-max": 220,
         "craft-ap-cost": 4,
         "craft-yield": 1
       }
