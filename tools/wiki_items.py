@@ -48,7 +48,7 @@ HANDS = {f"item-{n}": text for numbers, text in (
       274, 277, 288, 289, 290, 295, 297), "One-handed; main-hand slot"),
     ((29, 30, 169, 184, 185, 186, 187, 188, 189, 206, 266), "Two-handed; fills the main-hand and off-hand slots"),
     ((44, 93, 105, 106, 179, 296), "Two-handed bow; main-hand slot, leaving the off-hand slot for arrows"),
-    ((0, 1, 50, 58, 118, 279, 45, 46, 76, 174, 219, 220, 110, 111, 280, 282, 283), "Off-hand slot only"),
+    ((0, 1, 50, 58, 118, 279, 45, 46, 76, 174, 219, 220, 306, 110, 111, 280, 282, 283), "Off-hand slot only"),
     ((41, 96, 212), "Main-hand or off-hand slot")) for n in numbers}
 
 

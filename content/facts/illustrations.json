@@ -1336,22 +1336,22 @@
     {
       "id": "item-38-illustration",
       "entity": "item-38",
-      "file_title": "File:Campfire icon (cropped).png",
+      "file_title": "File:Campfire icon (1.0.5.0, cropped).png",
       "caption": "Campfire inventory icon.",
       "creator": "Edym Pixels",
-      "sha256": "c555ec2c69494eaac35c32776e454e72ab00d08e0adcacf96086069d890ab6a2",
+      "sha256": "fbd13d3148705864b19473f0b8dd93a5f680b612e238eb057e6b7d80f2856c3d",
       "rights_status": "approved",
-      "rights_basis": "Permission reported by the wiki operator for public-wiki display",
-      "rights_note": "The wiki operator confirmed permission to display game artwork publicly on 2026-09-25. This is not a license to redistribute game assets through the source repository.",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
       "confidence": "inferred",
       "evidence": [
         {
-          "source": "game-data",
+          "source": "game-data-1050",
           "section": "gml_Object_databank_Alarm_1",
           "key": "itemDB[38].sprite/pic"
         },
         {
-          "source": "items-en",
+          "source": "items-en-1050",
           "section": "ItemTitles",
           "key": "38"
         }
@@ -1362,8 +1362,8 @@
         "source_scale": 8
       },
       "cropped_from": {
-        "file_title": "File:Campfire icon.png",
-        "sha256": "de46e502c9fe0ff7a8d492a4e90a87c0c89472c18bf082a4f1e6a219b09bc03a",
+        "file_title": "File:Campfire icon (1.0.5.0).png",
+        "sha256": "8287a3a9c8c5aff25b8f4ed40a3357637f4d9369e370c8c0aceb43ccb6cf168f",
         "pixel_art": {"width": 256, "height": 256, "source_scale": 8},
         "left": 8,
         "top": 24
@@ -13547,6 +13547,481 @@
         "left": 0,
         "top": 10
       }
+    },
+    {
+      "id": "item-298-illustration",
+      "entity": "item-298",
+      "file_title": "File:Simple Cairn icon (cropped).png",
+      "caption": "Simple Cairn inventory icon.",
+      "creator": "Edym Pixels",
+      "sha256": "5d7312024392d931dc02c70f01115fc28ad041cfd308aa3bb361ff6524a59103",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[298].sprite/pic"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "298"
+        }
+      ],
+      "pixel_art": {
+        "width": 70,
+        "height": 225,
+        "source_scale": 5
+      },
+      "cropped_from": {
+        "file_title": "File:Simple Cairn icon.png",
+        "sha256": "d5175b9b0e3f8008eadf164fc9b708e1064af04bbd6794dc2aa3e5f4ad25ae15",
+        "pixel_art": {
+          "width": 80,
+          "height": 240,
+          "source_scale": 5
+        },
+        "left": 5,
+        "top": 10
+      }
+    },
+    {
+      "id": "item-299-illustration",
+      "entity": "item-299",
+      "file_title": "File:Distinct Cairn icon (cropped).png",
+      "caption": "Distinct Cairn inventory icon.",
+      "creator": "Edym Pixels",
+      "sha256": "5e3d71af3981ee6fc53adb3e73f24cd91aacccd35d7a57a8221ea562ac7bb5a0",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[299].sprite/pic"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "299"
+        }
+      ],
+      "pixel_art": {
+        "width": 65,
+        "height": 210,
+        "source_scale": 5
+      },
+      "cropped_from": {
+        "file_title": "File:Distinct Cairn icon.png",
+        "sha256": "2f1eddff1d35b4980aa42c10eb0e935ed1df1949b7f634cdbd417f22906e4060",
+        "pixel_art": {
+          "width": 80,
+          "height": 240,
+          "source_scale": 5
+        },
+        "left": 10,
+        "top": 20
+      }
+    },
+    {
+      "id": "item-300-illustration",
+      "entity": "item-300",
+      "file_title": "File:Ancient Energy icon (cropped).png",
+      "caption": "Ancient Energy inventory icon.",
+      "creator": "Edym Pixels",
+      "sha256": "62eb62fef82ee59e4f06673286ecbe22cb597ab9770dfd81e3c5e55fd6acdc9b",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[300].sprite/pic"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "300"
+        }
+      ],
+      "pixel_art": {
+        "width": 96,
+        "height": 208,
+        "source_scale": 8
+      },
+      "cropped_from": {
+        "file_title": "File:Ancient Energy icon.png",
+        "sha256": "44e7fae1ea6de74c0878012280dca03bd40a1c2e2ee2c5356650a24bcdc6eca2",
+        "pixel_art": {
+          "width": 128,
+          "height": 256,
+          "source_scale": 8
+        },
+        "left": 16,
+        "top": 24
+      }
+    },
+    {
+      "id": "item-302-illustration",
+      "entity": "item-302",
+      "file_title": "File:Flask of Ancient Flames icon (cropped).png",
+      "caption": "Flask of Ancient Flames inventory icon.",
+      "creator": "Edym Pixels",
+      "sha256": "a7d327a63b86648c5ca6e4a26441e3adc9d9495a7c388417de0ea53050d7018a",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[302].sprite/pic"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "302"
+        }
+      ],
+      "pixel_art": {
+        "width": 112,
+        "height": 224,
+        "source_scale": 8
+      },
+      "cropped_from": {
+        "file_title": "File:Flask of Ancient Flames icon.png",
+        "sha256": "79bd6880de13b2ad4db516092fea10a81f4b38ed4afc6ec389fe3391de686d13",
+        "pixel_art": {
+          "width": 128,
+          "height": 256,
+          "source_scale": 8
+        },
+        "left": 8,
+        "top": 16
+      }
+    },
+    {
+      "id": "item-303-illustration",
+      "entity": "item-303",
+      "file_title": "File:Time Bender's Brew icon (cropped).png",
+      "caption": "Time Bender's Brew inventory icon.",
+      "creator": "Edym Pixels",
+      "sha256": "bd64e2eaad7029b59c12248ad7c54d29d535434abf37745541251bb5289782b6",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[303].sprite/pic"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "303"
+        }
+      ],
+      "pixel_art": {
+        "width": 72,
+        "height": 208,
+        "source_scale": 8
+      },
+      "cropped_from": {
+        "file_title": "File:Time Bender's Brew icon.png",
+        "sha256": "e0573d4a1c75f33dbe1b24b13853a7b422f0e06827e244d3f3154c3f698b630e",
+        "pixel_art": {
+          "width": 128,
+          "height": 256,
+          "source_scale": 8
+        },
+        "left": 32,
+        "top": 24
+      }
+    },
+    {
+      "id": "item-304-illustration",
+      "entity": "item-304",
+      "file_title": "File:Ancient Antidote icon (cropped).png",
+      "caption": "Ancient Antidote inventory icon.",
+      "creator": "Edym Pixels",
+      "sha256": "82cfde837f9c27ccb18a3f32b579890bd4ed1bd55683265c62725057fef615e8",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[304].sprite/pic"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "304"
+        }
+      ],
+      "pixel_art": {
+        "width": 64,
+        "height": 216,
+        "source_scale": 8
+      },
+      "cropped_from": {
+        "file_title": "File:Ancient Antidote icon.png",
+        "sha256": "0b2222b60dc5104b10298efea05bc9ebdf6794f4437fd58e95576bdc3c8582b2",
+        "pixel_art": {
+          "width": 128,
+          "height": 256,
+          "source_scale": 8
+        },
+        "left": 32,
+        "top": 16
+      }
+    },
+    {
+      "id": "item-305-illustration",
+      "entity": "item-305",
+      "file_title": "File:Potion of Silt Blood icon (cropped).png",
+      "caption": "Potion of Silt Blood inventory icon.",
+      "creator": "Edym Pixels",
+      "sha256": "771d9577f88c9b756c67217d5476b19018adc12a2e12506ef628cb3c00934704",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[305].sprite/pic"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "305"
+        }
+      ],
+      "pixel_art": {
+        "width": 104,
+        "height": 224,
+        "source_scale": 8
+      },
+      "cropped_from": {
+        "file_title": "File:Potion of Silt Blood icon.png",
+        "sha256": "a90acb0ab8ddb7fa0255e8f4a91c49b669a6d5dc11a684f82683dd53183e8766",
+        "pixel_art": {
+          "width": 128,
+          "height": 256,
+          "source_scale": 8
+        },
+        "left": 16,
+        "top": 16
+      }
+    },
+    {
+      "id": "item-306-illustration",
+      "entity": "item-306",
+      "file_title": "File:Poison Arrow IV icon (cropped).png",
+      "caption": "Poison Arrow IV inventory icon.",
+      "creator": "Edym Pixels",
+      "sha256": "f77ee9d5fe7a0be5f5c0688f78e12679b7fd48c49d33fbae924df273fe068595",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[306].sprite/pic"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "306"
+        }
+      ],
+      "pixel_art": {
+        "width": 70,
+        "height": 230,
+        "source_scale": 5
+      },
+      "cropped_from": {
+        "file_title": "File:Poison Arrow IV icon.png",
+        "sha256": "73fdcaa544cad44bf3013900a3dccc0fbe43afd3eb3f3baa26ca7d4ae91c7346",
+        "pixel_art": {
+          "width": 80,
+          "height": 240,
+          "source_scale": 5
+        },
+        "left": 10,
+        "top": 5
+      }
+    },
+    {
+      "id": "item-307-illustration",
+      "entity": "item-307",
+      "file_title": "File:Sight of the Scaalmyr icon (cropped).png",
+      "caption": "Sight of the Scaalmyr inventory icon.",
+      "creator": "Edym Pixels",
+      "sha256": "652dcfc3623f5da46dcbf54033ade1045360886e38e96923d092326b74ab2d28",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[307].sprite/pic"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "307"
+        }
+      ],
+      "pixel_art": {
+        "width": 112,
+        "height": 200,
+        "source_scale": 8
+      },
+      "cropped_from": {
+        "file_title": "File:Sight of the Scaalmyr icon.png",
+        "sha256": "00a5495e620f463ca4ad8255ffe758dd3eaca8f4bcfa5bc85af47919a2d252f3",
+        "pixel_art": {
+          "width": 128,
+          "height": 256,
+          "source_scale": 8
+        },
+        "left": 8,
+        "top": 24
+      }
+    },
+    {
+      "id": "item-308-illustration",
+      "entity": "item-308",
+      "file_title": "File:Intact Bat Eye icon (cropped).png",
+      "caption": "Intact Bat Eye inventory icon.",
+      "creator": "Edym Pixels",
+      "sha256": "da922ecc89a5232cbc3164150c76d7cfab11b9de80a687784288af96b95d1e48",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[308].sprite/pic"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "308"
+        }
+      ],
+      "pixel_art": {
+        "width": 88,
+        "height": 96,
+        "source_scale": 8
+      },
+      "cropped_from": {
+        "file_title": "File:Intact Bat Eye icon.png",
+        "sha256": "e40e2d903230304b462af1b8281f00a9459ff1ddcbc65d946b3fb2a1510d852b",
+        "pixel_art": {
+          "width": 128,
+          "height": 128,
+          "source_scale": 8
+        },
+        "left": 16,
+        "top": 24
+      }
+    },
+    {
+      "id": "item-309-illustration",
+      "entity": "item-309",
+      "file_title": "File:Salve of Wonders icon (cropped).png",
+      "caption": "Salve of Wonders inventory icon.",
+      "creator": "Edym Pixels",
+      "sha256": "4bb96792faacf808cc95e25a92f9a3a8305e9705efc142d80b6f7ac262ec92f1",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[309].sprite/pic"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "309"
+        }
+      ],
+      "pixel_art": {
+        "width": 96,
+        "height": 192,
+        "source_scale": 8
+      },
+      "cropped_from": {
+        "file_title": "File:Salve of Wonders icon.png",
+        "sha256": "e62bbab7f073fd86ab9647e862d4ad5b14ed62051dc18726f5db74eaf709fa27",
+        "pixel_art": {
+          "width": 128,
+          "height": 256,
+          "source_scale": 8
+        },
+        "left": 16,
+        "top": 32
+      }
+    },
+    {
+      "id": "ancient-brewery-illustration",
+      "file_title": "File:Ancient Brewery sprite (cropped).png",
+      "caption": "Ancient Brewery workstation appearance.",
+      "creator": "Edym Pixels",
+      "sha256": "ffb4d701ed64fe1a5332998022988b07a6188584a3871521c4855cbd971e19c4",
+      "rights_status": "approved",
+      "rights_basis": "Developer permission for public-wiki display of game artwork and screenshots",
+      "rights_note": "The wiki operator confirmed on 2026-10-14 that the developer created the game's artwork and has approved artwork and screenshots on the wiki. This is not a license to redistribute game assets through the source repository.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_mapcreations",
+          "key": "dungeonlike_areas.station301.sprite/frame17"
+        }
+      ],
+      "pixel_art": {
+        "width": 112,
+        "height": 136,
+        "source_scale": 8
+      },
+      "cropped_from": {
+        "file_title": "File:Ancient Brewery sprite.png",
+        "sha256": "7376999ce91cb7c6bfa037e7bc7f648b29c08cf3e870e7b213747ced5e397920",
+        "pixel_art": {
+          "width": 128,
+          "height": 192,
+          "source_scale": 8
+        },
+        "left": 8,
+        "top": 48
+      },
+      "station": "ancient-brewery"
     }
   ]
 }

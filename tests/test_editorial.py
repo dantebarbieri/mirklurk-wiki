@@ -99,12 +99,59 @@ class EditorialTests(unittest.TestCase):
         self.assertEqual(turnip["quantity"], {"min": 0, "max": 2})
         self.assertEqual({ref["source"] for ref in turnip["evidence"]}, {"game-data-1028"})
         self.assertIn("NatureData1-or3-override", turnip["evidence"][1]["key"])
-        self.assertIn("UI file lacks three keys", self.pages["Game mechanics"])
-        self.assertIn("Bestiary file lacks 43 creature-title keys", self.pages["Game mechanics"])
+        self.assertIn("UI file still lacks three keys", self.pages["Game mechanics"])
+        self.assertIn("Bestiary files now cover every corresponding English key", self.pages["Game mechanics"])
         self.assertIn("literal word <code>unknown</code>", self.pages["Game mechanics"])
         self.assertIn("release date is unconfirmed", self.pages["Version 1.0.2.8"])
         self.assertNotIn("released on", self.pages["Version 1.0.2.8"])
         self.assertIn("third-person address", self.pages["Version 1.0.2.8"])
+
+    def test_patch_1050_keeps_brewery_generation_and_consumable_limits_explicit(self):
+        brewery = self.pages["Ancient Brewery"]
+        self.assertIn("37.5%", brewery)
+        self.assertIn("Already generated areas are not retrofitted", brewery)
+        self.assertIn("not an item that can be carried or crafted", brewery)
+        self.assertNotIn("item-301", {row["id"] for row in self.data["entities"]})
+        recipes = [row for row in self.data["entries"]
+                   if row["kind"] == "recipe" and row["details"]["station"] == "Ancient Brewery"]
+        self.assertEqual(len(recipes), 8)
+        arrow = next(row for row in recipes if row["details"]["outputs"][0]["item"] == "item-306")
+        self.assertEqual(arrow["details"]["outputs"], [{"item": "item-306", "quantity": 4}])
+        self.assertIn("not a flat 3.4 damage", self.pages["Poison Arrow IV"])
+        self.assertIn("does not fill every wounded or missing health cell", self.pages["Salve of Wonders"])
+        self.assertIn("not a uniform roll", self.pages["Intact Bat Eye"])
+        self.assertIn("4.5 tiles", self.pages["Dark Vision"])
+        self.assertIn("does not create a missing map", self.pages["Placing objects"])
+        self.assertIn("direct dismantle branches do not spend AP", self.pages["Placing objects"])
+        self.assertIn("80-tile-ring search limit", self.pages["Areas"])
+        self.assertIn("0.256", self.pages["Distinct Cairn"])
+        self.assertIn("0.35", self.pages["Flask of Fire"])
+        image = image_for("item-38", self.data["illustrations"])
+        self.assertEqual(image["file_title"], "File:Campfire icon (1.0.5.0, cropped).png")
+        self.assertEqual(image["cropped_from"]["file_title"], "File:Campfire icon (1.0.5.0).png")
+
+    def test_patch_1051_prices_capacity_saved_contents_and_optional_controls(self):
+        oil = self.pages["Lamp Oil"]
+        for phrase in ("220 oil units", "up to 10 units", "keeps its saved amount",
+                       "full bottle still weighs 1.6 kg", "5-121 units"):
+            self.assertIn(phrase, oil)
+        self.assertIn("100 and 120 fuel units", oil)
+        for entity in ("item-110", "item-112"):
+            row = next(r for r in self.catalog["unit_prices"]["prices"] if r["entity"] == entity)
+            self.assertEqual(row["value"], 5)
+            self.assertEqual(row["evidence"][0]["source"], "game-data-1051")
+        pools = {row["id"]: row for row in self.catalog["acquisition"]["pools"]}
+        self.assertNotIn("item-110", pools["skeleton-outdoors"]["eligible_item_ids"])
+        self.assertIn("item-112", pools["skeleton-indoors"]["eligible_item_ids"])
+        controls = self.pages["Controls"]
+        self.assertIn("off by default when no preference has been saved", controls)
+        self.assertIn("choice is saved between sessions", controls)
+        self.assertIn("Mouse control is unchanged".lower(), controls.lower())
+        self.assertNotIn("the cursor now snaps", controls)
+        version = self.pages["Version 1.0.5.1"]
+        self.assertIn("5-82", version)
+        self.assertIn("22 December 2026", version)
+        self.assertNotIn("This wiki shows 1.0.5.0 values", self.pages["Version 1.0.5.0"])
 
     def test_construction_action_listing_shows_its_world_sprite(self):
         # Finish Raft is never an {{Item}}, but the Items list still shows its reviewed world sprite.

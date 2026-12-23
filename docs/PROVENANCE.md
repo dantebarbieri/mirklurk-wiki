@@ -1552,6 +1552,154 @@ this patch. Normal publisher ownership checks must continue to skip that
 article, without adoption or overwrite. Any later source reconciliation
 requires independent fact verification; this release does not perform it.
 
+## Version 1.0.5.0 update
+
+The official Steam announcement names **1.0.5.0** and was published at
+08:06:14 UTC on **21 December 2026**. The public menu, version check and save
+writer agree. The direct comparison is against 1.0.2.8: 32 of 284 code
+entries change, with no added or removed entries. `game-data-1050` records
+the new binary. All 40 runtime language files were independently compared
+with the analysis copies; 17 new fingerprints cover Items and UI in eight
+languages plus Turkish Bestiary. The remaining 23 fingerprints are reused.
+
+Eleven definitions, 298-300 and 302-309, add the two Cairns, Ancient Energy,
+Flask of Ancient Flames, Time Bender's Brew, Ancient Antidote, Potion of Silt
+Blood, Poison Arrow IV, Sight of the Scaalmyr, Intact Bat Eye and Salve of
+Wonders. Names cite `ItemTitles` in `items-en-1050`; numeric profiles cite
+`gml_Object_databank_Alarm_1`. Station 301 is Ancient Brewery, not an item
+definition or a portable twelfth item.
+
+The initializer and effective values remain distinct. The numeric-ID recipe
+pass gives the Cairns weight 1.12, Ancient Energy 0.92 and Poison Arrow IV
+0.17 per arrow. Its recipe produces four arrows. Price sums one value per
+component row, not quantity; the value adjustment uses nearest-even
+`round`, as documented by GameMaker. Thus Distinct Cairn is **0.256 silver**,
+not the half-up result 0.264. Both Cairns retain fractional-copper base
+values through the existing base-value display; no integer coin rounding
+or new merchant stock is inferred. Flask of Fire's initializer remains
+0.35, but the new thrown-item exemption makes that its effective weight
+instead of the old 0.17. Other existing processed item values are unchanged.
+
+The ten new recipes cite the initializers, personal menu or
+`menu_psynch`'s active station-301 branch, ingredient checks and crafting
+yield handler. Eight belong to Ancient Brewery; two Cairns belong to the
+personal crafting menu. `dungeonlike_areas` adds the brewery on a 37.5%
+roll in the ordinary ruin-interior branch outside the active stage-eight
+quest branch. `manager_area_Alarm_2` loads existing saved areas before that
+generation path; there is no retroactive injection or global ruin guarantee.
+`station_turnpass` preserves its infinite activity threshold. The new
+generation draws can change later seeded interior choices.
+
+Cairn placement, height-gated pale versus ungated orange map markers,
+existing-map requirement, dismantling refunds and overlap redraw cite
+`cursor_Draw_73`, `area_map_add_special`, `area_map_remove_special`,
+`UI_Draw_64` and `obj_station_Destroy_0`. The displayed dismantle AP is not
+described as charged: the direct branches do not call the AP helpers.
+Normal placement still does. The shared sleep-menu structure does not make
+a cairn a bed.
+
+`player_item_consume` verifies the new stamina timer, capped AP restoration
+and Wellbeing loss, all-cell poison and bleeding removal, burned-cell
+restoration and Dark Vision sources. `player_endturn`,
+`player_get_viewradius`, the guarded save/load fields and UI effect 32
+verify timer stacking, one-turn decay and a 72-unit dark-radius floor,
+not a universal four-tile maximum. Intact Bat Eye still performs the normal
+food/sickness check. Poison Arrow IV's encoded extra damage is 3-4 per
+positive attack-pattern cell, not a flat 3.4; projectile and attack callers
+are cited. The ancient fire flask uses 10 damage within radius 32, compared
+with the ordinary fire flask's 5.
+
+Ihar gains the existing Steel Buckler at its shared fixed full-condition
+value; merchant stock remains unlimited. Two new corpse entries cite
+`obj_being_Alarm_0` and `loot_amountchances`: Mirkfang and Giant Mirkfang
+each roll zero, one or two eyes with probabilities 11/18, 5/18 and 1/9.
+The amount helper is not uniform over that range. Independent models
+reproduce all thirteen old treasure pools exactly; only the two unrestricted
+corpse pools gain Intact Bat Eye. Other new items are explicitly excluded
+from general random treasure. Candidate selection now includes IDs through
+309; undefined station 301 is not made into an item.
+
+Controls and Areas own the inventory snapping, corrected controller
+examine prompt, reverse blocked-path cleanup and conditional saved-wall
+recovery. New sounds include distinct bleeding removal and brewing/effect
+feedback. The announcement's quick-key fix has no new matching persistence
+delta against 1.0.2.8; the camera coordinate recovery check is not presented
+as proof of every reported transition fix.
+
+Turkish now matches all 199 English Bestiary keys and all 442 item keys.
+Nature and Keys remain complete. UI is 546/549: `DEMO/End`,
+`InGame/Proceed` and `TTtitles/40` remain absent. The two Bestiary placeholders
+are corrected. These are coverage observations, not a translation-quality
+certification, and the missing-key `unknown` lookup behavior is unchanged.
+
+Totals become **168 sources, 396 entities, 107 facts and 385 entries**.
+The original 293-entry handoff changes only its already-amended loot
+algorithm; new rows append. The 648 profiles preserve 3,259 scalars;
+154 grids are unchanged. Metadata covers 435 illustrations and 355 crops.
+Twenty-six new private PNGs cover eleven items, the brewery and versioned
+Campfire originals/crops. Old Campfire Files and all human contributions
+remain untouched. The human Strider page and screenshot are explicitly
+preserved; normal publisher ownership checks must continue to skip Strider.
+
+The four JSON publication caps increase narrowly to fit the reviewed new
+records: game 704 KiB, catalog 656 KiB, details 784 KiB and illustrations
+560 KiB. Provenance documentation grows from 136 to 144 KiB, image documentation
+from 44 to 46 KiB, and the directly affected follow-up test from 20 to 21 KiB.
+No game assets, raw text, decompiled source or private analysis
+paths enter the repository.
+
+## Version 1.0.5.1 update
+
+The Steam announcement was posted at 08:36:35 UTC on 22 December 2026.
+The installed public menu and version check identify 1.0.5.1. Compared with
+1.0.5.0, nine of 284 code entries changed. All 294 processed item definitions
+were recalculated in numeric ID order with nearest-even rounding: only Lantern
+110 and Lamp Oil 112 change price, both to 5 silver. Lamp Oil's literal
+maximum durability, used as oil capacity, changes from 150 to 220.
+Distinct Cairn 299 remains 0.256 silver; no other processed price or weight
+changes. No new item, recipe, sprite, sound or world-generation change belongs
+to this patch.
+
+Nine sources are added: `game-data-1051` and the English, Chinese, Spanish,
+German, Polish, Brazilian Portuguese, Russian and Turkish UI fingerprints.
+All eight UI files gain `Menus.InventorySnap`; the other 32 language files
+are unchanged. The new key is present in all eight languages, not missing
+from the seven non-English interfaces. Turkish's three older UI gaps remain.
+
+The two item profiles and purchase/base-value rows are amended in place and
+cited to `gml_Object_databank_Alarm_1`. `gml_GlobalScript_scr_items` establishes
+the constructor's full-new-bottle capacity and preserved saved quantity,
+`items_bonus_compatible` and `items_bonus_apply` retain the up-to-ten-unit
+refill, and `item_get_realweight` retains 0.4 plus 1.2 times the current fill
+fraction. A full bottle remains 1.6 kg. The unchanged treasure expression
+uses the new capacity: nearest-even rounding gives the old upper bound 82
+from 150 times 0.55 and the new upper bound 121 from 220 times 0.55.
+Neither capacity change refills an existing saved bottle nor changes a
+lantern's own 100/120-unit fuel capacity.
+
+The independent treasure model reproduces all thirteen previous pool sets
+before applying the two price changes. Only outdoor skeletons lose Lantern
+and indoor skeletons gain Lamp Oil. These candidate changes do not imply
+equal probabilities or guaranteed drops. Pool evidence and the existing
+loot-distribution algorithm are amended; no other membership changes.
+
+The existing controller-inventory algorithm now describes an optional
+default-off checkbox, backed by `gml_Room_rm_int_Create`,
+`gml_Object_obj_menu_Draw_64`, `gml_Object_obj_menu_Alarm_10`,
+`gml_Object_cursor_Step_1` and `gml_Object_UI_Draw_64`. The menu's existing
+Destroy and Alarm 4 paths call the settings writer. The existing deadzone,
+six-tick repeat and inventory bounds remain; mouse navigation is unchanged.
+Reset layout/hover and stick-swap hover changes stay on the Version page.
+The Controls guide carries the setting's visible behavior; the adjacent
+algorithm carries its source references without exceeding the guide's
+sixteen-reference limit.
+
+The combined publication retains every 1.0.5.0 item, recipe and artwork
+addition. It adds no further image imports and does not change the protected
+human Strider article or screenshot. Version 1.0.5.0 remains historical;
+the current build, latest-version links and acquisition caveats advance
+to 1.0.5.1.
+
 ## Build output
 
 The builder reads exactly the named authored pages and vetted JSON. It sorts
