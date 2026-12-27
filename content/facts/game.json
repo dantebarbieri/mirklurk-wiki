@@ -3,7 +3,7 @@
   "game": {
     "name": "MirkLurk",
     "developer": null,
-    "build": "1.0.2.8",
+    "build": "1.0.5.1",
     "steam_app_id": 3972980
   },
   "sources": [
@@ -906,6 +906,168 @@
       "path": "Languages\\Turkish\\UI.ini",
       "sha256": "f82fe96784b4f20fd685f7be470fb5264a13d317482fe0da766f4fdc08d0bb5f",
       "build": "1.0.2.8"
+    },
+    {
+      "id": "game-data-1050",
+      "path": "data.win",
+      "sha256": "10919d81031bc28008551a4591d87735846fb09868e76ea5acca03febb1694c5",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "items-zh-1050",
+      "path": "Languages\\Chinese\\Items.ini",
+      "sha256": "b39d79a62cd2e148809c6ab9f696d2ab93ef884f7628c9cad61c390f2d98ee83",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "ui-zh-1050",
+      "path": "Languages\\Chinese\\UI.ini",
+      "sha256": "dc5b80d49fb18cf69d1d992d86b95f26e1b628c449ce4e291c03ac26cf5d5e6e",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "items-en-1050",
+      "path": "Languages\\English\\Items.ini",
+      "sha256": "e12932259d79785dc9e3bfd349209b347e70399228b993e3d504dc9596239fda",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "ui-en-1050",
+      "path": "Languages\\English\\UI.ini",
+      "sha256": "c5c08778a03754057c826acb1acf25929524c1a6f612589d3298d4008844a6b0",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "items-es-1050",
+      "path": "Languages\\Español\\Items.ini",
+      "sha256": "30ac77ec53906c3f89b5b12c3284732c943af43465c05ddb997c088bd097a92f",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "ui-es-1050",
+      "path": "Languages\\Español\\UI.ini",
+      "sha256": "621f3dfacd2475fd4df14597d70fb045bfcefd1eca112c834ef8f1f28d6edd58",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "items-de-1050",
+      "path": "Languages\\German\\Items.ini",
+      "sha256": "a495ac07278fc3bfcbc480c954078a8d9a845076206755b04876594090640883",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "ui-de-1050",
+      "path": "Languages\\German\\UI.ini",
+      "sha256": "8788ee50433cb53b8b850ff3c1a2016d658992aae1a57fd8a429420d4dfbd22d",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "items-pl-1050",
+      "path": "Languages\\Polish\\Items.ini",
+      "sha256": "ff3c18a9ad483ec3fd4ed72a6314b0a66169f8802bb6951b59b57f7fc9a08b3b",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "ui-pl-1050",
+      "path": "Languages\\Polish\\UI.ini",
+      "sha256": "c964badbd27aa1cdb1e2491d2c4d350a3f513378808149ea9a06d5d81c0c2edb",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "items-pt-1050",
+      "path": "Languages\\Portuguese (Brazil)\\Items.ini",
+      "sha256": "1768d075c0671479cedbf56be71734f68fcfe6f179edbc853a4b807a1a406441",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "ui-pt-1050",
+      "path": "Languages\\Portuguese (Brazil)\\UI.ini",
+      "sha256": "08b4c04dcdc2e99e97e217de62c19fec443a70ec2c2e34c6ebc9cab3957d23fc",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "items-ru-1050",
+      "path": "Languages\\Russian\\Items.ini",
+      "sha256": "c0cf54cfc6874527c8f13100ca97f9670521eca0eba5ce40f5bbe7401f6085e7",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "ui-ru-1050",
+      "path": "Languages\\Russian\\UI.ini",
+      "sha256": "1daed5c03b3b2f88ed853f54680aa0f20471daa997ea4ebf1548f9691fce06e7",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "beings-tr-1050",
+      "path": "Languages\\Turkish\\Bestiary.ini",
+      "sha256": "1e8316136cb1f4dbc82e289808a4fd955dc8ef3d57bcf4e13445ac854fcaff6e",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "items-tr-1050",
+      "path": "Languages\\Turkish\\Items.ini",
+      "sha256": "bdd33589464af354f374bb05019dc143911b516bc723f4f6210564c9cfbff6cd",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "ui-tr-1050",
+      "path": "Languages\\Turkish\\UI.ini",
+      "sha256": "eacb1aa2d45f70f5bb74610dd6bd96112e16503fe315ec81c49ff4bc98c27334",
+      "build": "1.0.5.0"
+    },
+    {
+      "id": "game-data-1051",
+      "path": "data.win",
+      "sha256": "2bd48042216356b70da6882a9c640fabe82347c1b3222e925f37308ce9086f57",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-zh-1051",
+      "path": "Languages\\Chinese\\UI.ini",
+      "sha256": "5c85fff41901f841262f910a05bd34579ded3ed8a985b5a9427a108ffb7e3ca6",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-en-1051",
+      "path": "Languages\\English\\UI.ini",
+      "sha256": "910e56654b90d632964595fa66ae5fe852d5bdd1030bd587ad1f7e761b70c8d4",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-es-1051",
+      "path": "Languages\\Español\\UI.ini",
+      "sha256": "fd241674c5da84a9cc304438869cfe17e9acfbcc2df3f31384ed14f208171c03",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-de-1051",
+      "path": "Languages\\German\\UI.ini",
+      "sha256": "038b2824663701368b586cc52f6db83b65fad143e83006bb32d3af97085505db",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-pl-1051",
+      "path": "Languages\\Polish\\UI.ini",
+      "sha256": "d21c17922d3253f584a3031769cd69a139387bb112553eb808dda00f30c4c447",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-pt-1051",
+      "path": "Languages\\Portuguese (Brazil)\\UI.ini",
+      "sha256": "a4ff00e96309d7545d09b086c91b898f1103377fd0599b29d33fe867e8a8eee8",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-ru-1051",
+      "path": "Languages\\Russian\\UI.ini",
+      "sha256": "68051432c76e16d0f663f7807ddc327096785a59b5ddae0cb325fcdf3fd63b68",
+      "build": "1.0.5.1"
+    },
+    {
+      "id": "ui-tr-1051",
+      "path": "Languages\\Turkish\\UI.ini",
+      "sha256": "dcec34d8d51633201c02a246e22ddb20a8a23f5e527ab53249b08adc03d22710",
+      "build": "1.0.5.1"
     }
   ],
   "entities": [
@@ -5793,6 +5955,149 @@
           "source": "items-en-1018",
           "section": "ItemTitles",
           "key": "297"
+        }
+      ]
+    },
+    {
+      "id": "item-298",
+      "category": "item",
+      "name": "Simple Cairn",
+      "confidence": "observed",
+      "evidence": [
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "298"
+        }
+      ]
+    },
+    {
+      "id": "item-299",
+      "category": "item",
+      "name": "Distinct Cairn",
+      "confidence": "observed",
+      "evidence": [
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "299"
+        }
+      ]
+    },
+    {
+      "id": "item-300",
+      "category": "item",
+      "name": "Ancient Energy",
+      "confidence": "observed",
+      "evidence": [
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "300"
+        }
+      ]
+    },
+    {
+      "id": "item-302",
+      "category": "item",
+      "name": "Flask of Ancient Flames",
+      "confidence": "observed",
+      "evidence": [
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "302"
+        }
+      ]
+    },
+    {
+      "id": "item-303",
+      "category": "item",
+      "name": "Time Bender's Brew",
+      "confidence": "observed",
+      "evidence": [
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "303"
+        }
+      ]
+    },
+    {
+      "id": "item-304",
+      "category": "item",
+      "name": "Ancient Antidote",
+      "confidence": "observed",
+      "evidence": [
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "304"
+        }
+      ]
+    },
+    {
+      "id": "item-305",
+      "category": "item",
+      "name": "Potion of Silt Blood",
+      "confidence": "observed",
+      "evidence": [
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "305"
+        }
+      ]
+    },
+    {
+      "id": "item-306",
+      "category": "item",
+      "name": "Poison Arrow IV",
+      "confidence": "observed",
+      "evidence": [
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "306"
+        }
+      ]
+    },
+    {
+      "id": "item-307",
+      "category": "item",
+      "name": "Sight of the Scaalmyr",
+      "confidence": "observed",
+      "evidence": [
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "307"
+        }
+      ]
+    },
+    {
+      "id": "item-308",
+      "category": "item",
+      "name": "Intact Bat Eye",
+      "confidence": "observed",
+      "evidence": [
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "308"
+        }
+      ]
+    },
+    {
+      "id": "item-309",
+      "category": "item",
+      "name": "Salve of Wonders",
+      "confidence": "observed",
+      "evidence": [
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "309"
         }
       ]
     },
@@ -18570,23 +18875,34 @@
       "confidence": "inferred",
       "evidence": [
         {
-          "source": "game-data-1018",
+          "source": "game-data-1050",
           "section": "gml_GlobalScript_scr_items",
-          "key": "loot_amountchances;treasure_get_lootarray.irandom(297)"
+          "key": "loot_amountchances;treasure_get_lootarray.irandom(309)"
         },
         {
           "source": "game-data",
           "section": "gml_GlobalScript_scr_items",
           "key": "loot_amountchances/treasure_get_lootarray"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "treasure_get_lootarray.item112.i_r[5,round[durabilityMax*0.55]]"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[110].price5/itemDB[112].price5/durabilityMax220"
         }
       ],
       "details": {
         "page": "Loot tables",
         "steps": [
           "The amount helper builds progressively wider inclusive integer draws from the minimum up to the stated maximum, then chooses one of those draws uniformly. Low quantities therefore occur more frequently.",
-          "The treasure helper repeatedly samples an item ID from zero through 297, rejecting undefined or nonlootable entries and entries that fail budget, minimum-value, type, size or story conditions.",
+          "The treasure helper repeatedly samples an item ID from zero through 309, rejecting undefined or nonlootable entries and entries that fail budget, minimum-value, type, size or story conditions.",
           "Accepted items reduce the remaining value budget. Defined-item attempts increment a counter capped at 500; undefined-item draws and the early story-gated rejection are not counted.",
-          "Durability and stack size can be randomized after selection. Listed shared bonus checks are additive rather than mutually exclusive weights."
+          "Durability and stack size can be randomized after selection. Listed shared bonus checks are additive rather than mutually exclusive weights.",
+          "A selected Lamp Oil bottle contains 5-121 units. The new 220-unit capacity raises the old 5-82-unit treasure range; it does not change how likely an item is to be selected. Candidate prices and the remaining budget still decide eligibility."
         ],
         "fact_ids": []
       }
@@ -23353,6 +23669,908 @@
           "Keyboard input is held, so it can repeat while you keep hovering an item. Controller input is a press. Each attempt briefly pauses further interface actions.",
           "The game searches up to two tile rings around you and chooses the nearest eligible position in the first successful ring. Your own position and ordinary ground piles can qualify, so this is not a promise of an empty adjacent tile. Other container types are excluded. If no position qualifies, the item stays in inventory.",
           "Drop rebinding is unreliable in 1.0.2.5; use the default bindings."
+        ],
+        "fact_ids": []
+      }
+    },
+    {
+      "id": "recipe-personal-crafting-menu-298",
+      "kind": "recipe",
+      "title": "Simple Cairn at Personal crafting menu",
+      "summary": "Listed inputs and yield are the base recipe. Skill or station modifiers can reduce AP expenditure or ingredient consumption; this is not a claim about every effective crafting cost.",
+      "conditions": "Requires the listed ingredients and sufficient AP.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[298].components/craftCost/craftReturn"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_obj_player_Create_0",
+          "key": "myCraftingMenu.item[298]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_inventory_has_reqs/player_inventory_lose_reqs"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "crafting.result.craftReturn/item_receive"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "298"
+        }
+      ],
+      "details": {
+        "station": "Personal crafting menu",
+        "inputs": [
+          {
+            "item": "item-37",
+            "quantity": 8
+          }
+        ],
+        "outputs": [
+          {
+            "item": "item-298",
+            "quantity": 1
+          }
+        ],
+        "cost": {
+          "amount": 4,
+          "unit": "base AP"
+        }
+      }
+    },
+    {
+      "id": "recipe-personal-crafting-menu-299",
+      "kind": "recipe",
+      "title": "Distinct Cairn at Personal crafting menu",
+      "summary": "Listed inputs and yield are the base recipe. Skill or station modifiers can reduce AP expenditure or ingredient consumption; this is not a claim about every effective crafting cost.",
+      "conditions": "Requires the listed ingredients and sufficient AP.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[299].components/craftCost/craftReturn"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_obj_player_Create_0",
+          "key": "myCraftingMenu.item[299]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_inventory_has_reqs/player_inventory_lose_reqs"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "crafting.result.craftReturn/item_receive"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "299"
+        }
+      ],
+      "details": {
+        "station": "Personal crafting menu",
+        "inputs": [
+          {
+            "item": "item-37",
+            "quantity": 7
+          },
+          {
+            "item": "item-182",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "item-299",
+            "quantity": 1
+          }
+        ],
+        "cost": {
+          "amount": 4,
+          "unit": "base AP"
+        }
+      }
+    },
+    {
+      "id": "recipe-ancient-brewery-300",
+      "kind": "recipe",
+      "title": "Ancient Energy at Ancient Brewery",
+      "summary": "Listed inputs and yield are the base recipe. Skill or station modifiers can reduce AP expenditure or ingredient consumption; this is not a claim about every effective crafting cost.",
+      "conditions": "Requires the listed ingredients and sufficient AP.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[300].components/craftCost/craftReturn"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_psynch.station301.activeTurns/CM.item[300]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_inventory_has_reqs/player_inventory_lose_reqs"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "crafting.result.craftReturn/item_receive"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "300"
+        }
+      ],
+      "details": {
+        "station": "Ancient Brewery",
+        "inputs": [
+          {
+            "item": "item-124",
+            "quantity": 2
+          },
+          {
+            "item": "item-107",
+            "quantity": 2
+          },
+          {
+            "item": "item-175",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "item-300",
+            "quantity": 1
+          }
+        ],
+        "cost": {
+          "amount": 4,
+          "unit": "base AP"
+        }
+      }
+    },
+    {
+      "id": "recipe-ancient-brewery-302",
+      "kind": "recipe",
+      "title": "Flask of Ancient Flames at Ancient Brewery",
+      "summary": "Listed inputs and yield are the base recipe. Skill or station modifiers can reduce AP expenditure or ingredient consumption; this is not a claim about every effective crafting cost.",
+      "conditions": "Requires the listed ingredients and sufficient AP.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[302].components/craftCost/craftReturn"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_psynch.station301.activeTurns/CM.item[302]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_inventory_has_reqs/player_inventory_lose_reqs"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "crafting.result.craftReturn/item_receive"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "302"
+        }
+      ],
+      "details": {
+        "station": "Ancient Brewery",
+        "inputs": [
+          {
+            "item": "item-178",
+            "quantity": 2
+          },
+          {
+            "item": "item-129",
+            "quantity": 1
+          },
+          {
+            "item": "item-211",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "item-302",
+            "quantity": 1
+          }
+        ],
+        "cost": {
+          "amount": 8,
+          "unit": "base AP"
+        }
+      }
+    },
+    {
+      "id": "recipe-ancient-brewery-303",
+      "kind": "recipe",
+      "title": "Time Bender's Brew at Ancient Brewery",
+      "summary": "Listed inputs and yield are the base recipe. Skill or station modifiers can reduce AP expenditure or ingredient consumption; this is not a claim about every effective crafting cost.",
+      "conditions": "Requires the listed ingredients and sufficient AP.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[303].components/craftCost/craftReturn"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_psynch.station301.activeTurns/CM.item[303]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_inventory_has_reqs/player_inventory_lose_reqs"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "crafting.result.craftReturn/item_receive"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "303"
+        }
+      ],
+      "details": {
+        "station": "Ancient Brewery",
+        "inputs": [
+          {
+            "item": "item-278",
+            "quantity": 9
+          },
+          {
+            "item": "item-107",
+            "quantity": 1
+          },
+          {
+            "item": "item-216",
+            "quantity": 1
+          },
+          {
+            "item": "item-74",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "item-303",
+            "quantity": 1
+          }
+        ],
+        "cost": {
+          "amount": 4,
+          "unit": "base AP"
+        }
+      }
+    },
+    {
+      "id": "recipe-ancient-brewery-304",
+      "kind": "recipe",
+      "title": "Ancient Antidote at Ancient Brewery",
+      "summary": "Listed inputs and yield are the base recipe. Skill or station modifiers can reduce AP expenditure or ingredient consumption; this is not a claim about every effective crafting cost.",
+      "conditions": "Requires the listed ingredients and sufficient AP.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[304].components/craftCost/craftReturn"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_psynch.station301.activeTurns/CM.item[304]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_inventory_has_reqs/player_inventory_lose_reqs"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "crafting.result.craftReturn/item_receive"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "304"
+        }
+      ],
+      "details": {
+        "station": "Ancient Brewery",
+        "inputs": [
+          {
+            "item": "item-120",
+            "quantity": 1
+          },
+          {
+            "item": "item-122",
+            "quantity": 1
+          },
+          {
+            "item": "item-286",
+            "quantity": 1
+          },
+          {
+            "item": "item-124",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "item-304",
+            "quantity": 1
+          }
+        ],
+        "cost": {
+          "amount": 4,
+          "unit": "base AP"
+        }
+      }
+    },
+    {
+      "id": "recipe-ancient-brewery-305",
+      "kind": "recipe",
+      "title": "Potion of Silt Blood at Ancient Brewery",
+      "summary": "Listed inputs and yield are the base recipe. Skill or station modifiers can reduce AP expenditure or ingredient consumption; this is not a claim about every effective crafting cost.",
+      "conditions": "Requires the listed ingredients and sufficient AP.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[305].components/craftCost/craftReturn"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_psynch.station301.activeTurns/CM.item[305]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_inventory_has_reqs/player_inventory_lose_reqs"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "crafting.result.craftReturn/item_receive"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "305"
+        }
+      ],
+      "details": {
+        "station": "Ancient Brewery",
+        "inputs": [
+          {
+            "item": "item-259",
+            "quantity": 1
+          },
+          {
+            "item": "item-122",
+            "quantity": 1
+          },
+          {
+            "item": "item-286",
+            "quantity": 1
+          },
+          {
+            "item": "item-107",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "item-305",
+            "quantity": 1
+          }
+        ],
+        "cost": {
+          "amount": 4,
+          "unit": "base AP"
+        }
+      }
+    },
+    {
+      "id": "recipe-ancient-brewery-306",
+      "kind": "recipe",
+      "title": "Poison Arrow IV at Ancient Brewery",
+      "summary": "Listed inputs and yield are the base recipe. Skill or station modifiers can reduce AP expenditure or ingredient consumption; this is not a claim about every effective crafting cost.",
+      "conditions": "Requires the listed ingredients and sufficient AP.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[306].components/craftCost/craftReturn"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_psynch.station301.activeTurns/CM.item[306]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_inventory_has_reqs/player_inventory_lose_reqs"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "crafting.result.craftReturn/item_receive"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "306"
+        }
+      ],
+      "details": {
+        "station": "Ancient Brewery",
+        "inputs": [
+          {
+            "item": "item-45",
+            "quantity": 4
+          },
+          {
+            "item": "item-218",
+            "quantity": 2
+          },
+          {
+            "item": "item-107",
+            "quantity": 2
+          }
+        ],
+        "outputs": [
+          {
+            "item": "item-306",
+            "quantity": 4
+          }
+        ],
+        "cost": {
+          "amount": 7,
+          "unit": "base AP"
+        }
+      }
+    },
+    {
+      "id": "recipe-ancient-brewery-307",
+      "kind": "recipe",
+      "title": "Sight of the Scaalmyr at Ancient Brewery",
+      "summary": "Listed inputs and yield are the base recipe. Skill or station modifiers can reduce AP expenditure or ingredient consumption; this is not a claim about every effective crafting cost.",
+      "conditions": "Requires the listed ingredients and sufficient AP.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[307].components/craftCost/craftReturn"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_psynch.station301.activeTurns/CM.item[307]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_inventory_has_reqs/player_inventory_lose_reqs"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "crafting.result.craftReturn/item_receive"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "307"
+        }
+      ],
+      "details": {
+        "station": "Ancient Brewery",
+        "inputs": [
+          {
+            "item": "item-95",
+            "quantity": 1
+          },
+          {
+            "item": "item-73",
+            "quantity": 2
+          },
+          {
+            "item": "item-107",
+            "quantity": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "item-307",
+            "quantity": 1
+          }
+        ],
+        "cost": {
+          "amount": 2,
+          "unit": "base AP"
+        }
+      }
+    },
+    {
+      "id": "recipe-ancient-brewery-309",
+      "kind": "recipe",
+      "title": "Salve of Wonders at Ancient Brewery",
+      "summary": "Listed inputs and yield are the base recipe. Skill or station modifiers can reduce AP expenditure or ingredient consumption; this is not a claim about every effective crafting cost.",
+      "conditions": "Requires the listed ingredients and sufficient AP.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_databank_Alarm_1",
+          "key": "itemDB[309].components/craftCost/craftReturn"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_psynch.station301.activeTurns/CM.item[309]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_basic_useful",
+          "key": "player_inventory_has_reqs/player_inventory_lose_reqs"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "crafting.result.craftReturn/item_receive"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "309"
+        }
+      ],
+      "details": {
+        "station": "Ancient Brewery",
+        "inputs": [
+          {
+            "item": "item-142",
+            "quantity": 2
+          },
+          {
+            "item": "item-72",
+            "quantity": 10
+          },
+          {
+            "item": "item-124",
+            "quantity": 2
+          }
+        ],
+        "outputs": [
+          {
+            "item": "item-309",
+            "quantity": 1
+          }
+        ],
+        "cost": {
+          "amount": 2,
+          "unit": "base AP"
+        }
+      }
+    },
+    {
+      "id": "merchant-33-item-282",
+      "kind": "merchant",
+      "title": "Ihar: Steel Buckler",
+      "summary": "Sold by this merchant.",
+      "conditions": "The merchant's trading dialogue must be available.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_add.trade.vendor[33].item[282]"
+        },
+        {
+          "source": "beings-en",
+          "section": "Titles",
+          "key": "33"
+        },
+        {
+          "source": "items-en-0910",
+          "section": "ItemTitles",
+          "key": "282"
+        }
+      ],
+      "details": {
+        "merchant": "being-33",
+        "item": "item-282",
+        "quantity": null,
+        "price": null,
+        "currency": null,
+        "location": null
+      }
+    },
+    {
+      "id": "corpse-38-308",
+      "kind": "loot",
+      "title": "Mirkfang: Intact Bat Eye",
+      "summary": "The base corpse roll yields no eye with probability 11/18, one with 5/18, and two with 1/9. A positive result is therefore 7/18, not a uniform zero-to-two roll.",
+      "conditions": "Requires a lootable corpse. Harvesting, skills and recovered arrows are additional.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_obj_being_Alarm_0",
+          "key": "death.corpse[38].loot_amountchances[0,2]/positive-only.item[308]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "loot_amountchances.i_r/choose"
+        },
+        {
+          "source": "beings-en-0899",
+          "section": "Titles",
+          "key": "38"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "308"
+        }
+      ],
+      "details": {
+        "table": "corpse-38",
+        "outcome": "item-308",
+        "quantity": {
+          "min": 1,
+          "max": 2
+        },
+        "weight": null,
+        "probability": 0.3888888888888889,
+        "rolls": null
+      }
+    },
+    {
+      "id": "corpse-39-308",
+      "kind": "loot",
+      "title": "Giant Mirkfang: Intact Bat Eye",
+      "summary": "The base corpse roll yields no eye with probability 11/18, one with 5/18, and two with 1/9. A positive result is therefore 7/18, not a uniform zero-to-two roll.",
+      "conditions": "Requires a lootable corpse. Harvesting, skills and recovered arrows are additional.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_obj_being_Alarm_0",
+          "key": "death.corpse[39].loot_amountchances[0,2]/positive-only.item[308]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_items",
+          "key": "loot_amountchances.i_r/choose"
+        },
+        {
+          "source": "beings-en-0899",
+          "section": "Titles",
+          "key": "39"
+        },
+        {
+          "source": "items-en-1050",
+          "section": "ItemTitles",
+          "key": "308"
+        }
+      ],
+      "details": {
+        "table": "corpse-39",
+        "outcome": "item-308",
+        "quantity": {
+          "min": 1,
+          "max": 2
+        },
+        "weight": null,
+        "probability": 0.3888888888888889,
+        "rolls": null
+      }
+    },
+    {
+      "id": "cairn-map-markers-1050",
+      "kind": "algorithm",
+      "title": "Cairn map markers and dismantling",
+      "summary": "Cairns mark an already created local map and can be dismantled for their ingredients.",
+      "conditions": "Public 1.0.5.0; the conditions below apply.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_obj_player_Create_0",
+          "key": "myCraftingMenu.item[298/299]"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_cursor_Draw_73",
+          "key": "placement.item[298/299]/canPlace/distance56/player_ap_lose/area_map_add_special"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_smartones",
+          "key": "area_map_add_special/area_map_remove_special.currMap/dryestTresh"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "sleep-menu.dismantle[298/299].refunds/no-AP-call"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_obj_station_Destroy_0",
+          "key": "cairn.area_map_remove_special/redraw-other-stations"
+        }
+      ],
+      "details": {
+        "page": "Placing objects",
+        "steps": [
+          "Craft Simple Cairn or Distinct Cairn from the inventory crafting menu, then place it using the ordinary object-placement checks. Private areas, water, slopes, obstructions and distance can prevent placement.",
+          "Simple Cairn adds a pale marker to an existing local map only on high ground at the height described as two slopes up. Distinct Cairn uses an orange marker without this extra height test; that does not waive normal placement restrictions.",
+          "The marker modifies the current area's existing local map. Placing a cairn does not create a missing map. Dismantling restores the terrain underneath its marker and redraws markers from the remaining cairns.",
+          "Dismantling returns eight Rocks from Simple Cairn, or seven Rocks and one Drake Jasper from Distinct Cairn. The menu displays 4 AP, but these direct dismantle branches do not spend AP or check affordability. Placing a cairn does use its 4 AP base item cost."
+        ],
+        "fact_ids": []
+      }
+    },
+    {
+      "id": "ruin-brewery-generation-1050",
+      "kind": "algorithm",
+      "title": "Finding an Ancient Brewery",
+      "summary": "Newly generated eligible ruin interiors can contain a permanent brewing station.",
+      "conditions": "Public 1.0.5.0; the conditions below apply.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_manager_area_Alarm_2",
+          "key": "saved-Ygrid.early-exit/dungeonlike_areas"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_mapcreations",
+          "key": "dungeonlike_areas.area20/21.quest-stage8/chance0.375/station301"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_menu_related",
+          "key": "menu_psynch.station301.activeTurns/CM"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_smartones",
+          "key": "station_turnpass.activeTurns<infiniteFlame"
+        }
+      ],
+      "details": {
+        "page": "World generation",
+        "steps": [
+          "An Ancient Brewery can appear when a ruin interior is generated for the first time. Previously saved areas load before this generation branch, so the patch does not insert one into an already generated interior.",
+          "The two ordinary ruin-interior types have a 37.5% brewery roll outside the active stage-eight quest branch. This is a conditional interior roll, not a 37.5% chance on every world tile or a guarantee in every ruin.",
+          "The brewery is placed on a free interior tile. Its eight recipes are available while interacting with the active station; ingredients and ordinary crafting costs still apply. The station's permanent activity does not teach the recipes as portable inventory recipes.",
+          "Generation makes new random draws before the retained ruin-creature selection, so old seed previews need not reproduce the same newly generated interiors in 1.0.5.0."
+        ],
+        "fact_ids": []
+      }
+    },
+    {
+      "id": "controller-inventory-snap-1050",
+      "kind": "algorithm",
+      "title": "Controller inventory snapping",
+      "summary": "Inventory snapping is an optional controller setting, off by default.",
+      "conditions": "Public 1.0.5.1. The setting affects controller navigation in ordinary inventory menus.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1051",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "inventory-menu.type0/GRIDSNAP/invSnapper%6/deadzone/cell-center"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_Object_cursor_Step_1",
+          "key": "inMenu-and-GRIDSNAP/inventorySnap/free-cursor-movement"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_Room_rm_int_Create",
+          "key": "GRIDSNAP=false/Settings.GridSnap.false-default"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_Object_obj_menu_Draw_64",
+          "key": "subMenuPad.snap-checkbox/menuPos10001/leftRelease"
+        },
+        {
+          "source": "game-data-1051",
+          "section": "gml_Object_obj_menu_Alarm_10",
+          "key": "Settings.GridSnap"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_UI_Draw_64",
+          "key": "inputExaminePad.search-prompt"
+        },
+        {
+          "source": "ui-en-1051",
+          "section": "Menus",
+          "key": "InventorySnap"
+        }
+      ],
+      "details": {
+        "page": "Controls",
+        "steps": [
+          "Controller options include a Snap to inventory grid checkbox. It is off by default when no preference has been saved. When enabled, the controller cursor snaps to inventory cell centers using the existing repeating interval and stick deadzone. With it off, ordinary free cursor movement applies; mouse control is unchanged.",
+          "The search and examine prompt now displays the assigned controller examine binding.",
+          "The choice is saved with the other settings and restored on startup. It is a preference, not part of a character's saved world."
+        ],
+        "fact_ids": []
+      }
+    },
+    {
+      "id": "interior-path-recovery-1050",
+      "kind": "algorithm",
+      "title": "Interior path and saved-position recovery",
+      "summary": "The patch changes blocked interior routes and recovers some saved wall positions.",
+      "conditions": "Public 1.0.5.0; the conditions below apply.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "source": "game-data-1050",
+          "section": "gml_GlobalScript_scr_startups",
+          "key": "cursor_resolve_highlight.reverse/second-invisible-node/lower-indices"
+        },
+        {
+          "source": "game-data-1050",
+          "section": "gml_Object_manager_area_Step_0",
+          "key": "loadDungeon.wall-range10..79/get_nearest_free[true,80]/in-room"
+        }
+      ],
+      "details": {
+        "page": "Areas",
+        "steps": [
+          "Interior path previews now discard the remaining route beyond the second unseen point, keeping that boundary point.",
+          "When loading a saved interior, a player position inside the relevant dungeon wall-tile range is moved to the nearest free position using an 80-tile-ring search limit, provided that result remains inside the room. This is a targeted recovery path, not a guarantee for every invalid save position."
         ],
         "fact_ids": []
       }

@@ -13,8 +13,8 @@ from wiki_references import resolve_acquisition_references
 from wiki_acquisition import MAX_ACQUISITION_BYTES
 
 
-MAX_DETAILS_BYTES = 768 * 1024
-MAX_ILLUSTRATIONS_BYTES = 544 * 1024
+MAX_DETAILS_BYTES = 784 * 1024
+MAX_ILLUSTRATIONS_BYTES = 560 * 1024
 CAPACITY_PROPERTIES = {"inventory-slots-added", "storage-grid-width", "storage-grid-height"}
 
 

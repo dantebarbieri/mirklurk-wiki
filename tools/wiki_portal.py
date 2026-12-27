@@ -27,7 +27,7 @@ EXPLORE_ICONS = {
 TOPIC_GROUPS = [
     ("Getting started", "Torch", ["Difficulty", "Controls", "Starting equipment", "Death"]),
     ("Survival", "Survivor's Field Kit", ["Satiation", "Foods", "Stamina", "Focus", "Temperature",
-                                          "Wellbeing", "Resting", "Weather"]),
+                                          "Wellbeing", "Resting", "Weather", "Dark Vision"]),
     ("Combat", "Iron Battleaxe", ["Combat basics", "Action points", "Strict move", "Health and armor", "Armor points",
                                   "Damage types", "Magic weapons", "Skills", "Level progression"]),
     ("Items and crafting", "Storage Chest", ["Items", "Crafting", "Placing objects", "Planting",
