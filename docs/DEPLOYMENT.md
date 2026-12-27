@@ -25,7 +25,10 @@ daily. The `Auto-merge base image patches` workflow merges such a pull request
 after the required checks pass, but only when its whole change is that one
 `FROM mediawiki:1.43.N@sha256:…` line. MediaWiki minor and major upgrades are
 ignored. They can need `update.php`, so they stay a deliberate manual release
-with both tag and digest refreshed. Merging never deploys; the homeserver owns
+with both tag and digest refreshed. GitHub starts no push checks for these
+automatic merges, so the daily `Validate auto-merged main` workflow starts
+`Validate and publish` when the tip of `main` has never had a run. The homeserver
+waits for those checks. Merging never deploys; the homeserver owns
 rollout. No game content is baked into the image.
 
 Apache serves HTTP on container port 80. Production should expose only the app

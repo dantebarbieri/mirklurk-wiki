@@ -119,6 +119,7 @@ ALLOWED_FILES = {
     "deploy/healthcheck.php": 8 * 1024,
     ".github/workflows/validate.yml": 8 * 1024,
     ".github/workflows/auto-merge-base-image.yml": 4 * 1024,
+    ".github/workflows/validate-merged-main.yml": 4 * 1024,
     ".github/dependabot.yml": 2 * 1024,
     ".github/skills/game-update/SKILL.md": 20 * 1024,
     **{f"content/pages/{name}": 32 * 1024

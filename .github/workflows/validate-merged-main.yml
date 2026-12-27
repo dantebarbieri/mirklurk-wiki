@@ -1,0 +1,37 @@
+name: Validate auto-merged main
+
+# GitHub starts no push workflow for a merge made with the workflow token, so an
+# auto-merged base image patch lands on main unvalidated and the homeserver never
+# deploys it. Dispatched runs are exempt from that rule.
+on:
+  schedule:
+    # After Dependabot's 06:00 pull request merges, before the homeserver's nightly check.
+    - cron: "47 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    if: github.repository == 'dantebarbieri/mirklurk-wiki'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Start validation if the tip of main never had a run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha=$(gh api "repos/$REPO/commits/main" --jq .sha)
+          runs=$(gh api "repos/$REPO/actions/workflows/validate.yml/runs?head_sha=$sha" --jq .total_count)
+          if [ "$runs" != 0 ]; then
+            echo "::notice::main $sha already has a validation run."
+            exit 0
+          fi
+          gh workflow run validate.yml --repo "$REPO" --ref main
+          echo "::notice::Started validation of main $sha."
