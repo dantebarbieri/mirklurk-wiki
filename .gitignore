@@ -164,6 +164,7 @@
 !/.github/workflows/
 !/.github/workflows/validate.yml
 !/.github/workflows/auto-merge-base-image.yml
+!/.github/workflows/validate-merged-main.yml
 !/.github/skills/
 !/.github/skills/game-update/
 !/.github/skills/game-update/SKILL.md

@@ -134,6 +134,15 @@ class PublicationTests(unittest.TestCase):
         # PHP2Shell defense in depth: the unused upload-progress session handler stays off.
         self.assertIn(r"\nsession.upload_progress.enabled=0\n' > /usr/local/etc/php/conf.d/mirklurk.ini", dockerfile)
 
+    def test_auto_merged_main_gets_the_validation_run_github_skips(self):
+        workflow = (ROOT / ".github" / "workflows" / "validate-merged-main.yml").read_text(encoding="utf-8")
+        self.assertIn("  schedule:\n", workflow)
+        self.assertIn("      actions: write\n      contents: read\n", workflow)
+        self.assertNotIn("secrets.", workflow)
+        self.assertIn('actions/workflows/validate.yml/runs?head_sha=$sha', workflow)
+        self.assertIn('if [ "$runs" != 0 ]; then', workflow)
+        self.assertEqual(workflow.count("gh workflow run validate.yml --repo \"$REPO\" --ref main\n"), 1)
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
