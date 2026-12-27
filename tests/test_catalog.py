@@ -96,8 +96,8 @@ class CatalogTests(unittest.TestCase):
                 self.assertIn("{{:" + self.locations[entry["details"]["item"]] + "}}", self.pages[merchant])
         self.assertNotIn("negotiated", self.pages["Version 1.0.2.5"])
         lantern = next(row for row in self.catalog["unit_prices"]["prices"] if row["entity"] == "item-110")
-        self.assertEqual(lantern["value"], Decimal("3.5"))
-        self.assertIn("{{Coins|350}}", self.pages["Lantern"])
+        self.assertEqual(lantern["value"], Decimal("5"))
+        self.assertIn("{{Coins|500}}", self.pages["Lantern"])
 
     def test_armor_points_guide_explains_and_lists_equipment_armor(self):
         page = self.pages["Armor points"]
@@ -154,11 +154,11 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(locations["skill-0-0"], "Strider")
         self.assertEqual(locations["item-221"], "Turnip (item)")
         self.assertEqual(locations["nature-18"], "Turnip (nature)")
-        self.assertEqual(len(self.catalog["pages"]), 380)
-        self.assertEqual(sum(":" not in t and "''' groups " not in x for t, x in self.pages.items()), 508)
+        self.assertEqual(len(self.catalog["pages"]), 391)
+        self.assertEqual(sum(":" not in t and "''' groups " not in x for t, x in self.pages.items()), 523)
         self.assertEqual(sum(title.startswith("Category:") for title in self.pages), 125)
         self.assertTrue(all(row["title"] in self.pages for row in self.catalog["pages"]))
-        self.assertEqual(len({row["entity"] for row in self.catalog["pages"]}), 380)
+        self.assertEqual(len({row["entity"] for row in self.catalog["pages"]}), 391)
 
     def test_all_primary_records_and_typed_relationships_are_retained(self):
         locations = self.locations
@@ -210,12 +210,12 @@ class CatalogTests(unittest.TestCase):
                     "equip-ap-cost", "inventory-slots-added", "storage-grid-width", "storage-grid-height"}],
                 "profiles": [r for r in self.details["profiles"] if not r["id"].endswith(("-equip-cost", "-capacity"))],
             }, ensure_ascii=False, indent=2) + "\n").encode()).hexdigest(),
-            "b7ffe6869fefaa8ccf49de00410fa27f612563c5aa921bb60aeb22d850f2f5da",
+            "48cc35318f6841563bc2e956dd7f792a09706d2414e385307bcad4ea11b76751",
         )
         self.assertEqual(len(self.details["properties"]), 55)
-        self.assertEqual(len(self.details["profiles"]), 634)
-        self.assertEqual(len({row["entity"] for row in self.details["profiles"]}), 345)
-        self.assertEqual(sum(len(row["values"]) for row in self.details["profiles"]), 3182)
+        self.assertEqual(len(self.details["profiles"]), 648)
+        self.assertEqual(len({row["entity"] for row in self.details["profiles"]}), 356)
+        self.assertEqual(sum(len(row["values"]) for row in self.details["profiles"]), 3259)
         locations = self.locations
         entities = {row["id"]: row for row in self.data["entities"]}
         prices = {row["entity"]: row for row in self.catalog["unit_prices"]["prices"]}
@@ -264,22 +264,23 @@ class CatalogTests(unittest.TestCase):
             self.assertNotIn("== Stats ==", self.pages[name])
 
     def test_final_image_metadata_has_exact_coverage_without_guessed_frames(self):
-        self.assertEqual(len(self.data["illustrations"]), 423)
-        self.assertEqual(sum("cropped_from" in row for row in self.data["illustrations"]), 343)
+        self.assertEqual(len(self.data["illustrations"]), 435)
+        self.assertEqual(sum("cropped_from" in row for row in self.data["illustrations"]), 355)
         current = {row["id"]: row for row in self.data["illustrations"]}
         # 0.8.9.9 art, Finish Raft and the 0.9.1.0 flints came later.
         added = {f"item-{n}" for n in (*range(258, 263), *range(264, 276))} | {f"being-{n}" for n in range(36, 42)}
         later = added | {"item-171", "item-276", "item-277", "item-278", "item-279", "being-42", "being-43"}
         later |= {"item-284", "item-285", "item-286", "being-45", "being-46"}
-        later |= {f"item-{n}" for n in (*range(280, 284), *range(288, 298))}
+        later |= {f"item-{n}" for n in (*range(280, 284), *range(288, 301), *range(302, 310))}
         every = [{key: value for key, value in uncropped(row).items() if key != "pixel_art"}
-                 for row in self.data["illustrations"] if not {"role", "guide"} & row.keys()]
+                 for row in self.data["illustrations"]
+                 if not {"role", "guide"} & row.keys() and row.get("station") != "ancient-brewery"]
         self.assertEqual({row.get("entity") for row in every[-len(later):]}, later)
         images = [row for row in every if row.get("entity") not in later]
         # Pins include four verified 0.9.6.5 frame replacements, with new File titles.
         self.assertEqual(
             hashlib.sha256((json.dumps({"schema_version": 1, "illustrations": images}, ensure_ascii=False, indent=2) + "\n").encode()).hexdigest(),
-            "c1677f7b2a080c1f37eca079d941aa398934de39b39ae262b6cbbef82f48be46",
+            "09c1b9787c8dab8edc32adae529801673af0cbff6903ea858b54faa55b75439f",
         )
         replaced_trees = {"nature-4", "nature-7", "nature-17", "nature-20"}
         # 0.8.9.9 renames; old captions keep pins.
@@ -307,13 +308,13 @@ class CatalogTests(unittest.TestCase):
             row for row in restored if "health_armor" not in row and row.get("entity") not in replaced_trees]}
         self.assertEqual(
             hashlib.sha256((json.dumps(original_batch, ensure_ascii=False, indent=2) + "\n").encode()).hexdigest(),
-            "dc884dc9a3ac92f646967d183d14a70c8ec53ebc2426d4775397ce3fa21d1ee4",
+            "1dfedfdba1a92c1d22d0ddbf4831bdae54d0b6614adf9fffca1950f863810411",
         )
         self.assertEqual(len(images), 326)
         original = {"schema_version": 1, "illustrations": [
             row for row in restored if "entity" in row and row["entity"] not in replaced_trees]}
         self.assertEqual(hashlib.sha256((json.dumps(original, ensure_ascii=False, indent=2) + "\n").encode()).hexdigest(),
-                         "a2d0f8032836c040e9ec0fc26b9b2f1920225fef7bccf078ac625f77fc33bf34")
+                         "c2469bcb4172ed9de1f4e6307af3a293593ab10c74e75bbadf8f587f297dcb6f")
         missing = {row["entity"] for row in self.catalog["pages"] if not row["entity"].startswith("damage-class-")} - {row["entity"] for row in every if "entity" in row}
         self.assertEqual(missing, {"item-31", "item-48", "item-49"})
         locations = self.locations
@@ -520,8 +521,8 @@ class CatalogTests(unittest.TestCase):
     def test_workstations_are_output_catalogs_and_recipe_facts_have_one_owner(self):
         locations, owners = self.locations, self.owners
         recipes = [display_entry(row, self.catalog) for row in self.data["entries"] if row["kind"] == "recipe"]
-        self.assertEqual(len(recipes), 101)
-        self.assertEqual(len(recipe_groups(recipes)), 82)
+        self.assertEqual(len(recipes), 111)
+        self.assertEqual(len(recipe_groups(recipes)), 92)
         self.assertEqual(self.pages["Alchemy workstation"].count('<table class="wikitable">'), 1)
         self.assertEqual(len(transclusions(self.pages["Alchemy workstation"])), 15)
         self.assertIn("Ingredients", self.pages["Alchemy workstation"])
@@ -590,7 +591,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(set(links), {"Lesser Wound Salve#Recipes", "Minor Wound Salve#Recipes", "Wound Salve#Recipes"})
         self.assertEqual(len(links), 3)
         recipes = {self.shown[r["id"]]: r["id"] for r in self.data["entries"] if r["kind"] == "recipe"}
-        self.assertEqual(len(recipes), 101)
+        self.assertEqual(len(recipes), 111)
         for anchor, identity in recipes.items():
             self.assertEqual(self.pages[self.owners[identity]].count(f'id="{anchor}"'), 1)
         self.assertFalse(any('id="entry-' in page for page in self.pages.values()))
@@ -607,11 +608,11 @@ class CatalogTests(unittest.TestCase):
         # 42 prices plus 16 from 0.8.9.9.
         original_prices = [row for row in raw_prices["prices"][:42] if row["entity"] not in resolved]
         self.assertEqual(hashlib.sha256((json.dumps(original_prices, ensure_ascii=False, indent=2) + "\n").encode()).hexdigest(),
-                         "cacc81734f11f214e0bf28c0115050d129fe497112d0e415ba70e8aff4e1dc4e")
+                         "2854f5cdeb3bc5c5608dfcb5c80eee884b7226a683c936a79a9a7e2223977c26")
         self.assertEqual(hashlib.sha256((json.dumps(raw_prices["prices"][42:], ensure_ascii=False, indent=2) + "\n").encode()).hexdigest(),
-                         "80f1fc2dd46b7f39ef39d39332ce868c22bc65fd8b4602834926b7a5b6f0e975")
-        self.assertEqual(len(prices["prices"]), 75)
-        self.assertEqual(len(prices["covered_offers"]), 89)
+                         "f68be678f6b724461720af1e23acdbbb554087966a7de2e9beae376e998f16ab")
+        self.assertEqual(len(prices["prices"]), 84)
+        self.assertEqual(len(prices["covered_offers"]), 90)
         self.assertEqual(prices["unresolved_offers"], [])
         self.assertEqual({row["entity"]: row["value"] for row in prices["prices"] if row["entity"] in resolved},
                          {identity: Decimal(value) for identity, value in {
@@ -621,7 +622,7 @@ class CatalogTests(unittest.TestCase):
         locations = self.locations
         known_prices = {row["entity"]: row for row in prices["prices"]}
         items = {row["details"]["item"] for row in self.data["entries"] if row["kind"] == "merchant"}
-        self.assertEqual(len(items), 59)
+        self.assertEqual(len(items), 60)
         expected_default_owners = {locations[identity] for identity in known_prices} | {
             locations[row["entity"]] for row in self.catalog["currency"]["coins"]}
         self.assertEqual({title for title, page in self.pages.items() if "" in available_views(page)}, expected_default_owners)
@@ -665,9 +666,11 @@ class CatalogTests(unittest.TestCase):
 
     def test_station_images_and_operator_reports_have_valid_explicit_targets(self):
         stations = {row["id"]: row for row in self.catalog["stations"]}
-        self.assertEqual(len(stations), 8)
+        self.assertEqual(len(stations), 9)
         station_images = [row for row in self.data["illustrations"] if "station" in row]
-        self.assertEqual(len(station_images), 3)
+        self.assertEqual(len(station_images), 4)
+        self.assertEqual({row["station"] for row in station_images},
+                         {"alchemy-workstation", "armor-workstation", "ancient-brewery"})
         self.assertNotIn("Maybe unused", self.pages["Armor workstation"])
         for image in station_images:
             page = self.pages[stations[image["station"]]["title"]]
@@ -700,7 +703,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("10% floor", guide)
         self.assertIn("rounding", guide)
         self.assertIn("Currency and trading", self.pages["Merchants"])
-        self.assertEqual(self.data["game"]["build"], "1.0.2.8")
+        self.assertEqual(self.data["game"]["build"], "1.0.5.1")
         self.assertIn("user report", self.audit)
 
     def test_currency_editorial_qualifications_stay_on_technical_page(self):
@@ -882,7 +885,7 @@ class CatalogTests(unittest.TestCase):
     def test_equipment_categories_match_native_slot_acceptance_not_dimensions(self):
         slots = {
             "Main-hand equipment": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 27, 28, 29, 30, 41, 44, 90, 93, 96, 105, 106, 157, 158, 159, 160, 161, 169, 179, 184, 185, 186, 187, 188, 189, 190, 191, 206, 212, *range(266, 275), 277, 288, 289, 290, 295, 296, 297],
-            "Off-hand equipment": [0, 1, 41, 45, 46, 50, 58, 76, 96, 110, 111, 118, 174, 212, 219, 220, 279, 280, 282, 283],
+            "Off-hand equipment": [0, 1, 41, 45, 46, 50, 58, 76, 96, 110, 111, 118, 174, 212, 219, 220, 279, 280, 282, 283, 306],
             "Helmet-slot equipment": [54, 116, 117, 119],
             "Hood-slot equipment": [42, 146, 204, 205, 264],
             "Shirt-slot equipment": [22, 23, 24, 293],
@@ -902,8 +905,8 @@ class CatalogTests(unittest.TestCase):
         for title, numbers in slots.items():
             self.assertEqual(set(actual[title]["members"]), {f"item-{number}" for number in numbers})
             self.assertTrue(actual[title]["evidence"])
-        self.assertEqual(sum(len(row["members"]) for row in actual.values()), 132)
-        self.assertEqual(len(set().union(*(set(row["members"]) for row in actual.values()))), 129)
+        self.assertEqual(sum(len(row["members"]) for row in actual.values()), 133)
+        self.assertEqual(len(set().union(*(set(row["members"]) for row in actual.values()))), 130)
         for title in ("Torch", "Improvised Torch", "Improvised Enduring Torch"):
             self.assertIn("[[Category:Main-hand equipment]]", self.pages[title])
             self.assertIn("[[Category:Off-hand equipment]]", self.pages[title])
@@ -972,9 +975,9 @@ class CatalogTests(unittest.TestCase):
             children = [row for row in categories.values() if parent in row["parents"]]
             self.assertTrue(set(categories[parent]["members"]) <= set().union(*(set(row["members"]) for row in children)))
         self.assertIn("Fiber, twine and fabrics", self.pages["Category:Fibers and fabrics"])
-        self.assertEqual(len(recipes), 101)
-        self.assertEqual(sum(entry["kind"] == "merchant" for entry in self.data["entries"]), 89)
-        self.assertEqual(len(self.catalog["unit_prices"]["prices"]), 75)
+        self.assertEqual(len(recipes), 111)
+        self.assertEqual(sum(entry["kind"] == "merchant" for entry in self.data["entries"]), 90)
+        self.assertEqual(len(self.catalog["unit_prices"]["prices"]), 84)
 
     def test_prices_use_exact_minimum_coin_count_and_approved_icons(self):
         cases = ((20, "{{Coins|2000}}"), (Decimal("3.57"), "{{Coins|357}}"),
@@ -1103,7 +1106,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("<nowiki>Equip cost</nowiki>\n| <nowiki>3.2</nowiki> [[Action points|AP]]", self.pages["Thorns of Wackah"])
         self.assertIn("<nowiki>7.2</nowiki> [[Action points|AP]]", self.pages["Thorns of Wackah"])
         locations = self.locations
-        self.assertEqual(len(self.catalog["damage_sources"]), 5)
+        self.assertEqual(len(self.catalog["damage_sources"]), 7)
         for source in self.catalog["damage_sources"]:
             item, damage = locations[source["entity"]], locations[source["damage_type"]]
             self.assertIn("{{Item|" + item + "}}", self.pages[damage])
@@ -1232,9 +1235,9 @@ class ProfileTests(unittest.TestCase):
         # Release pin, game build blanked.
         self.assertEqual(
             hashlib.sha256((ROOT / "content" / "facts" / "game.json").read_bytes().replace(
-                b'"build": "1.0.2.8"', b'"build": null', 1,
+                b'"build": "1.0.5.1"', b'"build": null', 1,
             )).hexdigest(),
-            "6bf42600a6bfa3d2699411b397b8ffb436ccf31f3a3eca4e1e45712a5262a93e",
+            "bd23ab049e93f6fa22699a7eddf8851162d47bbdc2baee6644850e8e87730454",
         )
 
 
@@ -1264,8 +1267,8 @@ class ProfileTests(unittest.TestCase):
             self.assertIn("Ordinary turns still burn fuel", pages[title])
             self.assertIn("placed lights still catch up", pages[title])
         self.assertNotIn("Huge Spider", pages)
-        self.assertEqual(len(data["entities"]), 385)
-        self.assertEqual(len(data["illustrations"]), 423)
+        self.assertEqual(len(data["entities"]), 396)
+        self.assertEqual(len(data["illustrations"]), 435)
         sources = {row["id"]: row for row in data["sources"]}
         self.assertEqual(sources["game-data-0953"]["sha256"],
                          "33291c42ac7ebc8dff9f328538fb5b436f04c5918585342b94acc9d7b7f26681")

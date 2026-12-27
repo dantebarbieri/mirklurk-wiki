@@ -1,0 +1,25 @@
+'''Version 1.0.5.1''' is the patch released on 22 December 2026, following [[Version 1.0.5.0]]. This wiki shows 1.0.5.1 values.
+
+== Changes ==
+=== Lamp Oil and Lantern ===
+[[Lamp Oil]] costs 5 silver instead of 10 and a new full bottle holds 220 oil units instead of 150. [[Lantern]] costs 5 silver instead of 3.5. Merchants use the same fixed purchase prices; condition and remaining fuel still affect selling value.
+
+The oil transfer stays at up to 10 units per application. Lantern and Masterwork Lantern fuel capacities stay at 100 and 120. Existing oil bottles retain their saved contents rather than filling to the new maximum. A full oil bottle still weighs 1.6 kg.
+
+Not in the patch notes: selected oil bottles in [[Random treasure]] now contain 5-121 units instead of 5-82. The lower price lets oil enter the indoor skeleton pool; Lantern no longer fits the outdoor skeleton pool. These are candidate changes, not guaranteed drops or equal probabilities.
+
+=== Controller options ===
+[[Controls|Inventory-grid snapping]] is now optional and off by default when no preference has been saved. The controller-options checkbox enables it, and the choice persists between sessions. With snapping off, ordinary free cursor movement applies. Mouse navigation is unchanged.
+
+Not in the patch notes: the keyboard and controller Reset buttons gain hover sounds, the controller Reset button moves down to make room, and the stick-swap control gains hover feedback. The swap action itself is unchanged.
+
+== New content ==
+There are no new items, recipes, images or sounds in this patch.
+
+== Fixes ==
+The controller snap setting is available in all eight interface languages. Other translation gaps remain.
+
+== Sources ==
+[https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463750557 Official Steam announcement], posted at 08:36 UTC on 22 December 2026, and a direct comparison of the public 1.0.5.0 and 1.0.5.1 builds.
+
+[[Versions]] | [[Game mechanics]] | [[Main Page]]

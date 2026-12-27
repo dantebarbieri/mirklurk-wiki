@@ -1,4 +1,4 @@
-'''Version 1.0.2.8''' follows [[Version 1.0.2.7]]. Its release date is unconfirmed; no Steam announcement naming this version has been identified. This wiki shows 1.0.2.8 values.
+'''Version 1.0.2.8''' follows [[Version 1.0.2.7]]. Its release date is unconfirmed; no Steam announcement naming this version has been identified. See [[Versions]] for the current release.
 
 == Changes ==
 === Turnip harvesting ===
