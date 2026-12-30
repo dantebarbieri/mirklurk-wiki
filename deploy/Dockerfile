@@ -1,4 +1,4 @@
-FROM mediawiki:1.43.14@sha256:bb0248cec3537bc91c8f93cd3b495f2faa56cf6780d6f9f98ffdccad5e1bc7e4
+FROM mediawiki:1.43.15@sha256:e4d8bd8d9ae30e39ede27f015e85e75f554b2562081db5334dfbffc9658d480d
 
 COPY deploy/LocalSettings.template.php /var/www/html/LocalSettings.php
 COPY deploy/mirklurk-runtime.php /var/www/html/mirklurk-runtime.php
